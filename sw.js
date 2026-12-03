@@ -1,5 +1,5 @@
 // Atlas – APP Señalización: funciona sin internet. Con red siempre toma la versión nueva; sin red usa la guardada.
-const CACHE = 'atlas-202612031813';
+const CACHE = 'atlas-202612031904';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icono-192.png', './icono-512.png'];
 self.addEventListener('install', ev => { ev.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', ev => {

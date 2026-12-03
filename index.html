@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Atlas">
 <title>Atlas – APP Señalización</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#070b14">
@@ -243,6 +247,152 @@
   .dlg > button { margin-top: 12px; }
   @media (max-width: 1000px) { .grid { grid-template-columns: 1fr !important; } .m-ctr { display: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  /* ===================== Rediseño: sistema de diseño Atlas ===================== */
+  :root {
+    --fondo: #060a13; --panel: #0c1322; --panel2: #111a2d; --s3: #17223a; --borde: #1d2943; --borde2: #2a3a5e;
+    --texto: #e8edf7; --suave: #a3b0ca; --tenue: #6f7d9b; --azul: #3b82f6; --azul2: #2563eb; --azul-s: #3b82f61f; --azul-l: #93c5fd;
+    --rojo: #f04452; --rojo-s: #f044521a; --amar: #e9c349; --amar-s: #e9c3491a;
+    --r: 16px; --r1: 8px; --r2: 12px; --t: 180ms cubic-bezier(.2,.8,.2,1);
+    --f: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+    --sh: 0 1px 2px #0006, 0 0 0 1px #ffffff06 inset; --sh2: 0 12px 36px #000a;
+  }
+  @media screen {
+    body { font-family: var(--f); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; background: var(--fondo); }
+    body::before { background: radial-gradient(900px 480px at 100% -10%, #1d4ed81f, transparent 60%); }
+    .ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .ic svg { width: 100%; height: 100%; stroke-width: 1.75; }
+    /* armazón */
+    .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+    .lat { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--borde); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .marca2 { display: flex; align-items: center; gap: 10px; padding: 6px 8px 18px; font-weight: 650; font-size: 15px; }
+    .marca2 i, .logo2 { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(145deg, #4f8ff7, #1d4ed8); display: grid; place-items: center; font-style: normal; color: #fff; font-weight: 750; box-shadow: 0 4px 14px #3b82f655; flex: none; }
+    .marca2 small { display: block; font-weight: 400; color: var(--tenue); font-size: 11px; }
+    .nv { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r1); color: var(--suave); font-size: 14px; cursor: pointer; transition: background var(--t), color var(--t); user-select: none; }
+    .nv:hover { background: var(--panel2); color: var(--texto); }
+    .nv.on { background: var(--azul-s); color: var(--texto); box-shadow: inset 2px 0 0 var(--azul); } .nv.on .ic { color: var(--azul-l); }
+    .nv span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nv em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--tenue); } .nv em.err { color: #ff8a94; }
+    .nv.add { color: var(--azul-l); }
+    .gtit { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); padding: 16px 10px 6px; }
+    #navC { background: none; border: 0; padding: 0; margin: 0; }
+    .lat-pie { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--borde); display: grid; gap: 2px; }
+    .cen { min-width: 0; display: flex; flex-direction: column; }
+    .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-bottom: 1px solid var(--borde); background: #060a13d9; backdrop-filter: blur(14px) saturate(140%); }
+    .miga { display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: 13px; min-width: 0; } .miga .ic { width: 16px; height: 16px; color: var(--tenue); }
+    #mCtr { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texto); font-weight: 500; }
+    .top .esp { flex: 1; }
+    .top .solo-movil-ico, .tabm, .fab { display: none; }
+    /* botones */
+    .b, button.b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--r1); border: 1px solid var(--borde2); background: var(--panel2); color: var(--texto); font: 500 14px var(--f); cursor: pointer; transition: background var(--t), border-color var(--t), transform var(--t); }
+    .b:hover { background: var(--s3); border-color: #3a4d78; transform: none; } .b:active { transform: scale(.98); }
+    .b.pri { background: var(--azul); border-color: var(--azul); color: #fff; box-shadow: 0 1px 0 #ffffff26 inset, 0 4px 14px #3b82f640; } .b.pri:hover { background: var(--azul2); }
+    .b.fant { background: transparent; border-color: transparent; color: var(--suave); } .b.fant:hover { background: var(--panel2); color: var(--texto); }
+    .b.ico { width: 38px; padding: 0; }
+    .btn, button { border-radius: var(--r1); font-family: var(--f); }
+    .btn:hover, button:hover { transform: none; }
+    .btn.prim { background: var(--azul); border-color: var(--azul); }
+    .chip2 { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 99px; font-size: 12px; font-weight: 500; border: 0; cursor: pointer; }
+    .chip2 .ic { width: 15px; height: 15px; }
+    .chip2.ok { background: var(--azul-s); color: var(--azul-l); } .chip2.err { background: var(--rojo-s); color: #ff8a94; } .chip2.adv { background: var(--amar-s); color: var(--amar); }
+    .menu-exp { position: relative; }
+    .desp { position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; background: var(--panel2); border: 1px solid var(--borde2); border-radius: var(--r2); padding: 6px; box-shadow: var(--sh2); z-index: 20; animation: aparece2 160ms ease both; }
+    .desp button { display: flex; width: 100%; align-items: center; gap: 10px; height: 38px; padding: 0 10px; background: none; border: 0; color: var(--texto); font-size: 14px; }
+    .desp button:hover { background: var(--s3); }
+    @keyframes aparece2 { from { opacity: 0; transform: translateY(-4px); } }
+    /* pasos */
+    .pasos { display: none; gap: 6px; padding: 18px 24px 0; max-width: 920px; margin: 0 auto; width: 100%; }
+    body[data-pant="datos"] .pasos { display: flex; }
+    .pasos button { flex: 1; height: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r2); border: 1px solid var(--borde); background: var(--panel); color: var(--suave); font-size: 13px; text-align: left; }
+    .pasos button b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--s3); flex: none; } .pasos button b .ic { width: 14px; height: 14px; }
+    .pasos button.hecho b { background: var(--azul-s); color: var(--azul-l); }
+    .pasos button.on { border-color: var(--azul); background: var(--azul-s); color: var(--texto); } .pasos button.on b { background: var(--azul); color: #fff; }
+    .acc { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde); }
+    .btn.sig { display: none; }
+    /* contenido: el formulario o el resultado, según la pantalla */
+    .grid { display: block; padding: 18px 24px 40px; max-width: 1240px; margin: 0 auto; width: 100%; }
+    .grid > aside { position: static; max-height: none; overflow: visible; padding: 0; max-width: 920px; margin: 0 auto; }
+    body:not([data-pant="datos"]) .grid > aside { display: none; }
+    body[data-pant="datos"] .grid > main { display: none; }
+    body[data-pant="inicio"] #salida [data-vista]:not([data-vista="res"]):not([data-vista="lam"]):not([data-vista="av"]):not([data-vista="esp"]),
+    body[data-pant="lamina"] #salida [data-vista]:not([data-vista="lam"]),
+    body[data-pant="senales"] #salida [data-vista]:not([data-vista="sen"]):not([data-vista="esp"]),
+    body[data-pant="conos"] #salida [data-vista]:not([data-vista="con"]):not([data-vista="par"]),
+    body[data-pant="avisos"] #salida [data-vista]:not([data-vista="av"]) { display: none !important; }
+    body:not([data-pant="inicio"]) .pie { display: none; }
+    /* tarjetas y formularios */
+    .preg, .contrato, details.avanz { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--r); padding: 22px; box-shadow: var(--sh); margin-bottom: 16px; }
+    details.avanz { padding: 4px 22px 22px; }
+    .preg h2 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; } .preg h2.sub { font-size: 16px; }
+    .preg .ayuda, .ayuda { color: var(--tenue); font-size: 13px; }
+    label { font-size: 12px; color: var(--suave); font-weight: 500; margin-top: 14px; }
+    input, select { height: 42px; border-radius: var(--r1); border: 1px solid var(--borde2); background: var(--fondo); font-family: var(--f); }
+    input:focus, select:focus { border-color: var(--azul); box-shadow: 0 0 0 3px #3b82f633; }
+    .seg { border-radius: 10px; border-color: var(--borde2); } .seg button { border-radius: 7px; font-size: 13px; } .seg .pil { border-radius: 7px; background: var(--s3); box-shadow: 0 1px 2px #0008; }
+    .seg button.on { color: var(--texto); }
+    .tarj, .via-b, .opcion button { border-radius: var(--r2); border-color: var(--borde2); background: var(--fondo); }
+    .tarj:hover, .via-b:hover { border-color: #3a4d78; transform: none; }
+    .tarj.on, .via-b.on, .opcion button.on { border-color: var(--azul); box-shadow: 0 0 0 3px #3b82f626; background: #0b1630; }
+    .tarj svg { border-radius: 8px; }
+    .chip { border-radius: 99px; border-color: var(--borde2); } .chip.on { background: var(--azul); border-color: var(--azul); }
+    .corte { background: var(--panel2); border-color: var(--borde); border-radius: var(--r2); }
+    .corte .chipc { background: var(--azul-s); color: var(--azul-l); }
+    .entre { border-left-color: var(--borde2); } .entre b { color: var(--azul-l); }
+    .btn-add { border-color: var(--borde2); color: var(--azul-l); }
+    .c-res { gap: 12px; } .contrato { padding: 18px 22px; }
+    /* resultado */
+    .resumen { margin-bottom: 16px; }
+    .esq-apl { font-size: 13px; }
+    .res-g { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .r, .r.grande { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--sh); }
+    .r span { font-size: 12px; color: var(--suave); } .r b { font-size: 26px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .lamina { border: 1px solid #ffffff14; border-radius: var(--r2); box-shadow: var(--sh2); padding: 10px; }
+    details.sec { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--r); padding: 0 18px; margin-bottom: 14px; box-shadow: var(--sh); }
+    details.sec > summary { padding: 14px 0; } details.sec[open] { padding-bottom: 14px; }
+    details.sec > summary h2 { font-size: 15px; font-weight: 600; } details.sec > summary h2::before { width: 3px; border-radius: 2px; }
+    #salida details.sec table, .dlg table { border-collapse: collapse; border-spacing: 0; }
+    #salida details.sec table tr, .dlg table tr { background: none; }
+    #salida details.sec th, .dlg th { font-size: 12px; font-weight: 500; color: var(--tenue); border-bottom: 1px solid var(--borde); padding: 8px 10px; }
+    #salida details.sec td, .dlg td { border-bottom: 1px solid var(--borde); border-radius: 0 !important; padding: 10px; }
+    #salida details.sec tr:last-child td { border-bottom: 0; }
+    #salida details.sec tr[data-k]:hover { background: var(--panel2); transform: none; }
+    td.n { font-variant-numeric: tabular-nums; }
+    .avisos li { border-radius: var(--r2); background: var(--rojo-s); border-color: #f0445233; padding: 10px 14px; }
+    .avisos li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--rojo); margin-right: 10px; vertical-align: 1px; }
+    .avisos li.info { background: var(--panel2); border-color: var(--borde); } .avisos li.info::before { background: var(--azul-l); }
+    .pie { color: var(--tenue); }
+    /* ventanas, ficha y avisos flotantes */
+    .velo.on { backdrop-filter: blur(10px) saturate(120%); background: #03060cb3; }
+    .ficha, .dlg { background: var(--panel); border-color: var(--borde2); border-radius: 20px; box-shadow: var(--sh2); }
+    .toast { background: var(--panel2); border-color: var(--borde2); border-radius: var(--r2); box-shadow: var(--sh2); }
+    .hoja { display: grid; gap: 4px; }
+    .hoja-b { display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0 12px; background: none; border: 0; border-radius: var(--r2); color: var(--texto); font-size: 15px; text-align: left; }
+    .hoja-b:hover { background: var(--panel2); } .hoja-b .ic { width: 20px; height: 20px; color: var(--azul-l); }
+    /* tablet y celular */
+    @media (max-width: 1000px) {
+      .shell { grid-template-columns: 1fr; }
+      .lat { display: none; }
+      .top { padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); }
+      .solo-escr { display: none !important; }
+      .top .solo-movil-ico { display: inline-flex; border: 0; background: none; }
+      .grid { padding: 14px 14px calc(96px + env(safe-area-inset-bottom)); }
+      .pasos { padding: 14px 14px 0; overflow-x: auto; scrollbar-width: none; } .pasos button { flex: none; } .pasos button span { white-space: nowrap; }
+      #salida .tabs-c { display: flex !important; overflow-x: auto; flex-wrap: nowrap; }
+      #salida .tabs-c button { flex: none; white-space: nowrap; }
+      .chip2 { white-space: nowrap; flex: none; }
+      .tabm { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: #0a1120f2; backdrop-filter: blur(14px); border-top: 1px solid var(--borde); padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); }
+      .tabm a { display: grid; justify-items: center; gap: 3px; padding: 6px 0; font-size: 11px; color: var(--tenue); cursor: pointer; min-height: 48px; }
+      .tabm a .ic { width: 22px; height: 22px; } .tabm a.on { color: var(--texto); } .tabm a.on .ic { color: var(--azul-l); }
+      .fab { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 24; height: 50px; padding: 0 18px; border-radius: 16px; background: var(--azul); border: 0; color: #fff; font-weight: 600; box-shadow: 0 10px 30px #3b82f666; }
+      body[data-pant="datos"] .fab { display: none; }
+      .res-g { grid-template-columns: 1fr 1fr; }
+      #salida details.sec { padding: 0 12px; } #salida details.sec table { display: block; overflow-x: auto; white-space: nowrap; }
+      .opciones, .vias { grid-template-columns: 1fr; }
+      .preg, .contrato, details.avanz { padding: 16px; }
+      input, select, .b { min-height: 44px; }
+      .dlg { width: 100vw; max-width: none; border-radius: 22px 22px 0 0; align-self: end; max-height: 86vh; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+      .velo { place-items: end center; }
+    }
+  }
+  @media print { .shell, .cen { display: block; } .grid > aside { display: none; } .grid > main { display: block !important; } }
   @media print {
     body { background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
     body::before, .barra, aside, .no-print, .lupa, .velo, .fantasma { display: none !important; }
@@ -262,81 +412,50 @@
 </style>
 </head>
 <body>
-<header class="arriba no-print">
-  <div class="menu" role="tablist">
-    <span class="logo" title="Atlas – APP Señalización">A</span>
-    <button type="button" data-tab="archivo">Archivo</button>
-    <button type="button" data-tab="plan" class="on">Plan</button>
-    <button type="button" data-tab="senales">Señales</button>
-    <button type="button" data-tab="vista">Vista</button>
-    <button type="button" data-tab="ayuda">Ayuda</button>
-    <span class="m-ctr" id="mCtr"></span>
+<div class="shell">
+<nav class="lat no-print" aria-label="Menú principal">
+  <div class="marca2"><i>A</i><div>Atlas<small>Señalización transitoria</small></div></div>
+  <a class="nv" data-ir="inicio"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /> </svg></span><span>Inicio</span></a>
+  <a class="nv" data-ir="datos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> </svg></span><span>Datos del plan</span></a>
+  <a class="nv" data-ir="lamina"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><span>Lámina</span></a>
+  <a class="nv" data-ir="senales"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><span>Señales</span><em id="nSen"></em></a>
+  <a class="nv" data-ir="conos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /> <path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /> <path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /> <path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /> </svg></span><span>Conos</span><em id="nCon"></em></a>
+  <a class="nv" data-ir="avisos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /> </svg></span><span>Por revisar</span><em id="nAv"></em></a>
+  <nav id="navC" hidden></nav>
+  <div class="lat-pie">
+    <a class="nv" onclick="guardarPlan()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span><span>Guardar plan</span></a>
+    <a class="nv" onclick="document.getElementById('abrirPlan').click()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span><span>Abrir plan</span></a>
+    <a class="nv" onclick="instalarApp()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg></span><span>Instalar app</span></a>
+    <a class="nv" onclick="verNorma('colores')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg></span><span>Norma de señales</span></a>
+    <a class="nv" onclick="verAyuda()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg></span><span>Ayuda</span></a>
+    <input type="file" id="abrirPlan" accept=".json,application/json" hidden>
   </div>
-  <div class="cinta" data-c="archivo" hidden>
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" onclick="guardarPlan()"><svg viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5z M8 3v6h8V3 M8 21v-7h8v7"/></svg>Guardar plan</button>
-      <button type="button" class="bt" onclick="document.getElementById('abrirPlan').click()"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg>Abrir plan</button>
-      <input type="file" id="abrirPlan" accept=".json,application/json" hidden>
-    </div><div class="tit">Plan guardado en un archivo</div></div>
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" onclick="instalarApp()"><svg viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M4 21h16"/></svg>Instalar app</button>
-    </div><div class="tit">App</div></div>
-  </div>
-  <div class="cinta" data-c="plan">
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" data-panel="contrato"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 9h16 M8 13h5"/></svg>Contrato</button>
-      <button type="button" class="bt" data-panel="via"><svg viewBox="0 0 24 24"><path d="M3 18h18 M3 6h18 M3 12h4 M10 12h4 M17 12h4"/></svg>Vía y trabajo</button>
-      <button type="button" class="bt" data-panel="donde"><svg viewBox="0 0 24 24"><path d="M12 21s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Dónde</button>
-      <button type="button" class="bt" data-panel="vel"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3"/></svg>Velocidad</button>
-      <button type="button" class="bt" data-panel="avanz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"/></svg>Opciones</button>
-    </div><div class="tit">Datos</div></div>
-    <div class="grupo"><div class="bts">
-      <div class="seg seg-v" data-for="modo"></div>
-      <button type="button" class="bt azul" onclick="agregarCorteCinta()"><svg viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg>Agregar corte</button>
-      <button type="button" class="bt" onclick="unirCruce()"><svg viewBox="0 0 24 24"><path d="M4 12h6 M14 12h6 M10 8v8 M14 8v8"/></svg>Unir cortes</button>
-    </div><div class="tit">Qué generas</div></div>
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" id="btnWord" onclick="guardarWord()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M9 12h7 M9 16h7"/></svg>Word</button>
-      <button type="button" class="bt" onclick="guardarPdf()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M9 15l3 3 3-3 M12 10v8"/></svg>PDF</button>
-      <button type="button" class="bt" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6 M4 9h16v8H4z M7 14h10v7H7z"/></svg>Imprimir</button>
-      <button type="button" class="bt" onclick="kmlCinta()"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg>KML</button>
-    </div><div class="tit">Exportar</div></div>
-  </div>
-  <div class="cinta" data-c="senales" hidden>
-    <div class="grupo"><div class="bts">
-      <div class="seg seg-v" data-for="clas"></div>
-    </div><div class="tit">Clasificación de la vía</div></div>
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" data-vista="esp"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16 M10 10v9"/></svg>Especificación</button>
-      <button type="button" class="bt" onclick="aviso('Toca una señal en la lámina o en una tabla para ver su ficha: color, medida y retrorreflexión.', 6000)"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5"/></svg>Ficha</button>
-    </div><div class="tit">Ver</div></div>
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" onclick="verNorma('colores')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>Colores</button>
-      <button type="button" class="bt" onclick="verNorma('medidas')"><svg viewBox="0 0 24 24"><path d="M4 20L20 4 M4 4h7 M4 4v7 M20 20h-7 M20 20v-7"/></svg>Medidas</button>
-      <button type="button" class="bt" onclick="verNorma('retro')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4 M12 18v4 M2 12h4 M18 12h4"/></svg>Retrorreflexión</button>
-    </div><div class="tit">Norma MDC Vol. 6</div></div>
-  </div>
-  <div class="cinta" data-c="vista" hidden>
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" data-vista="lam"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 12h18"/></svg>Lámina</button>
-      <button type="button" class="bt" data-vista="res"><svg viewBox="0 0 24 24"><path d="M5 19V9 M12 19V5 M19 19v-7"/></svg>Resumen</button>
-      <button type="button" class="bt" data-vista="par"><svg viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h10"/></svg>Parámetros</button>
-      <button type="button" class="bt" data-vista="sen"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16"/></svg>Señales</button>
-      <button type="button" class="bt" data-vista="esp"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16 M10 10v9"/></svg>Especificación</button>
-      <button type="button" class="bt" data-vista="con"><svg viewBox="0 0 24 24"><path d="M12 4l5 16H7z M9 14h6"/></svg>Conos</button>
-      <button type="button" class="bt rojo" data-vista="av"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z M12 10v5 M12 18v.5"/></svg>Avisos</button>
-    </div><div class="tit">Mostrar u ocultar</div></div>
-  </div>
-  <div class="cinta" data-c="ayuda" hidden>
-    <div class="grupo"><div class="bts">
-      <button type="button" class="bt" onclick="verAyuda()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4 M12 17v.5"/></svg>Cómo se usa</button>
-      <button type="button" class="bt" onclick="verFuentes()"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z M8 12h8 M8 16h8"/></svg>Fuentes</button>
-    </div><div class="tit">Ayuda</div></div>
+</nav>
+<div class="cen">
+<header class="top no-print">
+  <button type="button" class="b ico solo-movil-ico" onclick="irA('inicio')" aria-label="Inicio"><span class="logo2">A</span></button>
+  <div class="miga"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" /> </svg></span><span id="mCtr"></span></div>
+  <div class="esp"></div>
+  <button type="button" class="chip2" id="chipEst" onclick="irA('avisos')"></button>
+  <button type="button" class="b solo-escr" onclick="window.print()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg></span><span>Imprimir</span></button>
+  <div class="menu-exp solo-escr">
+    <button type="button" class="b pri" id="btnExp" aria-haspopup="true"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><span>Exportar</span><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></span></button>
+    <div class="desp" id="despExp" hidden>
+      <button type="button" onclick="guardarWord()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><span id="btnWord">Word (.docx)</span></button>
+      <button type="button" onclick="guardarPdf()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><span>PDF</span></button>
+      <button type="button" onclick="kmlCinta()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>KML para Google Earth</span></button>
+    </div>
   </div>
 </header>
+<div class="pasos no-print" id="pasos">
+  <button type="button" data-paso="contrato"><b>1</b><span>Contrato</span></button>
+  <button type="button" data-paso="via"><b>2</b><span>Vía y trabajo</span></button>
+  <button type="button" data-paso="donde"><b>3</b><span>Dónde</span></button>
+  <button type="button" data-paso="vel"><b>4</b><span>Velocidad</span></button>
+  <button type="button" data-paso="avanz"><b><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg></span></b><span>Opciones</span></button>
+</div>
 <div class="grid">
 <aside>
-<nav id="navC" hidden></nav>
 <form id="f" onsubmit="event.preventDefault(); generar();">
   <div class="contrato" id="contrato" data-panel="contrato">
     <div class="c-res"><span>Contrato</span><b id="cRes">Sin datos</b><button type="button" class="btn chico" id="cCambiar">Cambiar</button></div>
@@ -355,7 +474,7 @@
   </div>
 
   <div class="preg" data-panel="via">
-    <h2>1. ¿Cómo es la vía?</h2>
+    <h2>¿Cómo es la vía?</h2>
     <div class="vias" id="vias"></div>
     <select id="via" class="oculto"><option value="simple">simple</option><option value="unidir">unidir</option><option value="doble">doble</option><option value="nodo">nodo</option></select>
     <select id="trabajo" class="oculto"><option value="">—</option><option value="unidirDer">unidirDer</option><option value="unidirIzq">unidirIzq</option><option value="exterior">exterior</option><option value="centro">centro</option><option value="bermaParte">bermaParte</option><option value="acera">acera</option><option value="aceraPaso">aceraPaso</option><option value="curva">curva</option><option value="movilSimple">movilSimple</option><option value="movilDoble">movilDoble</option><option value="cortaUni">cortaUni</option><option value="dosPistas">dosPistas</option><option value="cruce">cruce</option><option value="desvioOpuesta">desvioOpuesta</option><option value="desvioSimple">desvioSimple</option><option value="desvioDoble">desvioDoble</option><option value="pasoPeatonal">pasoPeatonal</option><option value="semaforoObra">semaforoObra</option><option value="intersec">intersec</option><option value="esquina">esquina</option></select>
@@ -368,7 +487,7 @@
   </div>
 
   <div class="preg" data-panel="donde">
-    <h2>2. ¿Dónde?</h2>
+    <h2>¿Dónde?</h2>
     <label>¿Qué vas a generar?
       <select id="modo" class="oculto"><option value="puntual">Una faena</option><option value="general">Plan general</option><option value="cortes">Varios cortes</option></select>
       <div class="seg" data-for="modo"></div></label>
@@ -397,7 +516,7 @@
   </div>
 
   <div class="preg" data-panel="vel">
-    <h2>3. ¿A qué velocidad?</h2>
+    <h2>¿A qué velocidad?</h2>
     <label>Velocidad normal de la ruta (km/h)</label><div class="chips" data-for="xx"></div><input id="xx" type="hidden" value="100">
     <label>Velocidad durante la obra (km/h)</label><div class="chips" data-for="yy"></div><input id="yy" type="hidden" value="60">
     <div class="error" id="errVel" role="alert"></div>
@@ -439,6 +558,14 @@
 Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).</p>
 </main>
 </div>
+</div></div>
+<nav class="tabm no-print" aria-label="Menú del celular">
+  <a data-ir="datos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> </svg></span><span>Datos</span></a>
+  <a data-ir="lamina"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><span>Lámina</span></a>
+  <a data-ir="senales"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><span>Señales</span></a>
+  <a onclick="verMas()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></span><span>Más</span></a>
+</nav>
+<button type="button" class="fab no-print" onclick="verExportar()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><span>Exportar</span></button>
 <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 <div class="velo no-print" id="velo" role="dialog" aria-modal="true" aria-labelledby="fN"><div class="ficha"><svg class="grande" id="fIco" viewBox="-20 -20 40 40" aria-hidden="true"></svg><div><h4 id="fN"></h4><div class="km" id="fK"></div><p id="fD"></p><div id="fE" class="f-esp"></div><p id="fF" class="fuente"></p><button type="button" id="fCerrar">Cerrar</button></div></div></div>
 <div class="velo no-print" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg"><h4 id="dlgT"></h4><div id="dlgC"></div><button type="button" id="dlgX">Cerrar</button></div></div>
@@ -2730,8 +2857,95 @@ function verFuentes() {
 }
 function actualizarCtr() { document.getElementById('mCtr').textContent = document.getElementById('cRes').textContent; }
 abrirPanel(contrato.classList.contains('abierto') ? 'contrato' : 'via');
+// ---------- Rediseño: pantallas, menú lateral, pasos guiados y celular ----------
+const LU = { ok: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /> </svg></span>`, err: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg></span>`, adv: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span>`, capas: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg></span>`, obra: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="2" y="6" width="20" height="8" rx="1" /> <path d="M17 14v7" /> <path d="M7 14v7" /> <path d="M17 3v3" /> <path d="M7 3v3" /> <path d="M10 14 2.3 6.3" /> <path d="m14 6 7.7 7.7" /> <path d="m8 6 8 8" /> </svg></span>`, mas: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span>`,
+  word: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span>`, pdf: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span>`, kml: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span>`, imp: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg></span>`, ini: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /> </svg></span>`, cono: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /> <path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /> <path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /> <path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /> </svg></span>`,
+  av: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /> </svg></span>`, save: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span>`, abrir: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span>`, inst: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg></span>`, norma: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg></span>`, ayuda: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg></span>`,
+  sig: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>`, atras: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span>` };
+// La vista por bloques de la cinta se reemplaza por pantallas
+OCULTAS = []; aplicarVista = () => {};
+try { localStorage.removeItem(CLAVE_V); } catch (err) { }
+VISTAS.forEach(k => document.body.classList.remove('oc-' + k));
+
+const PANT = { inicio: ['res', 'lam', 'av', 'esp'], lamina: ['lam'], senales: ['sen', 'esp'], conos: ['con', 'par'], avisos: ['av'] };
+function abrirSecs() {
+  const v = PANT[document.body.dataset.pant]; if (!v) return;
+  document.querySelectorAll('#salida details.sec').forEach(d => { if (v.includes(d.dataset.vista)) d.open = true; });
+}
+function irA(p) {
+  document.body.dataset.pant = p;
+  document.querySelectorAll('[data-ir]').forEach(a => a.classList.toggle('on', a.dataset.ir === p));
+  if (p === 'datos') abrirPanel(PANEL || 'contrato');
+  abrirSecs();
+  document.getElementById('despExp').hidden = true;
+  window.scrollTo({ top: 0 });
+  setTimeout(() => { marcarSegs(); if (!document.querySelector('#salida .lupa')) prepararLupa(); }, 30);
+}
+document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', () => irA(a.dataset.ir)));
+
+// Pasos guiados: 1 Contrato · 2 Vía y trabajo · 3 Dónde · 4 Velocidad · Opciones
+const ORDEN_PASOS = ['contrato', 'via', 'donde', 'vel', 'avanz'];
+const abrirPanelBase = abrirPanel;
+abrirPanel = function (p) {
+  abrirPanelBase(p);
+  const i = ORDEN_PASOS.indexOf(p);
+  document.querySelectorAll('#pasos [data-paso]').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('hecho', j < i); });
+};
+document.querySelectorAll('#pasos [data-paso]').forEach(b => b.onclick = () => abrirPanel(b.dataset.paso));
+document.querySelectorAll('aside [data-panel]').forEach(el => {
+  const i = ORDEN_PASOS.indexOf(el.dataset.panel), sig = el.querySelector('.btn.sig');
+  const acc = document.createElement('div'); acc.className = 'acc';
+  if (i > 0) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'b fant'; b.innerHTML = LU.atras + '<span>Atrás</span>';
+    b.onclick = () => abrirPanel(ORDEN_PASOS[i - 1]); acc.appendChild(b);
+  } else acc.appendChild(document.createElement('span'));
+  if (sig) { sig.className = 'b pri'; sig.innerHTML = `<span>${esc(sig.textContent.replace(' →', ''))}</span>` + LU.sig; acc.appendChild(sig); }
+  else { const v = document.createElement('button'); v.type = 'button'; v.className = 'b pri'; v.innerHTML = '<span>Ver el plan</span>' + LU.sig; v.onclick = () => irA('inicio'); acc.appendChild(v); }
+  (el.querySelector('.c-campos') || el.querySelector('details > div') || el).appendChild(acc);
+});
+
+// Estado en la barra superior y contadores del menú
+function actualizarEstado() {
+  const r = ULTIMO, chip = document.getElementById('chipEst'), hay = !!document.querySelector('#salida .lamina');
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  if (!r || !hay) { chip.className = 'chip2 err'; chip.innerHTML = LU.err + '<span>Faltan datos</span>'; set('nSen', ''); set('nCon', ''); set('nAv', ''); return; }
+  const cruces = r.rev ? r.rev.filter(t => !t.ok).length : 0, nav = (r.avKml || []).length + (r.av || []).length;
+  chip.className = 'chip2 ' + (cruces ? 'err' : nav ? 'adv' : 'ok');
+  chip.innerHTML = (cruces ? LU.err : nav ? LU.adv : LU.ok) + `<span>${cruces ? cruces + (cruces === 1 ? ' cruce entre cortes' : ' cruces entre cortes') : nav ? nav + (nav === 1 ? ' aviso' : ' avisos') : 'Sin avisos'}</span>`;
+  set('nSen', r.nSen || (r.senales.filter(g => g.tipo !== 'veh').length + (r.generales ? r.generales.length : 0)));
+  set('nCon', r.total); set('nAv', nav || '');
+}
+// Menú Exportar
+document.getElementById('btnExp').onclick = ev => { ev.stopPropagation(); const d = document.getElementById('despExp'); d.hidden = !d.hidden; };
+document.addEventListener('click', () => { document.getElementById('despExp').hidden = true; });
+
+// Cortes en el menú lateral
+renderNav = function () {
+  const nav = document.getElementById('navC'), r = ULTIMO;
+  if (!r || !r.cortes || !document.querySelector('#salida .lam-c')) { nav.hidden = true; nav.innerHTML = ''; return; }
+  const malo = n => r.rev.some(t => !t.ok && (t.a === n || t.b === n));
+  nav.hidden = false;
+  nav.innerHTML = `<div class="gtit">Cortes</div><a data-n="0" class="nv${TAB_C === 0 ? ' on' : ''}">${LU.capas}<span>General</span></a>`
+    + r.cortes.map(k => `<a data-n="${k.n}" class="nv${TAB_C === k.n ? ' on' : ''}">${LU.obra}<span>C${k.n} · km ${fmtKm(k.r.W1)}–${fmtKm(k.r.W2)}</span>${malo(k.n) ? '<em class="err">cruce</em>' : ''}</a>`).join('')
+    + `<a class="nv add" data-add="1">${LU.mas}<span>Agregar corte</span></a>`;
+};
+document.getElementById('navC').addEventListener('click', ev => { if (ev.target.closest('a[data-n]')) irA('lamina'); });
+
+// Celular: hojas «Más» y «Exportar»
+function hoja(items) {
+  return `<div class="hoja">${items.map(([ic, t, fn]) => `<button type="button" class="hoja-b" onclick="document.getElementById('dlg').classList.remove('on'); ${fn}">${ic}<span>${t}</span></button>`).join('')}</div>`;
+}
+function verMas() {
+  abrirDlg('Más', hoja([[LU.ini, 'Inicio', "irA('inicio')"], [LU.cono, 'Conos y parámetros', "irA('conos')"], [LU.av, 'Por revisar', "irA('avisos')"],
+    [LU.imp, 'Imprimir', 'window.print()'], [LU.save, 'Guardar plan', 'guardarPlan()'], [LU.abrir, 'Abrir plan', "document.getElementById('abrirPlan').click()"],
+    [LU.inst, 'Instalar app', 'instalarApp()'], [LU.norma, 'Norma de señales', "verNorma('colores')"], [LU.ayuda, 'Ayuda', 'verAyuda()']]));
+}
+function verExportar() {
+  abrirDlg('Exportar', hoja([[LU.word, 'Word (.docx)', 'guardarWord()'], [LU.pdf, 'PDF', 'guardarPdf()'], [LU.kml, 'KML para Google Earth', 'kmlCinta()'], [LU.imp, 'Imprimir', 'window.print()']]));
+}
+irA(contrato.classList.contains('abierto') ? 'datos' : 'inicio');
 const generarConLamina = generar;
-generar = function () { generarConLamina(); organizarSalida(); asistente(); marcarVistas(); aplicarVista(); renderNav(); actualizarCtr(); };
+generar = function () { generarConLamina(); organizarSalida(); asistente(); marcarVistas(); aplicarVista(); renderNav(); actualizarCtr(); actualizarEstado(); abrirSecs(); };
 
 generar();
 </script>
