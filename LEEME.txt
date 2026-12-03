@@ -1,0 +1,20 @@
+ATLAS – APP SEÑALIZACIÓN
+Plan de señalización transitoria según el Manual de Carreteras, Vol. 6, Capítulo 5.
+
+EN EL COMPUTADOR (Windows)
+1. Descomprime el archivo .zip (clic derecho > «Extraer todo»).
+2. Abre la carpeta y haz doble clic en «Instalar.cmd».
+3. En el escritorio aparece «Atlas - APP Señalización». Funciona sin internet.
+Para actualizar: repite los pasos con el .zip nuevo.
+
+EN EL CELULAR
+Abre el link que te enviaron y elige «Agregar a la pantalla de inicio» (Android: menú ⋮; iPhone: botón Compartir).
+Después de abrirla una vez con internet, funciona sin conexión.
+
+DATOS
+Lo que escribes (contrato, cortes) se guarda solo en ese equipo o celular. No se envía a ninguna parte.
+El trazado KML, el logo y la imagen de ubicación no se guardan.
+
+AVISO
+El cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).
+Los valores marcados [VERIFICAR] o [criterio] los decide el profesional responsable.
