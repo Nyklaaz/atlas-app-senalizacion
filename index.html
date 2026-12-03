@@ -29,9 +29,9 @@
   .btn:hover, button:hover { border-color: var(--azul); transform: translateY(-1px); }
   .btn:active, button:active { transform: scale(.97); }
   .btn.prim { background: var(--azul); border-color: var(--azul); font-weight: 600; }
-  .grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 20px; padding: 20px 22px; max-width: 1600px; margin: auto; align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(300px,380px) minmax(0,1fr); gap: 20px; padding: 20px 22px; max-width: 1600px; margin: auto; align-items: start; }
   @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
-  aside { position: sticky; top: 80px; max-height: calc(100vh - 96px); overflow: auto; padding-right: 4px; }
+  aside { position: sticky; top: 178px; max-height: calc(100vh - 194px); overflow: auto; padding-right: 4px; }
   @media (max-width: 1000px) { aside { position: static; max-height: none; } }
   .paso { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--r); margin-bottom: 12px; overflow: hidden; transition: border-color var(--t); }
   .paso.activo { border-color: var(--azul); box-shadow: 0 0 0 1px var(--azul) inset; }
@@ -196,6 +196,52 @@
   .tabs-c button.on { background: var(--azul); border-color: var(--azul); color: #fff; }
   .lam-c:not(.on) { display: none; }
   .planta-cortes { display: block; }
+  /* Cinta de pestañas */
+  .arriba { position: sticky; top: 0; z-index: 10; background: #050810; border-bottom: 1px solid var(--borde); }
+  .menu { display: flex; align-items: center; gap: 2px; padding: 6px 14px 0; overflow-x: auto; }
+  .menu .logo { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--azul); display: grid; place-items: center; font-weight: 800; margin-right: 10px; }
+  .menu button { height: auto; background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--suave); font-size: 15px; padding: 8px 14px 9px; }
+  .menu button:hover { transform: none; color: var(--texto); }
+  .menu button.on { color: var(--texto); border-bottom-color: var(--azul); }
+  .m-ctr { margin-left: auto; font-size: 12px; color: var(--suave); white-space: nowrap; padding-left: 12px; }
+  .cinta { display: flex; align-items: stretch; padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--borde); overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--borde) transparent; }
+  .cinta[hidden] { display: none; }
+  .grupo { display: flex; flex-direction: column; padding: 0 10px; border-right: 1px solid var(--borde); flex: none; }
+  .grupo .bts { display: flex; gap: 4px; flex: 1; align-items: center; }
+  .grupo .tit { text-align: center; font-size: 11px; color: var(--suave); padding-top: 4px; }
+  .bt { height: auto; width: 82px; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 8px 4px; background: none; border: 1px solid transparent; border-radius: 9px; font-size: 12px; text-align: center; line-height: 1.2; }
+  .bt:hover { background: var(--panel2); border-color: var(--borde); transform: none; }
+  .bt.on { background: #10224a; border-color: var(--azul); }
+  .bt svg { width: 28px; height: 28px; stroke: var(--texto); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .bt.azul svg { stroke: var(--azul); } .bt.rojo svg { stroke: var(--rojo); }
+  .cinta .seg-v { flex-direction: column; gap: 3px; margin: 0; padding: 3px; min-width: 120px; }
+  .cinta .seg-v .pil { display: none; }
+  .cinta .seg-v button { height: 28px; flex: none; }
+  .cinta .seg-v button.on { background: var(--azul); }
+  /* Paneles del asistente: uno a la vez */
+  aside [data-panel]:not(.visible) { display: none; }
+  .btn.sig { margin-top: 14px; width: 100%; justify-content: center; background: transparent; color: #7fb0ff; }
+  #navC { background: var(--panel); border: 1px solid var(--borde); border-radius: 14px; padding: 8px; margin-bottom: 14px; }
+  #navC .n-tit { font-size: 12px; color: var(--suave); margin: 4px 8px 6px; }
+  #navC a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 13px; }
+  #navC a:hover { background: var(--panel2); }
+  #navC a small { margin-left: auto; color: var(--suave); font-size: 11px; }
+  #navC a.on { background: #10224a; box-shadow: inset 3px 0 0 var(--azul); }
+  #navC a.mal small { color: var(--rojo); } #navC a.add { color: var(--suave); }
+  @media screen { #salida .tabs-c { display: none; }
+    body.oc-lam #salida [data-vista="lam"], body.oc-res #salida [data-vista="res"], body.oc-par #salida [data-vista="par"], body.oc-sen #salida [data-vista="sen"],
+    body.oc-esp #salida [data-vista="esp"], body.oc-con #salida [data-vista="con"], body.oc-av #salida [data-vista="av"] { display: none !important; } }
+  /* Muestra de color y ventanas */
+  .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 1px solid #111; vertical-align: -2px; margin-right: 6px; }
+  .f-esp { font-size: 13px; line-height: 1.5; margin: 6px 0; } .f-esp .sw { border-color: #fff8; }
+  .dlg { width: min(760px, 94vw); max-height: 84vh; overflow: auto; background: #0e1526f5; border: 1px solid var(--azul); border-radius: 18px; padding: 20px 22px;
+    transform: translateY(18px) scale(.97); transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
+  .velo.on .dlg { transform: none; }
+  .dlg h4 { margin: 0 0 8px; font-size: 18px; } .dlg h3 { font-size: 14px; margin: 18px 0 6px; color: #7fb0ff; }
+  .dlg ul, .dlg ol { padding-left: 20px; line-height: 1.6; font-size: 13px; } .dlg p { font-size: 13px; line-height: 1.5; color: var(--texto); }
+  .dlg table { border-spacing: 0 3px; } .dlg td, .dlg th { padding: 6px 8px; }
+  .dlg > button { margin-top: 12px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr !important; } .m-ctr { display: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   @media print {
     body { background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
@@ -216,18 +262,83 @@
 </style>
 </head>
 <body>
-<header class="barra">
-  <div class="marca"><i>A</i><div>Atlas – APP Señalización<br><small>Señalización transitoria · MDC Capítulo 5</small></div></div>
-  <div class="esp"></div>
-  <button class="btn" type="button" onclick="generar()">Actualizar lámina</button>
-  <button class="btn" type="button" onclick="guardarPdf()">Guardar PDF</button>
-  <button class="btn" type="button" id="btnWord" onclick="guardarWord()">Guardar Word</button>
-  <button class="btn prim" type="button" onclick="window.print()">Imprimir lámina</button>
+<header class="arriba no-print">
+  <div class="menu" role="tablist">
+    <span class="logo" title="Atlas – APP Señalización">A</span>
+    <button type="button" data-tab="archivo">Archivo</button>
+    <button type="button" data-tab="plan" class="on">Plan</button>
+    <button type="button" data-tab="senales">Señales</button>
+    <button type="button" data-tab="vista">Vista</button>
+    <button type="button" data-tab="ayuda">Ayuda</button>
+    <span class="m-ctr" id="mCtr"></span>
+  </div>
+  <div class="cinta" data-c="archivo" hidden>
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" onclick="guardarPlan()"><svg viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5z M8 3v6h8V3 M8 21v-7h8v7"/></svg>Guardar plan</button>
+      <button type="button" class="bt" onclick="document.getElementById('abrirPlan').click()"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg>Abrir plan</button>
+      <input type="file" id="abrirPlan" accept=".json,application/json" hidden>
+    </div><div class="tit">Plan guardado en un archivo</div></div>
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" onclick="instalarApp()"><svg viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M4 21h16"/></svg>Instalar app</button>
+    </div><div class="tit">App</div></div>
+  </div>
+  <div class="cinta" data-c="plan">
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" data-panel="contrato"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 9h16 M8 13h5"/></svg>Contrato</button>
+      <button type="button" class="bt" data-panel="via"><svg viewBox="0 0 24 24"><path d="M3 18h18 M3 6h18 M3 12h4 M10 12h4 M17 12h4"/></svg>Vía y trabajo</button>
+      <button type="button" class="bt" data-panel="donde"><svg viewBox="0 0 24 24"><path d="M12 21s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Dónde</button>
+      <button type="button" class="bt" data-panel="vel"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3"/></svg>Velocidad</button>
+      <button type="button" class="bt" data-panel="avanz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"/></svg>Opciones</button>
+    </div><div class="tit">Datos</div></div>
+    <div class="grupo"><div class="bts">
+      <div class="seg seg-v" data-for="modo"></div>
+      <button type="button" class="bt azul" onclick="agregarCorteCinta()"><svg viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg>Agregar corte</button>
+      <button type="button" class="bt" onclick="unirCruce()"><svg viewBox="0 0 24 24"><path d="M4 12h6 M14 12h6 M10 8v8 M14 8v8"/></svg>Unir cortes</button>
+    </div><div class="tit">Qué generas</div></div>
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" id="btnWord" onclick="guardarWord()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M9 12h7 M9 16h7"/></svg>Word</button>
+      <button type="button" class="bt" onclick="guardarPdf()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M9 15l3 3 3-3 M12 10v8"/></svg>PDF</button>
+      <button type="button" class="bt" onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6 M4 9h16v8H4z M7 14h10v7H7z"/></svg>Imprimir</button>
+      <button type="button" class="bt" onclick="kmlCinta()"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/></svg>KML</button>
+    </div><div class="tit">Exportar</div></div>
+  </div>
+  <div class="cinta" data-c="senales" hidden>
+    <div class="grupo"><div class="bts">
+      <div class="seg seg-v" data-for="clas"></div>
+    </div><div class="tit">Clasificación de la vía</div></div>
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" data-vista="esp"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16 M10 10v9"/></svg>Especificación</button>
+      <button type="button" class="bt" onclick="aviso('Toca una señal en la lámina o en una tabla para ver su ficha: color, medida y retrorreflexión.', 6000)"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5"/></svg>Ficha</button>
+    </div><div class="tit">Ver</div></div>
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" onclick="verNorma('colores')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>Colores</button>
+      <button type="button" class="bt" onclick="verNorma('medidas')"><svg viewBox="0 0 24 24"><path d="M4 20L20 4 M4 4h7 M4 4v7 M20 20h-7 M20 20v-7"/></svg>Medidas</button>
+      <button type="button" class="bt" onclick="verNorma('retro')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4 M12 18v4 M2 12h4 M18 12h4"/></svg>Retrorreflexión</button>
+    </div><div class="tit">Norma MDC Vol. 6</div></div>
+  </div>
+  <div class="cinta" data-c="vista" hidden>
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" data-vista="lam"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 12h18"/></svg>Lámina</button>
+      <button type="button" class="bt" data-vista="res"><svg viewBox="0 0 24 24"><path d="M5 19V9 M12 19V5 M19 19v-7"/></svg>Resumen</button>
+      <button type="button" class="bt" data-vista="par"><svg viewBox="0 0 24 24"><path d="M4 6h16 M4 12h16 M4 18h10"/></svg>Parámetros</button>
+      <button type="button" class="bt" data-vista="sen"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16"/></svg>Señales</button>
+      <button type="button" class="bt" data-vista="esp"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16 M10 10v9"/></svg>Especificación</button>
+      <button type="button" class="bt" data-vista="con"><svg viewBox="0 0 24 24"><path d="M12 4l5 16H7z M9 14h6"/></svg>Conos</button>
+      <button type="button" class="bt rojo" data-vista="av"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z M12 10v5 M12 18v.5"/></svg>Avisos</button>
+    </div><div class="tit">Mostrar u ocultar</div></div>
+  </div>
+  <div class="cinta" data-c="ayuda" hidden>
+    <div class="grupo"><div class="bts">
+      <button type="button" class="bt" onclick="verAyuda()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4 M12 17v.5"/></svg>Cómo se usa</button>
+      <button type="button" class="bt" onclick="verFuentes()"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z M8 12h8 M8 16h8"/></svg>Fuentes</button>
+    </div><div class="tit">Ayuda</div></div>
+  </div>
 </header>
 <div class="grid">
 <aside>
+<nav id="navC" hidden></nav>
 <form id="f" onsubmit="event.preventDefault(); generar();">
-  <div class="contrato" id="contrato">
+  <div class="contrato" id="contrato" data-panel="contrato">
     <div class="c-res"><span>Contrato</span><b id="cRes">Sin datos</b><button type="button" class="btn chico" id="cCambiar">Cambiar</button></div>
     <div class="c-campos">
       <label>Ruta <input id="ruta" value="" placeholder="Ruta K-60"></label>
@@ -236,11 +347,14 @@
       <label>Tipo de vía
         <select id="tipo" class="oculto"><option value="rural">Rural</option><option value="urbana">Urbana</option><option value="autopista">Urb. autopista</option></select>
         <div class="seg" data-for="tipo"></div></label>
+      <label>Clasificación (MDC Vol. 6: fija el tamaño mínimo de las señales)
+        <select id="clas" class="oculto"><option value="camino">Camino</option><option value="carretera">Carretera</option></select>
+        <div class="seg" data-for="clas"></div></label>
       <div class="c-pie"><button type="button" class="btn prim" id="cListo">Listo</button><span>Se guarda solo en este equipo, no se sube a ninguna parte.</span></div>
     </div>
   </div>
 
-  <div class="preg">
+  <div class="preg" data-panel="via">
     <h2>1. ¿Cómo es la vía?</h2>
     <div class="vias" id="vias"></div>
     <select id="via" class="oculto"><option value="simple">simple</option><option value="unidir">unidir</option><option value="doble">doble</option><option value="nodo">nodo</option></select>
@@ -253,7 +367,7 @@
     <select id="ctlUrb" class="oculto"><option value="pare">PARE/SIGA</option><option value="semaforo">Semáforo</option><option value="preferencia">Preferencia</option></select>
   </div>
 
-  <div class="preg">
+  <div class="preg" data-panel="donde">
     <h2>2. ¿Dónde?</h2>
     <label>¿Qué vas a generar?
       <select id="modo" class="oculto"><option value="puntual">Una faena</option><option value="general">Plan general</option><option value="cortes">Varios cortes</option></select>
@@ -282,14 +396,14 @@
     <label class="solo-flujod check"><input id="visib" type="checkbox"> Desde la primera señal se ve el tránsito contrario a 100 m o más</label>
   </div>
 
-  <div class="preg">
+  <div class="preg" data-panel="vel">
     <h2>3. ¿A qué velocidad?</h2>
     <label>Velocidad normal de la ruta (km/h)</label><div class="chips" data-for="xx"></div><input id="xx" type="hidden" value="100">
     <label>Velocidad durante la obra (km/h)</label><div class="chips" data-for="yy"></div><input id="yy" type="hidden" value="60">
     <div class="error" id="errVel" role="alert"></div>
   </div>
 
-  <details class="avanz"><summary>Opciones avanzadas</summary><div>
+  <details class="avanz" data-panel="avanz"><summary>Opciones avanzadas</summary><div>
     <label>Tipo de calzada (se ajusta solo al elegir el trabajo)
       <select id="calzada"><option value="bi">Una calzada, doble sentido</option><option value="uni">Una calzada, un solo sentido</option><option value="doble">Doble calzada: obra en la mediana (5.7.5.2)</option><option value="doble2">Doble calzada: una pista en cada sentido (5.7.5.3)</option></select></label>
     <label>Ancho de la pista o franja que se cierra (m) <input id="a" value="3,5"></label>
@@ -326,14 +440,15 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
 </main>
 </div>
 <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
-<div class="velo no-print" id="velo" role="dialog" aria-modal="true" aria-labelledby="fN"><div class="ficha"><svg class="grande" id="fIco" viewBox="-20 -20 40 40" aria-hidden="true"></svg><div><h4 id="fN"></h4><div class="km" id="fK"></div><p id="fD"></p><p id="fF" class="fuente"></p><button type="button" id="fCerrar">Cerrar</button></div></div></div>
+<div class="velo no-print" id="velo" role="dialog" aria-modal="true" aria-labelledby="fN"><div class="ficha"><svg class="grande" id="fIco" viewBox="-20 -20 40 40" aria-hidden="true"></svg><div><h4 id="fN"></h4><div class="km" id="fK"></div><p id="fD"></p><div id="fE" class="f-esp"></div><p id="fF" class="fuente"></p><button type="button" id="fCerrar">Cerrar</button></div></div></div>
+<div class="velo no-print" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg"><h4 id="dlgT"></h4><div id="dlgC"></div><button type="button" id="dlgX">Cerrar</button></div></div>
 
 <script>
 // <calc>
 const NORMA = {
   // Tabla 5.2-3, pág. 5-12 (velocidad máxima ANTES de la zona; 40 = "menor o igual a 40")
   D_RURAL: {40:100, 50:150, 60:200, 70:270, 80:350, 90:400, 100:500, 110:550, 120:650},
-  D_URBANA: {40:30, 50:60, 60:150, 70:250, 80:350, 90:400, 100:500},
+  D_URBANA: {40:30, 50:60, 60:150, 70:250, 80:350, 90:500, 100:500},   // 90 km/h: 500 m según Tabla 6.402.202.A del MDC Vol. 6 (el Cap. 5 dice 400 m)
   // Tabla 5.3-7 y 5.3-8, pág. 5-34 (velocidad máxima EN la zona)
   LS: {40:20, 50:30, 60:45, 70:70, 80:90, 90:110, 100:130},
   AS: {40:0.5, 50:1.2, 60:1.2, 70:1.2, 80:2.0, 90:2.0, 100:2.0},
@@ -405,6 +520,7 @@ function calcular(e) {
   const rD = porVelocidad(tablaD, e.xx);
   if (rD.valor === null) return { error: `XX = ${e.xx} km/h no está en la Tabla 5.2-3 para vía ${e.tipo === 'urbana' ? 'urbana' : 'rural'} (pág. 5-12).` };
   const D = rD.valor;
+  if (urb && rD.fila === 90) info.push('D urbana a 90 km/h: 500 m según la Tabla 6.402.202.A del MDC Vol. 6; la Tabla 5.2-3 del Cap. 5 dice 400 m. Se usa el valor mayor.');
   if (rD.nota === 'superior') av.push(`XX = ${e.xx} km/h no es fila de la Tabla 5.2-3; se usó la fila ${rD.fila} km/h (más exigente).`);
   if (e.tipo === 'autopista') info.push('Urbana con características de autopista: D se toma de la columna rural (pág. 5-12).');
 
@@ -896,11 +1012,82 @@ function revisarCortes(cortes) {   // cortes ordenados por km: [{ n, r }]
   }
   return out;
 }
+
+// ---------- Especificación de señales: color, medida y retrorreflexión (MDC Vol. 6, Sección 6.403) ----------
+const ESPEC = {
+  // Lado del rombo de advertencia y diámetro de la reglamentaria circular (mm) por velocidad (hasta V km/h).
+  // Texto de las láminas del Cap. 6.302 (MDC Vol. 6); coincide con los mínimos de 6.403.204 (80 cm a 60 km/h, 100 cm a 80 km/h). [VERIFICAR lámina]
+  ADV: [[50, 600], [70, 800], [90, 1000], [110, 1200], [999, 1400]],
+  REG: [[50, 500], [70, 600], [90, 800], [110, 1000], [999, 1200]],
+  MIN: { camino: 60, carretera: 80 },   // 6.403.204: velocidad mínima para dimensionar
+  // Tabla 6.403.203.A (cd·lx⁻¹·m⁻²), ángulos [entrada/observación]: -4°/0,2° · 30°/0,2° · -4°/0,5° · 30°/0,5°
+  RET_ANG: ['−4° / 0,2°', '30° / 0,2°', '−4° / 0,5°', '30° / 0,5°'],
+  RET: { naranjo: [80, 48, 24, 20], blanco: [200, 120, 76, 52], limon: [240, 136, 160, 88], amarilloF: [184, 104, 128, 65], naranjoF: [92, 52, 58, 33] },
+  COLOR: {
+    amarilloF: ['Amarillo fluorescente, leyenda negra', '#f4ff1a', 'Tipo IX'],
+    naranjoF: ['Naranjo fluorescente, leyenda negra', '#ff6a13', 'Tipo IX'],
+    naranjo: ['Naranjo, leyenda y orla negras', '#f7941d', '80 % del Tipo III'],
+    blanco: ['Blanco, orla roja, símbolo negro', '#ffffff', '80 % del Tipo III']
+  }
+};
+// Arma la función que especifica cada señal de un resultado r (calcular) con los datos e
+function especificar(r, e) {
+  const clas = e.clas === 'carretera' ? 'carretera' : 'camino', vMin = ESPEC.MIN[clas];
+  const lista = r.senales.concat(r.generales || []);
+  const uRR = {}, pt1 = {};
+  lista.forEach(sg => {
+    if (!sg.signo) return;
+    const u = sg.signo * sg.x;
+    if (sg.cod === `VELOCIDAD MÁXIMA ${e.yy}` && (uRR[sg.signo] === undefined || u < uRR[sg.signo])) uRR[sg.signo] = u;
+    if (sg.cod === 'PT-1' && (!pt1[sg.signo] || u < pt1[sg.signo].u)) pt1[sg.signo] = { u, sg };
+  });
+  const fila = (t, v) => t.find(([vv]) => v <= vv)[1];
+  return sg => {
+    const c = sg.cod;
+    if (sg.tipo === 'veh' || sg.tipo === 'ctl' || /^(BANDERERO|SEMÁFORO$|FLECHA LUMINOSA|DELINEADORES|BARRERA|VEHÍCULO)/.test(c)) return null;
+    const enObra = sg.signo && uRR[sg.signo] !== undefined && sg.signo * sg.x > uRR[sg.signo] + 0.5;
+    const v = enObra ? e.yy : e.xx, vu = Math.max(v, vMin);
+    const velTxt = vu > v ? `${vu} km/h (mínimo para ${clas})` : `${vu} km/h (${enObra ? 'velocidad en la obra' : 'velocidad antes de la obra'})`;
+    const fteMed = `6.403.204; lámina Cap. 6.302 [VERIFICAR lámina]`;
+    let forma, col, medida, ver = false, nota = '';
+    if (/^(VELOCIDAD|NO ADELANTAR|FIN NO ADELANTAR|PASO OBLIGADO)/.test(c)) {
+      forma = 'Circular'; col = 'blanco'; medida = `Ø ${fila(ESPEC.REG, vu) / 10} cm`;
+      if (c.startsWith('PASO')) { ver = true; nota = 'Color y diseño de la PASO OBLIGADO según Cap. 6.302 [VERIFICAR]'; }
+    } else if (c.startsWith('CEDA')) {
+      forma = 'Triangular'; col = 'blanco'; medida = 'Según lámina Cap. 6.302 [VERIFICAR]'; ver = true;
+    } else if (/^(ITP|DESVÍO|PEATONES|SEMÁFORO FUERA|CRUCE PEATONAL|LUZ ROJA)/.test(c)) {
+      forma = 'Rectangular (letrero)'; col = 'naranjo'; medida = 'Según leyenda: altura de letra Tabla 6.302.603.A [VERIFICAR]'; ver = true;
+    } else {
+      forma = 'Rombo'; const l = fila(ESPEC.ADV, vu) / 10; medida = `${l} × ${l} cm`;
+      if (c === 'PT-1') {
+        const primera = pt1[sg.signo] && pt1[sg.signo].sg === sg;
+        col = primera ? 'amarilloF' : 'naranjoF';
+        nota = primera ? 'Primera señal de la zona de advertencia: amarillo fluorescente (6.403.402(2)).' : 'PT-1 siguiente (PT(E)-1): naranjo fluorescente en caminos de Vialidad (6.403.402(2)).';
+      } else col = 'naranjo';
+      if (c.startsWith('TRABAJADORES')) nota = 'El Cap. 5 la indica amarilla; el MDC Vol. 6 pide naranjo para las señales de obra (6.403.402(2)). [VERIFICAR]';
+    }
+    const [colTxt, hex, tipoRet] = ESPEC.COLOR[col];
+    const retKey = col === 'blanco' ? 'blanco' : col;
+    return { forma, col, colTxt, hex, medida, vel: velTxt, ret: `${tipoRet} · mín. ${ESPEC.RET[retKey][0]}`, ver, nota,
+      fte: `Color 6.403.402(2) / 6.403.302 · medida ${fteMed} · retrorreflexión Tabla 6.403.203.A` };
+  };
+}
+function anotarEspec(r, e) { const f = especificar(r, e); r.senales.concat(r.generales || []).forEach(sg => { sg.__esp = f(sg); }); }
+// Agrupa por señal + color + medida, con cantidad
+function agruparEspec(lista) {
+  const g = new Map();
+  lista.forEach(sg => {
+    const es = sg.__esp; if (!es) return;
+    const k = [sg.cod, es.col, es.medida].join('|');
+    if (!g.has(k)) g.set(k, { cod: sg.cod, es, n: 0 }); g.get(k).n++;
+  });
+  return [...g.values()];
+}
 // </calc>
 
 function leer() {
   const g = id => document.getElementById(id).value;
-  return { modo: g('modo'), lmod: Number(g('lmod')), reit: Number(g('reit')) || 0,
+  return { modo: g('modo'), clas: g('clas'), lmod: Number(g('lmod')), reit: Number(g('reit')) || 0,
     ruta: g('ruta'), tipo: g('tipo'), calzada: g('calzada'), faja: g('faja'), sentido: Number(g('sentido')),
     r1: parseKm(g('r1')), r2: parseKm(g('r2')), w1: parseKm(g('w1')), w2: parseKm(g('w2')),
     xx: Number(g('xx')), yy: Number(g('yy')), a: Number(String(g('a')).replace(',', '.')),
@@ -1119,6 +1306,7 @@ function generarBase() {
   } else { REL = null; r = calcular(e); }
   if (r.error) { out.innerHTML = `<h2>Resultado</h2><ul class="avisos"><li>${esc(r.error)}</li></ul>`; document.getElementById('kmlInfo').innerHTML = ''; return; }
   r.lista = gen ? r.generales : r.senales;
+  anotarEspec(r, e);
   ULTIMO = r;
   r.senales.forEach((s, i) => { s.__k = 'm' + i; }); (r.generales || []).forEach((s, i) => { s.__k = 'g' + i; });
   const avKml = infoKml(e, r); r.avKml = avKml;
@@ -1145,6 +1333,7 @@ function generarBase() {
   <table>${thSen.replace('POS', gen ? 'Posición' : 'km').replace(conCoord && gen ? '<th>Lat, Lon (WGS84)</th>' : '@@', '')}`;
   r.senales.forEach(sg => { h += filaSenal(sg, r, e, conCoord && !gen, !gen); });
   h += `</table><p class="fuente">Lado: costado derecho del sentido indicado (§5.2.2, pág. 5-8). Altura del borde inferior en vía rural: 1,5 a 2,2 m; urbana con solera: 1,8 a 2,2 m (Tabla 5.2-2, pág. 5-9).${conCoord ? ' Coordenadas: sobre el trazado KML, desplazadas 6 m a la derecha del tránsito; verificar en terreno.' : ''}</p>
+  ${tablaEspec(r.senales.concat(r.generales || []))}
   <h2>Conos${gen ? ' por módulo' : ''}</h2>
   <table><tr><th>Tramo</th><th>Largo</th><th>Separación</th><th>Cantidad</th><th>Fuente</th></tr>`;
   r.conos.forEach(c => { h += `<tr><td>${c.tramo}</td><td class="n">${fmtNum(c.largo)} m</td><td class="n">${fmtNum(c.sep, 2)} m</td><td class="n">${c.n}</td><td class="fuente">${c.fte}</td></tr>`; });
@@ -1653,6 +1842,7 @@ function armarDocx(e, r, img, pos) {
   b.push(titulo(gen ? 'Señales del módulo tipo (F = inicio de la faena, en el sentido afectado)' : 'Señales (ordenadas por km)'));
   b.push(wTabla([gen ? 'Posición' : 'km', 'Sentido', 'Señal', 'Descripción', 'Placa', ...(conCoord && !gen ? ['Lat, Lon (WGS84)'] : []), 'Fuente'], r.senales.map(sg => filaSen(sg, !gen)), anchosSen(conCoord && !gen)));
   b.push(wPar(wRun('Lado: costado derecho del sentido indicado (§5.2.2, pág. 5-8). Altura del borde inferior en vía rural 1,5 a 2,2 m; urbana con solera 1,8 a 2,2 m (Tabla 5.2-2, pág. 5-9).', { sz: 15, color: '444444' })));
+  b.push(...wEspec(r.senales.concat(r.generales || []), titulo));
   b.push(titulo('Conos' + (gen ? ' por módulo' : '')));
   b.push(wTabla(['Tramo', 'Largo', 'Separación', 'Cantidad', 'Fuente'], r.conos.map(c => [c.tramo, `${fmtNum(c.largo)} m`, `${fmtNum(c.sep, 2)} m`, String(c.n), c.fte])
     .concat([[`TOTAL MÍNIMO${gen ? ' POR MÓDULO' : ''}`, '', '', String(r.total), `Altura mínima ${r.altura} cm (Tabla 5.3-2, pág. 5-25)${r.lucesTxt ? ' · ' + r.lucesTxt : ''}`]]), [3800, 1300, 1400, 1200, 6900]));
@@ -1737,6 +1927,7 @@ function armarDocxCortes(e, R, img) {
     b.push(wTabla(['Tramo', 'Largo', 'Separación', 'Cantidad', 'Fuente'], r.conos.map(c => [c.tramo, `${fmtNum(c.largo)} m`, `${fmtNum(c.sep, 2)} m`, String(c.n), c.fte])
       .concat([['TOTAL MÍNIMO', '', '', String(r.total), `Altura mínima ${r.altura} cm (Tabla 5.3-2, pág. 5-25)${r.lucesTxt ? ' · ' + r.lucesTxt : ''}`]]), [3800, 1300, 1400, 1200, 6900]));
   });
+  b.push(wSalto(), ...wEspec(R.senales, titulo));
   // Final: revisión entre cortes y avisos
   b.push(wSalto(), titulo('Revisión entre cortes [criterio]'));
   if (R.rev.length) R.rev.forEach(t => b.push(wPar(wRun('• ' + textoRev(t), t.ok ? { sz: 17 } : { color: 'C00000', sz: 17 }))));
@@ -1766,6 +1957,15 @@ function armarDocxCortes(e, R, img) {
   media.forEach(m => arch.push({ nombre: 'word/media/' + m.nombre, datos: m.datos }));
   if (img.logo) arch.push({ nombre: 'word/media/logo.png', datos: img.logo });
   return zipear(arch);
+}
+
+// Tabla de especificación de señales para el Word: devuelve [título, tabla] o []
+function wEspec(lista, titulo) {
+  const g = agruparEspec(lista); if (!g.length) return [];
+  return [titulo('Especificación de señales (MDC Vol. 6)'),
+    wTabla(['Señal', 'Cant.', 'Forma', 'Color', 'Medida', 'Retrorreflexión mín.', 'Fuente'],
+      g.map(({ cod, es, n }) => [limpio(cod), String(n), es.forma, es.colTxt, `${es.medida}\n${es.vel}`, es.ret, es.fte + (es.nota ? '\n' + es.nota : '')]),
+      [2200, 600, 1300, 2300, 2300, 1800, 4100])];
 }
 // </docx>
 
@@ -1917,6 +2117,7 @@ function abrirFicha(k, ico) {
     document.getElementById('fK').textContent = pos;
     document.getElementById('fD').textContent = `${sg.nom} · sentido ${sg.dir}${sg.placa ? ' · placa ' + sg.placa : ''}${c ? ` · ${c[1].toFixed(6)}, ${c[0].toFixed(6)}` : ''}`;
     document.getElementById('fF').textContent = 'Fuente: ' + sg.fte;
+    document.getElementById('fE').innerHTML = fichaEspec(sg);
     velo.classList.add('on'); document.getElementById('fCerrar').focus();
   };
   icoOrigen = ico;
@@ -2067,7 +2268,7 @@ document.querySelectorAll('.chips[data-for]').forEach(c => {
 document.querySelectorAll('#pista button').forEach(b => b.onclick = () => { const el = document.getElementById('sentido'); el.value = b.dataset.v; el.dispatchEvent(new Event('change', { bubbles: true })); });
 
 // Contrato guardado solo en este equipo (localStorage del navegador)
-const CLAVE_C = 'planSenalizacion.contrato', CAMPOS_C = ['ruta', 'r1', 'r2', 'tipo', 'empresa', 'obra', 'rev', 'pagina'];
+const CLAVE_C = 'planSenalizacion.contrato', CAMPOS_C = ['ruta', 'r1', 'r2', 'tipo', 'clas', 'empresa', 'obra', 'rev', 'pagina'];
 function guardarContrato() { try { const d = {}; CAMPOS_C.forEach(k => { d[k] = val(k); }); localStorage.setItem(CLAVE_C, JSON.stringify(d)); } catch (err) { /* navegador sin almacenamiento: se sigue sin guardar */ } }
 function cargarContrato() {
   try { const d = JSON.parse(localStorage.getItem(CLAVE_C) || 'null'); if (d) { CAMPOS_C.forEach(k => { if (d[k] != null) document.getElementById(k).value = d[k]; }); return true; } } catch (err) { }
@@ -2137,6 +2338,7 @@ function calcularCortes(e) {
     const ei = { ...e, ...BASE, ...caso.f, w1: parseKm(c.w1), w2: parseKm(c.w2), sentido: Number(c.sentido) || 1, inter: [] };
     const r = calcular(ei);
     if (r.error) return { error: `Corte C${i + 1}: ${r.error}` };
+    anotarEspec(r, ei);
     cortes.push({ n: i + 1, caso, e: ei, r });
   }
   const senales = [];
@@ -2310,6 +2512,7 @@ function generarCortes(e, out) {
   h += `<h2>Señales del tramo (todas, ordenadas por km)</h2><table><tr><th>Corte</th><th>km</th><th>Sentido del tránsito</th><th>Señal</th><th>Descripción</th><th>Placa adicional</th>${conCoord ? '<th>Lat, Lon (WGS84)</th>' : ''}<th>Fuente</th></tr>`;
   [...R.senales].sort((p, q) => p.x - q.x).forEach(sg => { h += filaSenal(sg, R, e, conCoord, true).replace('<td', `<td>C${sg.__c}</td><td`); });
   h += `</table><p class="fuente">Lado: costado derecho del sentido indicado (§5.2.2, pág. 5-8). Altura del borde inferior en vía rural: 1,5 a 2,2 m; urbana con solera: 1,8 a 2,2 m (Tabla 5.2-2, pág. 5-9).${conCoord ? ' Coordenadas: sobre el trazado KML, desplazadas 6 m a la derecha del tránsito; verificar en terreno.' : ''}</p>`;
+  h += tablaEspec(R.senales);
   h += `<h2>Conos por corte</h2><table><tr><th>Corte</th><th>Tramo</th><th>Largo</th><th>Separación</th><th>Cantidad</th><th>Fuente</th></tr>`;
   R.cortes.forEach(k => k.r.conos.forEach(c => { h += `<tr><td>C${k.n}</td><td>${c.tramo}</td><td class="n">${fmtNum(c.largo)} m</td><td class="n">${fmtNum(c.sep, 2)} m</td><td class="n">${c.n}</td><td class="fuente">${c.fte}</td></tr>`; }));
   h += `<tr><th colspan="4">TOTAL MÍNIMO DEL TRAMO</th><th class="n">${R.total}</th><th>Altura mínima ${R.cortes[0].r.altura} cm (Tabla 5.3-2, pág. 5-25)</th></tr></table>`;
@@ -2343,8 +2546,192 @@ async function guardarWordCortes() {
   } catch (err) { aviso('No se pudo generar el Word: ' + err.message); }
   finally { btn.textContent = txt; btn.disabled = false; }
 }
+// ---------- Especificación de señales en pantalla ----------
+function tablaEspec(lista) {
+  const g = agruparEspec(lista); if (!g.length) return '';
+  let h = `<h2>Especificación de señales (MDC Vol. 6)</h2><table><tr><th>Señal</th><th>Cant.</th><th>Forma</th><th>Color</th><th>Medida</th><th>Retrorreflexión mín.</th><th>Fuente</th></tr>`;
+  g.forEach(({ cod, es, n }) => {
+    h += `<tr><td><span class="celda-sen"><svg class="ico" viewBox="-20 -20 40 40" aria-hidden="true">${simbolo({ cod }, 0, 0, 1)}</svg>${esc(limpio(cod))}</span></td><td class="n">${n}</td><td>${es.forma}</td>`
+      + `<td><span class="sw" style="background:${es.hex}"></span>${esc(es.colTxt)}</td><td>${esc(es.medida)}<br><span class="fuente">${esc(es.vel)}</span></td><td>${esc(es.ret)}</td><td class="fuente">${esc(es.fte)}${es.nota ? '<br>' + esc(es.nota) : ''}</td></tr>`;
+  });
+  return h + `</table><p class="fuente">Retrorreflexión en cd·lx⁻¹·m⁻² con entrada −4° y observación 0,2° (Tabla 6.403.203.A); se mide antes de la obra y luego cada 3 meses. Las medidas de la zona de advertencia usan la velocidad antes de la obra, hasta la señal de velocidad máxima inclusive; después, la velocidad en la obra (6.403.204).</p>`;
+}
+function fichaEspec(sg) {
+  const es = sg.__esp; if (!es) return '';
+  return `<span class="sw" style="background:${es.hex}"></span><b>${esc(es.colTxt)}</b> · ${esc(es.forma)}<br>Medida: <b>${esc(es.medida)}</b> (${esc(es.vel)})<br>Retrorreflexión: ${esc(es.ret)}${es.nota ? '<br>' + esc(es.nota) : ''}`;
+}
+
+// ---------- Cinta de pestañas: menú, paneles del asistente y vista ----------
+const CLAVE_V = 'planSenalizacion.vista';
+const VISTAS = ['lam', 'res', 'par', 'sen', 'esp', 'con', 'av'];
+let OCULTAS = (() => { try { return JSON.parse(localStorage.getItem(CLAVE_V) || '["par","con"]'); } catch (err) { return []; } })();
+let PANEL = null;
+document.querySelectorAll('.menu [data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.menu [data-tab]').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.cinta').forEach(c => { c.hidden = c.dataset.c !== b.dataset.tab; });
+  setTimeout(marcarSegs, 0);
+});
+function abrirPanel(p) {
+  PANEL = p;
+  document.querySelectorAll('aside [data-panel]').forEach(el => el.classList.toggle('visible', el.dataset.panel === p));
+  document.querySelectorAll('.cinta [data-panel]').forEach(b => b.classList.toggle('on', b.dataset.panel === p));
+  if (p === 'contrato') contrato.classList.add('abierto');
+  if (p === 'avanz') document.querySelector('details.avanz').open = true;
+  setTimeout(marcarSegs, 30);
+}
+document.querySelectorAll('.cinta [data-panel]').forEach(b => b.onclick = () => abrirPanel(b.dataset.panel));
+// Botón «Siguiente» al pie de cada panel
+const ORDEN_P = ['contrato', 'via', 'donde', 'vel', 'avanz'], NOMBRE_P = { contrato: 'Contrato', via: 'Vía y trabajo', donde: 'Dónde', vel: 'Velocidad', avanz: 'Opciones' };
+document.querySelectorAll('aside [data-panel]').forEach(el => {
+  const i = ORDEN_P.indexOf(el.dataset.panel); if (i < 0 || i >= ORDEN_P.length - 1) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sig'; b.textContent = `Siguiente: ${NOMBRE_P[ORDEN_P[i + 1]]} →`;
+  b.onclick = () => abrirPanel(ORDEN_P[i + 1]);
+  (el.querySelector('.c-campos') || el.querySelector('details > div') || el).appendChild(b);
+});
+document.getElementById('cListo').addEventListener('click', () => abrirPanel('via'));
+
+function aplicarVista() {
+  VISTAS.forEach(k => document.body.classList.toggle('oc-' + k, OCULTAS.includes(k)));
+  document.querySelectorAll('.cinta [data-vista]').forEach(b => b.classList.toggle('on', !OCULTAS.includes(b.dataset.vista)));
+}
+document.querySelectorAll('.cinta [data-vista]').forEach(b => b.onclick = () => {
+  const k = b.dataset.vista;
+  OCULTAS = OCULTAS.includes(k) ? OCULTAS.filter(x => x !== k) : OCULTAS.concat(k);
+  try { localStorage.setItem(CLAVE_V, JSON.stringify(OCULTAS)); } catch (err) { }
+  aplicarVista(); prepararLupa();
+});
+// Marca cada bloque del resultado con su vista
+function marcarVistas() {
+  const out = document.getElementById('salida');
+  const res = out.querySelector('.resumen'); if (res) res.dataset.vista = 'res';
+  out.querySelectorAll('.lam-c, .tabs-c, p.no-print').forEach(el => { el.dataset.vista = 'lam'; });
+  out.querySelectorAll(':scope > .lamina').forEach(el => { el.dataset.vista = 'lam'; });
+  out.querySelectorAll('details.sec').forEach(d => {
+    const t = d.querySelector('summary').textContent;
+    d.dataset.vista = /Especificación/.test(t) ? 'esp' : /^Señales/.test(t.trim()) ? 'sen' : /^Conos/.test(t.trim()) ? 'con'
+      : /Avisos|Revisión entre cortes/.test(t) ? 'av' : 'par';
+  });
+}
+
+// Navegación de cortes en el panel izquierdo
+function mostrarTab(n) {
+  TAB_C = n;
+  document.querySelectorAll('#salida .tabs-c button').forEach(x => x.classList.toggle('on', +x.dataset.tab === n));
+  document.querySelectorAll('#salida .lam-c').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  document.querySelectorAll('#navC a[data-n]').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
+  if (!document.querySelector('#salida .lam-c.on .lupa')) prepararLupa();
+}
+function renderNav() {
+  const nav = document.getElementById('navC'), r = ULTIMO;
+  if (!r || !r.cortes) { nav.hidden = true; nav.innerHTML = ''; return; }
+  const malo = n => r.rev.some(t => !t.ok && (t.a === n || t.b === n));
+  nav.hidden = false;
+  nav.innerHTML = `<div class="n-tit">${esc(val('ruta') || 'Ruta')} · km ${fmtKm(r.R1)}–${fmtKm(r.R2)}</div>`
+    + `<a data-n="0" class="${TAB_C === 0 ? 'on' : ''}">General<small>${r.cortes.length} cortes</small></a>`
+    + r.cortes.map(k => `<a data-n="${k.n}" class="${TAB_C === k.n ? 'on' : ''}${malo(k.n) ? ' mal' : ''}">C${k.n} · km ${fmtKm(k.r.W1)}–${fmtKm(k.r.W2)}<small>${malo(k.n) ? '✗ cruce' : '✓'}</small></a>`).join('')
+    + '<a class="add" data-add="1">+ Agregar corte</a>';
+}
+document.getElementById('navC').addEventListener('click', ev => {
+  const a = ev.target.closest('a'); if (!a) return;
+  if (a.dataset.add) return agregarCorteCinta();
+  mostrarTab(+a.dataset.n);
+});
+function agregarCorteCinta() {
+  if (val('modo') !== 'cortes') { fijar('modo', 'cortes'); marcarSegs(); }
+  abrirPanel('donde'); document.getElementById('cAgregar').click();
+}
+function unirCruce() {
+  const r = ULTIMO, t = r && r.rev && r.rev.find(x => !x.ok);
+  if (!t) { aviso('No hay cortes con señales cruzadas para unir.', 4000); return; }
+  unirCortes(t.i);
+}
+function kmlCinta() {
+  if (!lineaKml()) { abrirPanel('avanz'); aviso('Primero carga el trazado .kml en «Opciones» (Trazado de Google Earth).', 6000); return; }
+  descargarKml();
+}
+
+// Archivo: guardar y abrir un plan (.json en el equipo)
+function guardarPlan() {
+  const d = { app: 'Atlas', version: 1, campos: {}, cortes: CORTES };
+  document.querySelectorAll('#f input[id], #f select[id]').forEach(el => { if (el.type === 'file') return; d.campos[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' }));
+  a.download = `Plan_${(val('ruta') || 'ruta').replace(/[^\w-]+/g, '_')}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  aviso('Plan guardado en la carpeta de descargas. Ábrelo después con «Archivo › Abrir plan».', 5000);
+}
+document.getElementById('abrirPlan').addEventListener('change', ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const d = JSON.parse(rd.result); if (d.app !== 'Atlas' || !d.campos) throw new Error('no es un plan de Atlas');
+      Object.entries(d.campos).forEach(([id, v]) => { const el = document.getElementById(id); if (!el || el.type === 'file') return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
+      if (Array.isArray(d.cortes) && d.cortes.length) { CORTES = d.cortes; firmaC = ''; guardarCortes(); }
+      guardarContrato(); generar(); aviso('Plan abierto.', 3000);
+    } catch (err) { aviso('No se pudo abrir el archivo: ' + err.message); }
+    ev.target.value = '';
+  };
+  rd.readAsText(f);
+});
+let pedidoInstalar = null;
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); pedidoInstalar = ev; });
+function instalarApp() {
+  if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar = null; return; }
+  if (location.protocol === 'file:') aviso('Para instalarla, abre https://nyklaaz.github.io/atlas-app-senalizacion/ y elige «Instalar» (PC) o «Agregar a la pantalla de inicio» (celular).', 12000);
+  else aviso('Ya está instalada, o el navegador no lo permite aquí: usa su menú y elige «Instalar app» o «Agregar a la pantalla de inicio».', 9000);
+}
+
+// Ventanas: norma de señales, ayuda y fuentes
+const dlg = document.getElementById('dlg');
+function abrirDlg(titulo, html, ancla) {
+  document.getElementById('dlgT').textContent = titulo; document.getElementById('dlgC').innerHTML = html;
+  dlg.classList.add('on'); document.getElementById('dlgX').focus();
+  if (ancla) { const el = document.getElementById(ancla); if (el) el.scrollIntoView({ block: 'start' }); }
+}
+document.getElementById('dlgX').onclick = () => dlg.classList.remove('on');
+dlg.onclick = ev => { if (ev.target === dlg) dlg.classList.remove('on'); };
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') dlg.classList.remove('on'); });
+function verNorma(ancla) {
+  const vel = ['≤ 50', '60–70', '80–90', '100–110', '120'];
+  const col = k => `<span class="sw" style="background:${ESPEC.COLOR[k][1]}"></span>${ESPEC.COLOR[k][0]}`;
+  abrirDlg('Señales de obra – MDC Vol. 6, Sección 6.403', `
+  <h3 id="n-colores">Colores (6.403.402(2) y 6.403.302)</h3>
+  <ul><li>${col('amarilloF')}: PT-1 «Trabajos en la vía» cuando es la primera señal de la zona de advertencia.</li>
+  <li>${col('naranjoF')}: las PT-1 siguientes, PT(E)-1, en caminos y carreteras de Vialidad.</li>
+  <li>${col('naranjo')}: las demás señales de obra (advertencia e informativas).</li>
+  <li>${col('blanco')}: reglamentarias (velocidad máxima, no adelantar), iguales a las permanentes (Cap. 6.300).</li></ul>
+  <h3 id="n-medidas">Medidas (6.403.204)</h3>
+  <p>Zona de advertencia: según la velocidad antes de la obra, hasta la señal de velocidad máxima inclusive. Zona de obras: según la velocidad en la obra. Mínimo: camino 60 km/h (80 × 80 cm); carretera 80 km/h (100 × 100 cm).</p>
+  <table><tr><th>Velocidad (km/h)</th>${vel.map(v => `<th>${v}</th>`).join('')}</tr>
+  <tr><td>Rombo de advertencia, lado</td>${ESPEC.ADV.map(([, m]) => `<td>${m / 10} cm</td>`).join('')}</tr>
+  <tr><td>Reglamentaria circular, diámetro</td>${ESPEC.REG.map(([, m]) => `<td>${m / 10} cm</td>`).join('')}</tr></table>
+  <p class="fuente">Lado y diámetro: texto de las láminas del Cap. 6.302 [VERIFICAR lámina].</p>
+  <h3 id="n-retro">Retrorreflexión mínima (Tabla 6.403.203.A, cd·lx⁻¹·m⁻²)</h3>
+  <table><tr><th>Entrada / observación</th><th>Naranjo</th><th>Blanco</th><th>Amarillo limón fluor.</th><th>Amarillo fluor.</th><th>Naranjo fluor.</th></tr>
+  ${ESPEC.RET_ANG.map((a, i) => `<tr><td>${a}</td>${['naranjo', 'blanco', 'limon', 'amarilloF', 'naranjoF'].map(k => `<td>${ESPEC.RET[k][i]}</td>`).join('')}</tr>`).join('')}</table>
+  <p class="fuente">Colores normales: 80 % del Tipo III; fluorescentes: Tipo IX (ASTM D4956). Se mide antes de la obra y luego cada 3 meses.</p>`, 'n-' + ancla);
+}
+function verAyuda() {
+  abrirDlg('Cómo se usa', `<ol class="pasos">
+  <li><b>Plan › Contrato</b>: ruta, tramo y tipo de vía. Se guarda en este equipo.</li>
+  <li><b>Plan › Vía y trabajo</b>: cómo es la vía y qué trabajo harás.</li>
+  <li><b>Plan › Dónde</b>: una faena, plan general del tramo o <b>varios cortes</b>.</li>
+  <li><b>Plan › Velocidad</b>: velocidad normal y durante la obra.</li>
+  <li>Revisa los <b>avisos</b> en rojo y elige en <b>Vista</b> qué quieres ver.</li>
+  <li><b>Plan › Exportar</b>: Word, PDF, imprimir o KML para Google Earth.</li></ol>
+  <p class="fuente">Toca una señal en la lámina o en una tabla para ver su ficha.</p>`);
+}
+function verFuentes() {
+  abrirDlg('Fuentes', `<p>Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía» (pág. 5-N).</p>
+  <p>Manual de Carreteras, Vol. 6 Seguridad Vial (MOP – Dirección de Vialidad), Sección 6.400: colores, medidas y retrorreflexión de las señales de obra, y Tabla 6.402.202.A.</p>
+  <p><b>[VERIFICAR]</b>: la norma no fija el valor o es ambigua; lo decide el profesional responsable. <b>[criterio]</b>: decisión de diseño de la app.</p>
+  <p>Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado.</p>`);
+}
+function actualizarCtr() { document.getElementById('mCtr').textContent = document.getElementById('cRes').textContent; }
+abrirPanel(contrato.classList.contains('abierto') ? 'contrato' : 'via');
 const generarConLamina = generar;
-generar = function () { generarConLamina(); organizarSalida(); asistente(); };
+generar = function () { generarConLamina(); organizarSalida(); asistente(); marcarVistas(); aplicarVista(); renderNav(); actualizarCtr(); };
 
 generar();
 </script>
