@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -247,152 +248,6 @@
   .dlg > button { margin-top: 12px; }
   @media (max-width: 1000px) { .grid { grid-template-columns: 1fr !important; } .m-ctr { display: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-  /* ===================== Rediseño: sistema de diseño Atlas ===================== */
-  :root {
-    --fondo: #060a13; --panel: #0c1322; --panel2: #111a2d; --s3: #17223a; --borde: #1d2943; --borde2: #2a3a5e;
-    --texto: #e8edf7; --suave: #a3b0ca; --tenue: #6f7d9b; --azul: #3b82f6; --azul2: #2563eb; --azul-s: #3b82f61f; --azul-l: #93c5fd;
-    --rojo: #f04452; --rojo-s: #f044521a; --amar: #e9c349; --amar-s: #e9c3491a;
-    --r: 16px; --r1: 8px; --r2: 12px; --t: 180ms cubic-bezier(.2,.8,.2,1);
-    --f: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
-    --sh: 0 1px 2px #0006, 0 0 0 1px #ffffff06 inset; --sh2: 0 12px 36px #000a;
-  }
-  @media screen {
-    body { font-family: var(--f); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; background: var(--fondo); }
-    body::before { background: radial-gradient(900px 480px at 100% -10%, #1d4ed81f, transparent 60%); }
-    .ic { display: inline-flex; width: 18px; height: 18px; flex: none; } .ic svg { width: 100%; height: 100%; stroke-width: 1.75; }
-    /* armazón */
-    .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
-    .lat { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--borde); padding: 14px 10px; display: flex; flex-direction: column; gap: 2px; }
-    .marca2 { display: flex; align-items: center; gap: 10px; padding: 6px 8px 18px; font-weight: 650; font-size: 15px; }
-    .marca2 i, .logo2 { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(145deg, #4f8ff7, #1d4ed8); display: grid; place-items: center; font-style: normal; color: #fff; font-weight: 750; box-shadow: 0 4px 14px #3b82f655; flex: none; }
-    .marca2 small { display: block; font-weight: 400; color: var(--tenue); font-size: 11px; }
-    .nv { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r1); color: var(--suave); font-size: 14px; cursor: pointer; transition: background var(--t), color var(--t); user-select: none; }
-    .nv:hover { background: var(--panel2); color: var(--texto); }
-    .nv.on { background: var(--azul-s); color: var(--texto); box-shadow: inset 2px 0 0 var(--azul); } .nv.on .ic { color: var(--azul-l); }
-    .nv span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .nv em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--tenue); } .nv em.err { color: #ff8a94; }
-    .nv.add { color: var(--azul-l); }
-    .gtit { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); padding: 16px 10px 6px; }
-    #navC { background: none; border: 0; padding: 0; margin: 0; }
-    .lat-pie { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--borde); display: grid; gap: 2px; }
-    .cen { min-width: 0; display: flex; flex-direction: column; }
-    .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-bottom: 1px solid var(--borde); background: #060a13d9; backdrop-filter: blur(14px) saturate(140%); }
-    .miga { display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: 13px; min-width: 0; } .miga .ic { width: 16px; height: 16px; color: var(--tenue); }
-    #mCtr { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--texto); font-weight: 500; }
-    .top .esp { flex: 1; }
-    .top .solo-movil-ico, .tabm, .fab { display: none; }
-    /* botones */
-    .b, button.b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--r1); border: 1px solid var(--borde2); background: var(--panel2); color: var(--texto); font: 500 14px var(--f); cursor: pointer; transition: background var(--t), border-color var(--t), transform var(--t); }
-    .b:hover { background: var(--s3); border-color: #3a4d78; transform: none; } .b:active { transform: scale(.98); }
-    .b.pri { background: var(--azul); border-color: var(--azul); color: #fff; box-shadow: 0 1px 0 #ffffff26 inset, 0 4px 14px #3b82f640; } .b.pri:hover { background: var(--azul2); }
-    .b.fant { background: transparent; border-color: transparent; color: var(--suave); } .b.fant:hover { background: var(--panel2); color: var(--texto); }
-    .b.ico { width: 38px; padding: 0; }
-    .btn, button { border-radius: var(--r1); font-family: var(--f); }
-    .btn:hover, button:hover { transform: none; }
-    .btn.prim { background: var(--azul); border-color: var(--azul); }
-    .chip2 { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 99px; font-size: 12px; font-weight: 500; border: 0; cursor: pointer; }
-    .chip2 .ic { width: 15px; height: 15px; }
-    .chip2.ok { background: var(--azul-s); color: var(--azul-l); } .chip2.err { background: var(--rojo-s); color: #ff8a94; } .chip2.adv { background: var(--amar-s); color: var(--amar); }
-    .menu-exp { position: relative; }
-    .desp { position: absolute; right: 0; top: calc(100% + 6px); min-width: 230px; background: var(--panel2); border: 1px solid var(--borde2); border-radius: var(--r2); padding: 6px; box-shadow: var(--sh2); z-index: 20; animation: aparece2 160ms ease both; }
-    .desp button { display: flex; width: 100%; align-items: center; gap: 10px; height: 38px; padding: 0 10px; background: none; border: 0; color: var(--texto); font-size: 14px; }
-    .desp button:hover { background: var(--s3); }
-    @keyframes aparece2 { from { opacity: 0; transform: translateY(-4px); } }
-    /* pasos */
-    .pasos { display: none; gap: 6px; padding: 18px 24px 0; max-width: 920px; margin: 0 auto; width: 100%; }
-    body[data-pant="datos"] .pasos { display: flex; }
-    .pasos button { flex: 1; height: auto; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r2); border: 1px solid var(--borde); background: var(--panel); color: var(--suave); font-size: 13px; text-align: left; }
-    .pasos button b { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; background: var(--s3); flex: none; } .pasos button b .ic { width: 14px; height: 14px; }
-    .pasos button.hecho b { background: var(--azul-s); color: var(--azul-l); }
-    .pasos button.on { border-color: var(--azul); background: var(--azul-s); color: var(--texto); } .pasos button.on b { background: var(--azul); color: #fff; }
-    .acc { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde); }
-    .btn.sig { display: none; }
-    /* contenido: el formulario o el resultado, según la pantalla */
-    .grid { display: block; padding: 18px 24px 40px; max-width: 1240px; margin: 0 auto; width: 100%; }
-    .grid > aside { position: static; max-height: none; overflow: visible; padding: 0; max-width: 920px; margin: 0 auto; }
-    body:not([data-pant="datos"]) .grid > aside { display: none; }
-    body[data-pant="datos"] .grid > main { display: none; }
-    body[data-pant="inicio"] #salida [data-vista]:not([data-vista="res"]):not([data-vista="lam"]):not([data-vista="av"]):not([data-vista="esp"]),
-    body[data-pant="lamina"] #salida [data-vista]:not([data-vista="lam"]),
-    body[data-pant="senales"] #salida [data-vista]:not([data-vista="sen"]):not([data-vista="esp"]),
-    body[data-pant="conos"] #salida [data-vista]:not([data-vista="con"]):not([data-vista="par"]),
-    body[data-pant="avisos"] #salida [data-vista]:not([data-vista="av"]) { display: none !important; }
-    body:not([data-pant="inicio"]) .pie { display: none; }
-    /* tarjetas y formularios */
-    .preg, .contrato, details.avanz { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--r); padding: 22px; box-shadow: var(--sh); margin-bottom: 16px; }
-    details.avanz { padding: 4px 22px 22px; }
-    .preg h2 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; } .preg h2.sub { font-size: 16px; }
-    .preg .ayuda, .ayuda { color: var(--tenue); font-size: 13px; }
-    label { font-size: 12px; color: var(--suave); font-weight: 500; margin-top: 14px; }
-    input, select { height: 42px; border-radius: var(--r1); border: 1px solid var(--borde2); background: var(--fondo); font-family: var(--f); }
-    input:focus, select:focus { border-color: var(--azul); box-shadow: 0 0 0 3px #3b82f633; }
-    .seg { border-radius: 10px; border-color: var(--borde2); } .seg button { border-radius: 7px; font-size: 13px; } .seg .pil { border-radius: 7px; background: var(--s3); box-shadow: 0 1px 2px #0008; }
-    .seg button.on { color: var(--texto); }
-    .tarj, .via-b, .opcion button { border-radius: var(--r2); border-color: var(--borde2); background: var(--fondo); }
-    .tarj:hover, .via-b:hover { border-color: #3a4d78; transform: none; }
-    .tarj.on, .via-b.on, .opcion button.on { border-color: var(--azul); box-shadow: 0 0 0 3px #3b82f626; background: #0b1630; }
-    .tarj svg { border-radius: 8px; }
-    .chip { border-radius: 99px; border-color: var(--borde2); } .chip.on { background: var(--azul); border-color: var(--azul); }
-    .corte { background: var(--panel2); border-color: var(--borde); border-radius: var(--r2); }
-    .corte .chipc { background: var(--azul-s); color: var(--azul-l); }
-    .entre { border-left-color: var(--borde2); } .entre b { color: var(--azul-l); }
-    .btn-add { border-color: var(--borde2); color: var(--azul-l); }
-    .c-res { gap: 12px; } .contrato { padding: 18px 22px; }
-    /* resultado */
-    .resumen { margin-bottom: 16px; }
-    .esq-apl { font-size: 13px; }
-    .res-g { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    .r, .r.grande { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--r); padding: 14px 16px; box-shadow: var(--sh); }
-    .r span { font-size: 12px; color: var(--suave); } .r b { font-size: 26px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-    .lamina { border: 1px solid #ffffff14; border-radius: var(--r2); box-shadow: var(--sh2); padding: 10px; }
-    details.sec { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--r); padding: 0 18px; margin-bottom: 14px; box-shadow: var(--sh); }
-    details.sec > summary { padding: 14px 0; } details.sec[open] { padding-bottom: 14px; }
-    details.sec > summary h2 { font-size: 15px; font-weight: 600; } details.sec > summary h2::before { width: 3px; border-radius: 2px; }
-    #salida details.sec table, .dlg table { border-collapse: collapse; border-spacing: 0; }
-    #salida details.sec table tr, .dlg table tr { background: none; }
-    #salida details.sec th, .dlg th { font-size: 12px; font-weight: 500; color: var(--tenue); border-bottom: 1px solid var(--borde); padding: 8px 10px; }
-    #salida details.sec td, .dlg td { border-bottom: 1px solid var(--borde); border-radius: 0 !important; padding: 10px; }
-    #salida details.sec tr:last-child td { border-bottom: 0; }
-    #salida details.sec tr[data-k]:hover { background: var(--panel2); transform: none; }
-    td.n { font-variant-numeric: tabular-nums; }
-    .avisos li { border-radius: var(--r2); background: var(--rojo-s); border-color: #f0445233; padding: 10px 14px; }
-    .avisos li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--rojo); margin-right: 10px; vertical-align: 1px; }
-    .avisos li.info { background: var(--panel2); border-color: var(--borde); } .avisos li.info::before { background: var(--azul-l); }
-    .pie { color: var(--tenue); }
-    /* ventanas, ficha y avisos flotantes */
-    .velo.on { backdrop-filter: blur(10px) saturate(120%); background: #03060cb3; }
-    .ficha, .dlg { background: var(--panel); border-color: var(--borde2); border-radius: 20px; box-shadow: var(--sh2); }
-    .toast { background: var(--panel2); border-color: var(--borde2); border-radius: var(--r2); box-shadow: var(--sh2); }
-    .hoja { display: grid; gap: 4px; }
-    .hoja-b { display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0 12px; background: none; border: 0; border-radius: var(--r2); color: var(--texto); font-size: 15px; text-align: left; }
-    .hoja-b:hover { background: var(--panel2); } .hoja-b .ic { width: 20px; height: 20px; color: var(--azul-l); }
-    /* tablet y celular */
-    @media (max-width: 1000px) {
-      .shell { grid-template-columns: 1fr; }
-      .lat { display: none; }
-      .top { padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top)); }
-      .solo-escr { display: none !important; }
-      .top .solo-movil-ico { display: inline-flex; border: 0; background: none; }
-      .grid { padding: 14px 14px calc(96px + env(safe-area-inset-bottom)); }
-      .pasos { padding: 14px 14px 0; overflow-x: auto; scrollbar-width: none; } .pasos button { flex: none; } .pasos button span { white-space: nowrap; }
-      #salida .tabs-c { display: flex !important; overflow-x: auto; flex-wrap: nowrap; }
-      #salida .tabs-c button { flex: none; white-space: nowrap; }
-      .chip2 { white-space: nowrap; flex: none; }
-      .tabm { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: #0a1120f2; backdrop-filter: blur(14px); border-top: 1px solid var(--borde); padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); }
-      .tabm a { display: grid; justify-items: center; gap: 3px; padding: 6px 0; font-size: 11px; color: var(--tenue); cursor: pointer; min-height: 48px; }
-      .tabm a .ic { width: 22px; height: 22px; } .tabm a.on { color: var(--texto); } .tabm a.on .ic { color: var(--azul-l); }
-      .fab { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 24; height: 50px; padding: 0 18px; border-radius: 16px; background: var(--azul); border: 0; color: #fff; font-weight: 600; box-shadow: 0 10px 30px #3b82f666; }
-      body[data-pant="datos"] .fab { display: none; }
-      .res-g { grid-template-columns: 1fr 1fr; }
-      #salida details.sec { padding: 0 12px; } #salida details.sec table { display: block; overflow-x: auto; white-space: nowrap; }
-      .opciones, .vias { grid-template-columns: 1fr; }
-      .preg, .contrato, details.avanz { padding: 16px; }
-      input, select, .b { min-height: 44px; }
-      .dlg { width: 100vw; max-width: none; border-radius: 22px 22px 0 0; align-self: end; max-height: 86vh; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
-      .velo { place-items: end center; }
-    }
-  }
-  @media print { .shell, .cen { display: block; } .grid > aside { display: none; } .grid > main { display: block !important; } }
   @media print {
     body { background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; }
     body::before, .barra, aside, .no-print, .lupa, .velo, .fantasma { display: none !important; }
@@ -409,167 +264,569 @@
     .avisos li { background: none; border: 0; color: #c00000; padding: 2px 0; margin: 0; } .avisos li.info { color: #111; }
     * { animation: none !important; transition: none !important; filter: none !important; }
   }
+
+/* ===================================================================================
+   Atlas · sistema visual (cristal, luz ambiental, dock). Solo presentación.
+   El dibujo técnico (.lamina) queda siempre sobre fondo blanco y sin efectos.
+   =================================================================================== */
+:root {
+  --noche: #04070b; --grafito: #0c1117; --petroleo: #0b4a5c; --acero: #8ea2b6; --acero2: #5d6f82; --blanco: #e9eef3;
+  --cian: #3fd0e6; --electrico: #3d8bff; --peligro: #ff4d5e; --aviso: #f2c14e;
+  --vidrio: rgba(16, 26, 36, .46); --vidrio-f: rgba(14, 22, 31, .78); --filo: rgba(255, 255, 255, .10); --filo2: rgba(255, 255, 255, .18);
+  --brillo: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, 0) 42%);
+  --r1: 10px; --r2: 14px; --r3: 18px;
+  --suave: cubic-bezier(.22, .9, .24, 1); --resorte: cubic-bezier(.34, 1.4, .5, 1);
+  --f: "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  /* variables antiguas, reasignadas a la paleta nueva */
+  --fondo: var(--noche); --panel: rgba(16, 26, 36, .46); --panel2: rgba(255, 255, 255, .05); --borde: var(--filo); --texto: var(--blanco); --suave-t: var(--acero); --azul: var(--cian); --rojo: var(--peligro); --r: var(--r2); --t: 300ms var(--suave);
+}
+@media screen {
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--noche); color: var(--blanco); font: 15px/1.5 var(--f); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body::before { display: none; }
+  .ic { display: inline-flex; width: 20px; height: 20px; flex: none; } .ic svg { width: 100%; height: 100%; stroke-width: 1.6; }
+  .oculto { display: none !important; }
+  /* los botones-tarjeta no heredan el botón antiguo (10-base) */
+  .op, .formato, .atajo, .poster, .tarj, .via-b, .opcion button { display: block; height: auto; gap: 0; }
+  [hidden] { display: none !important; }
+  .campo .seg { display: flex; width: fit-content; }
+
+  /* ---------- Fondo: luz difusa en capas, cambia con la vista ---------- */
+  .ambiente { position: fixed; inset: 0; z-index: -3; background: radial-gradient(120% 90% at 50% 120%, #0a1a22 0%, var(--noche) 55%); }
+  .luz { position: fixed; z-index: -2; border-radius: 50%; filter: blur(80px); pointer-events: none; transition: transform 1.4s var(--suave), opacity 1.2s var(--suave); will-change: transform; }
+  .l1 { width: 60vw; height: 60vw; left: -18vw; top: -26vw; background: radial-gradient(circle, #0e5a70 0%, transparent 65%); opacity: .55; }
+  .l2 { width: 46vw; height: 46vw; right: -14vw; top: 8vh; background: radial-gradient(circle, #123b63 0%, transparent 65%); opacity: .42; }
+  .l3 { width: 50vw; height: 34vw; left: 25vw; bottom: -22vw; background: radial-gradient(circle, #0f4d57 0%, transparent 70%); opacity: .32; }
+  body[data-v="asistente"] .l1 { transform: translate(28vw, 6vh) scale(.9); } body[data-v="asistente"] .l2 { transform: translate(-10vw, 30vh); opacity: .3; }
+  body[data-v="asistente"][data-e="5"] .l1 { transform: translate(-6vw, -10vh) scale(.8); opacity: .3; } body[data-v="asistente"][data-e="5"] .l3 { opacity: .16; }
+  body[data-v="biblio"] .l2, body[data-v="manual"] .l2 { transform: translate(-34vw, 12vh) scale(1.1); }
+  body[data-v="ajustes"] .l1 { transform: translate(40vw, 30vh); opacity: .35; }
+
+  /* ---------- Cristal ---------- */
+  .vidrio { background: var(--brillo), var(--vidrio); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--filo); box-shadow: 0 24px 60px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .07); }
+
+  /* ---------- Barra superior ---------- */
+  .cima { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 14px; padding: 16px 28px; padding-top: max(16px, env(safe-area-inset-top));
+    background: linear-gradient(180deg, rgba(4, 7, 11, .7), rgba(4, 7, 11, 0)); }
+  .marca { display: flex; align-items: center; gap: 12px; background: none; border: 0; color: var(--blanco); font: 600 15px var(--f); cursor: pointer; padding: 0; text-align: left; }
+  .marca i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-weight: 700;
+    background: linear-gradient(150deg, #5fe3f2, #1d7fa0 55%, #0b3a4c); box-shadow: 0 8px 24px rgba(63, 208, 230, .25), inset 0 1px 0 rgba(255, 255, 255, .35); transition: transform .5s var(--resorte); }
+  .marca:hover i { transform: rotate(-6deg) scale(1.06); }
+  .marca small { display: block; font-weight: 400; font-size: 10px; color: var(--acero); letter-spacing: .12em; }
+  .cima .esp { flex: 1; }
+  .ctx { font-size: 13px; color: var(--acero); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40vw; }
+  .estado { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 14px; border-radius: 99px; font: 500 13px var(--f); color: var(--blanco); cursor: pointer; transition: transform .4s var(--resorte); white-space: nowrap; }
+  .estado:hover { transform: translateY(-1px); }
+  .punto { width: 8px; height: 8px; border-radius: 50%; background: var(--cian); box-shadow: 0 0 0 4px rgba(63, 208, 230, .15); }
+  .estado.adv .punto { background: var(--aviso); box-shadow: 0 0 0 4px rgba(242, 193, 78, .15); } .estado.err .punto { background: var(--peligro); box-shadow: 0 0 0 4px rgba(255, 77, 94, .18); }
+
+  /* ---------- Vistas y transiciones ---------- */
+  main.app { min-height: 100vh; padding: 96px 32px 150px; max-width: 1320px; margin: 0 auto; }
+  .vista { display: none; } .vista.on { display: block; animation: entra .7s var(--suave) both; }
+  @keyframes entra { from { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(6px); } }
+  @keyframes sube { from { opacity: 0; transform: translateY(16px); } }
+  .escalon > * { animation: sube .7s var(--suave) both; } .escalon > *:nth-child(2) { animation-delay: .07s; } .escalon > *:nth-child(3) { animation-delay: .14s; } .escalon > *:nth-child(4) { animation-delay: .21s; }
+  .eti { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--acero); }
+  h1 { font-size: 58px; line-height: 1.02; letter-spacing: -.035em; font-weight: 600; margin: 12px 0 16px; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #e9eef3, #8fe6f2 60%, #6aa9ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .vista > h2, .etapa > h2 { font-size: 40px; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; margin: 8px 0 8px; display: block; color: var(--blanco); }
+  .vista > h2::before, .etapa > h2::before { display: none; }
+  .sub, .bajada { color: var(--acero); font-size: 16px; max-width: 640px; margin: 0 0 28px; } .bajada.chica { font-size: 14px; margin: 6px 0 14px; }
+  .fuente { font-size: 12px; color: var(--acero2); }
+
+  /* ---------- Botones ---------- */
+  .b { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: var(--r1); border: 1px solid var(--filo); background: rgba(255, 255, 255, .05);
+    color: var(--blanco); font: 500 15px var(--f); cursor: pointer; transition: transform .35s var(--resorte), background .3s, border-color .3s, box-shadow .3s; }
+  .b:hover { background: rgba(255, 255, 255, .09); border-color: var(--filo2); transform: translateY(-1px); } .b:active { transform: scale(.97); }
+  .b.pri { border: 0; color: #031016; font-weight: 600; background: linear-gradient(180deg, #7ae4f2, #34bfd8); box-shadow: 0 10px 30px rgba(63, 208, 230, .26), inset 0 1px 0 rgba(255, 255, 255, .6); }
+  .b.pri:hover { box-shadow: 0 14px 40px rgba(63, 208, 230, .36), inset 0 1px 0 rgba(255, 255, 255, .6); }
+  .b.fant { background: transparent; border-color: transparent; color: var(--acero); } .b.fant:hover { color: var(--blanco); background: rgba(255, 255, 255, .06); }
+  .b.grande { height: 52px; padding: 0 24px; font-size: 16px; border-radius: 12px; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+  :focus-visible { outline: 2px solid var(--cian); outline-offset: 3px; }
+
+  /* ---------- Inicio ---------- */
+  .inicio { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: end; min-height: 58vh; }
+  .vitrina { position: relative; height: 360px; }
+  .vitrina .lam { position: absolute; border-radius: var(--r2); overflow: hidden; background: #f4f6f9; box-shadow: 0 40px 80px rgba(0, 0, 0, .55); transition: transform .9s var(--suave); }
+  .vitrina .lam:nth-child(1) { inset: 40px 70px 30px 0; transform: rotate(-4deg) translateY(10px); opacity: .5; }
+  .vitrina .lam:nth-child(2) { inset: 20px 30px 50px 40px; transform: rotate(2deg); opacity: .78; }
+  .vitrina .lam:nth-child(3) { inset: 0 0 70px 80px; }
+  .vitrina:hover .lam:nth-child(1) { transform: rotate(-7deg) translate(-16px, 14px); } .vitrina:hover .lam:nth-child(3) { transform: translateY(-6px); }
+  .mini { position: absolute; left: 0; right: 0; top: 40%; height: 22%; } .mini i { position: absolute; left: 6%; right: 6%; top: 0; bottom: 0; background: #5a6068; }
+  .mini i::after { content: ""; position: absolute; left: 0; right: 0; top: 48%; border-top: 2px dashed #fff; }
+  .mini b { position: absolute; top: 52%; height: 44%; background: #111; border-left: 3px solid #f7941d; }
+  .estante { margin-top: 64px; }
+  .estante-t { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .estante-t h3 { font-size: 15px; font-weight: 500; color: var(--acero); margin: 0 0 14px; }
+  .fila { display: flex; gap: 16px; overflow-x: auto; padding: 6px 4px 24px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .poster { flex: none; width: 260px; padding: 0; text-align: left; color: var(--blanco); font: inherit; scroll-snap-align: start; border-radius: var(--r2); overflow: hidden; cursor: pointer;
+    transition: transform .5s var(--resorte), box-shadow .4s; animation: sube .7s var(--suave) both; }
+  .poster:hover { transform: scale(1.045); box-shadow: 0 30px 60px rgba(0, 0, 0, .6), 0 0 0 1px rgba(63, 208, 230, .35); }
+  .poster .img { height: 128px; background: #eef1f5; position: relative; }
+  .poster .txt { padding: 12px 14px 14px; } .poster b { display: block; font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .poster span { font-size: 12px; color: var(--acero); }
+  .atajos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+  .atajo { padding: 18px; border-radius: var(--r2); cursor: pointer; text-align: left; color: var(--blanco); font: inherit; transition: transform .45s var(--resorte); }
+  .atajo:hover { transform: translateY(-4px); } .atajo .ic { width: 22px; height: 22px; color: var(--cian); margin-bottom: 14px; display: flex; } .atajo b { display: block; font-weight: 500; } .atajo span { font-size: 13px; color: var(--acero); }
+  .vacio { display: grid; justify-items: start; gap: 4px; padding: 22px; border-radius: var(--r2); color: var(--acero); min-width: 280px; } .vacio .ic { color: var(--cian); width: 24px; height: 24px; margin-bottom: 8px; } .vacio b { color: var(--blanco); font-weight: 500; }
+
+  /* ---------- Asistente ---------- */
+  .progreso { display: flex; align-items: center; gap: 14px; margin: 4px 0 18px; }
+  .progreso .pista { flex: 1; max-width: 560px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+  .progreso .pista i { display: block; height: 100%; width: 16.6%; border-radius: 99px; background: linear-gradient(90deg, var(--cian), var(--electrico)); box-shadow: 0 0 12px rgba(63, 208, 230, .6); transition: width .8s var(--suave); }
+  .progreso span { font-size: 13px; color: var(--acero); white-space: nowrap; }
+  .pasos { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 30px; }
+  .pasos button { height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid transparent; background: transparent; color: var(--acero2); font: 500 13px var(--f); cursor: pointer; transition: .35s var(--suave); }
+  .pasos button:hover { color: var(--blanco); } .pasos button.hecho { color: var(--acero); } .pasos button.on { color: var(--blanco); background: rgba(255, 255, 255, .07); border-color: var(--filo); }
+  .etapa { display: none; } .etapa.on { display: block; animation: desliza .65s var(--suave) both; }
+  @keyframes desliza { from { opacity: 0; transform: translateX(22px); } }
+  .pie-paso { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .06); }
+  .pie-paso small { color: var(--acero2); font-size: 13px; } .pp-b { display: flex; gap: 10px; }
+  body[data-e="5"] .pie-paso { margin-top: 18px; }
+
+  /* intervención y esquemas: opciones grandes */
+  .ops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .op { position: relative; padding: 22px 18px 20px; border-radius: var(--r2); cursor: pointer; text-align: left; color: var(--blanco); font: inherit; transition: transform .5s var(--resorte), box-shadow .4s, border-color .3s; animation: sube .6s var(--suave) both; }
+  .op:nth-child(2) { animation-delay: .04s; } .op:nth-child(3) { animation-delay: .08s; } .op:nth-child(4) { animation-delay: .12s; } .op:nth-child(5) { animation-delay: .16s; } .op:nth-child(6) { animation-delay: .2s; } .op:nth-child(7) { animation-delay: .24s; } .op:nth-child(8) { animation-delay: .28s; }
+  .op .ic { width: 28px; height: 28px; color: var(--acero); margin-bottom: 26px; display: flex; transition: color .3s, transform .5s var(--resorte); }
+  .op b { display: block; font-weight: 500; font-size: 15px; } .op span { display: block; font-size: 13px; color: var(--acero); margin-top: 4px; }
+  .op:hover { transform: translateY(-5px) scale(1.02); } .op:hover .ic { color: var(--blanco); transform: scale(1.1); }
+  .op.on { border-color: rgba(63, 208, 230, .55); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(63, 208, 230, .35), 0 0 40px rgba(63, 208, 230, .16); } .op.on .ic { color: var(--cian); }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 30px; }
+  .tarj { position: relative; display: block; height: auto; padding: 12px; text-align: left; color: var(--blanco); font: inherit; border-radius: var(--r2); cursor: pointer;
+    background: var(--brillo), var(--vidrio); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--filo); box-shadow: 0 18px 44px rgba(0, 0, 0, .35);
+    transition: transform .5s var(--resorte), box-shadow .4s, border-color .3s; animation: sube .6s var(--suave) both; }
+  .tarj:hover { transform: translateY(-4px) scale(1.015); border-color: var(--filo2); }
+  .tarj.on { border-color: rgba(63, 208, 230, .55); box-shadow: 0 0 0 1px rgba(63, 208, 230, .35), 0 0 36px rgba(63, 208, 230, .15), 0 18px 44px rgba(0, 0, 0, .4); background: var(--brillo), rgba(20, 52, 64, .5); }
+  .tarj svg { width: 100%; height: 66px; display: block; border-radius: 9px; background: #e9edf3; }
+  .tarj b { display: block; margin-top: 10px; font-size: 14px; font-weight: 500; } .tarj small { display: block; color: var(--acero); font-size: 12px; }
+  .tarj .sug { position: absolute; top: 18px; right: 18px; z-index: 1; font-size: 11px; font-weight: 600; color: #031016; background: var(--cian); border-radius: 99px; padding: 2px 8px; box-shadow: 0 4px 14px rgba(63, 208, 230, .4); }
+  .tarj:not(.sugerido) .sug { display: none; }
+
+  /* campos */
+  .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; max-width: 900px; margin-bottom: 26px; }
+  .campo { display: block; margin: 0 0 22px; font-size: 13px; color: var(--acero); } .campos .campo { margin: 0; } .campo.ancho { grid-column: 1 / -1; }
+  .campo small { color: var(--acero2); font-size: 12px; margin-left: 4px; }
+  .lbl { display: block; font-size: 13px; color: var(--acero); margin-bottom: 10px; }
+  .campo > input, .campo > select, .fila2 { margin-top: 10px; }
+  .fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  input, select { width: 100%; height: 48px; padding: 0 14px; border-radius: var(--r1); background: rgba(255, 255, 255, .04); border: 1px solid var(--filo); color: var(--blanco); font: 16px var(--f);
+    transition: border-color .3s, box-shadow .3s, background .3s; -webkit-appearance: none; appearance: none; }
+  select { background-image: linear-gradient(45deg, transparent 50%, var(--acero) 50%), linear-gradient(135deg, var(--acero) 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size: 5px 5px; background-repeat: no-repeat; }
+  select option { background: #0c1117; color: var(--blanco); }
+  input:hover, select:hover { border-color: var(--filo2); }
+  input:focus, select:focus { outline: none; border-color: rgba(63, 208, 230, .6); background-color: rgba(63, 208, 230, .06); box-shadow: 0 0 0 4px rgba(63, 208, 230, .12); }
+  input[type=file] { height: auto; padding: 10px; font-size: 13px; color: var(--acero); }
+  input[type=checkbox] { width: 20px; height: 20px; padding: 0; border-radius: 6px; flex: none; position: relative; cursor: pointer; }
+  input[type=checkbox]:checked { background: linear-gradient(180deg, #7ae4f2, #34bfd8); border-color: transparent; }
+  input[type=checkbox]:checked::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #031016; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .check { display: flex !important; align-items: center; gap: 12px; color: var(--blanco); font-size: 14px; }
+  /* control segmentado (lo crea el script con .pil) */
+  .seg { display: inline-flex; position: relative; padding: 4px; margin-top: 10px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid var(--filo); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .seg button { position: relative; z-index: 1; flex: none; height: 40px; padding: 0 16px; border: 0; background: transparent; color: var(--acero); font: 500 14px var(--f); border-radius: 9px; cursor: pointer; transition: color .3s; white-space: nowrap; }
+  .seg button:hover { color: var(--blanco); transform: none; } .seg button.on { color: var(--blanco); }
+  .seg .pil { position: absolute; top: 4px; bottom: 4px; border-radius: 9px; background: rgba(255, 255, 255, .11); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 4px 12px rgba(0, 0, 0, .3); transition: left .5s var(--resorte), width .5s var(--resorte); }
+  /* velocidades */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { width: 58px; height: 46px; padding: 0; border-radius: var(--r1); display: grid; place-items: center; font: 500 15px var(--f); color: var(--acero); border: 1px solid var(--filo); background: rgba(255, 255, 255, .03); cursor: pointer; transition: transform .35s var(--resorte), color .3s, background .3s; }
+  .chip:hover { transform: translateY(-2px); color: var(--blanco); } .chip.on { color: #031016; background: linear-gradient(180deg, #7ae4f2, #34bfd8); border-color: transparent; transform: scale(1.06); box-shadow: 0 8px 22px rgba(63, 208, 230, .28); }
+  .error { color: #ff8a94; font-size: 13px; margin-top: 10px; min-height: 0; }
+  /* calzada y pista */
+  .vias { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .via-b, .opcion button { height: auto; min-height: 64px; display: block; text-align: left; padding: 14px 16px; border-radius: var(--r2); color: var(--blanco); font: 500 14px var(--f); cursor: pointer;
+    background: rgba(255, 255, 255, .04); border: 1px solid var(--filo); transition: transform .45s var(--resorte), border-color .3s, background .3s; }
+  .via-b small, .opcion button small { display: block; color: var(--acero); font-size: 12px; font-weight: 400; margin-top: 3px; }
+  .via-b:hover, .opcion button:hover { transform: translateY(-2px); border-color: var(--filo2); }
+  .via-b.on, .opcion button.on { border-color: rgba(63, 208, 230, .55); background: rgba(63, 208, 230, .08); box-shadow: 0 0 0 1px rgba(63, 208, 230, .3); }
+  .opcion { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 900px; }
+  /* bloques plegables */
+  details.mas { max-width: 900px; margin: 6px 0 0; border-radius: var(--r2); background: rgba(255, 255, 255, .025); border: 1px solid rgba(255, 255, 255, .06); padding: 0 18px; transition: background .3s; }
+  details.mas[open] { background: rgba(255, 255, 255, .04); padding-bottom: 18px; }
+  details.mas > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 16px 0; cursor: pointer; color: var(--blanco); font-weight: 500; }
+  details.mas > summary::-webkit-details-marker { display: none; } details.mas > summary small { color: var(--acero2); font-weight: 400; font-size: 13px; }
+  details.mas > summary .ic { color: var(--cian); } details.mas > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border: solid var(--acero); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .4s var(--suave); }
+  details.mas[open] > summary::after { transform: rotate(-135deg); }
+  .info-kml { grid-column: 1 / -1; font-size: 13px; color: var(--acero); }
+  #contrato { background: none; border: 0; padding: 0; margin: 0; box-shadow: none; } #contrato .c-campos { display: grid !important; }
+  /* cortes */
+  .corte { background: var(--brillo), var(--vidrio); border: 1px solid var(--filo); border-radius: var(--r2); padding: 8px 16px 16px; margin-top: 12px; max-width: 900px; animation: sube .5s var(--suave) both; }
+  .corte .cab { gap: 12px; padding-top: 10px; } .corte .chipc { background: rgba(63, 208, 230, .15); color: #8fe6f2; border-radius: 8px; font-weight: 600; }
+  .corte .cab .x { width: 32px; height: 32px; border-radius: 8px; border: 0; background: transparent; color: var(--acero); cursor: pointer; } .corte .cab .x:hover { background: rgba(255, 77, 94, .15); color: var(--peligro); }
+  .corte label { display: block; font-size: 13px; color: var(--acero); margin-top: 12px; } .corte .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .entre { max-width: 860px; margin: 10px 0 0 14px; padding-left: 14px; border-left: 2px solid rgba(63, 208, 230, .3); color: var(--acero); font-size: 13px; }
+  .entre b { color: #8fe6f2; font-weight: 500; } .entre.mal { border-left-color: var(--peligro); } .entre.mal b { color: #ff8a94; }
+  .entre .acc button { height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--filo); background: rgba(255, 255, 255, .05); color: var(--blanco); font: 500 13px var(--f); cursor: pointer; }
+  #cAgregar { margin-top: 14px; color: #8fe6f2; }
+
+  /* ---------- Resultado: qué se ve en cada etapa ---------- */
+  .salida-wrap { display: none; }
+  body[data-e="4"] .salida-wrap, body[data-e="5"] .salida-wrap, body[data-e="6"] .salida-wrap { display: block; }
+  body[data-e="4"] #salida [data-vista]:not([data-vista="res"]),
+  body[data-e="5"] #salida [data-vista]:not([data-vista="lam"]),
+  body[data-e="6"] #salida [data-vista="lam"], body[data-e="6"] #salida [data-vista="res"] { display: none !important; }
+  body[data-e="4"] #calcV:not([hidden]) ~ * { display: block; }
+  body:not([data-e="5"]) .visor-hud, body:not([data-e="6"]) .pie { display: none; }
+  #salida > ul.avisos { max-width: 760px; }
+  body[data-e="6"] #salida { display: flex; flex-direction: column; } body[data-e="6"] #salida [data-vista="av"] { order: -1; }
+  /* indicadores y tarjetas de resumen */
+  .resumen { margin-bottom: 18px; }
+  .esq-apl { color: var(--acero); font-size: 14px; } .esq-apl b { color: var(--blanco); font-weight: 500; }
+  .res-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .r, .r.grande { padding: 18px 20px; border-radius: var(--r2); background: var(--brillo), var(--vidrio); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--filo); box-shadow: 0 18px 44px rgba(0, 0, 0, .35); }
+  .r span { font-size: 13px; color: var(--acero); } .r b { display: block; font-size: 34px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 4px; }
+  /* etapa 4 */
+  .cargando { display: flex; align-items: center; gap: 14px; color: var(--acero); margin-bottom: 18px; } .cargando[hidden] { display: none; }
+  .anillo { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(63, 208, 230, .2); border-top-color: var(--cian); animation: gira 1s linear infinite; flex: none; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .tit-c { font-size: 15px; font-weight: 500; color: var(--acero); margin: 28px 0 12px; }
+  .metricas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+  .met { padding: 22px; border-radius: var(--r2); animation: sube .6s var(--suave) both; } .met:nth-child(2) { animation-delay: .06s; } .met:nth-child(3) { animation-delay: .12s; } .met:nth-child(4) { animation-delay: .18s; }
+  .met span { font-size: 13px; color: var(--acero); } .met b { display: block; font-size: 40px; font-weight: 600; letter-spacing: -.03em; margin: 6px 0 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .valores { border-radius: var(--r2); padding: 6px 20px; max-width: 980px; }
+  .val { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px 14px; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, .06); font-size: 14px; }
+  .val:last-child { border-bottom: 0; } .val b { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; } .val small { grid-column: 1 / -1; color: var(--acero2); font-size: 12px; margin-top: -6px; }
+  .origen { display: inline-flex; align-items: center; height: 22px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: help; }
+  .o-man { background: rgba(61, 139, 255, .16); color: #a8c8ff; } .o-for { background: rgba(63, 208, 230, .14); color: #8fe6f2; } .o-usu { background: rgba(255, 255, 255, .09); color: var(--blanco); } .o-ver { background: rgba(242, 193, 78, .14); color: var(--aviso); }
+  .leyenda { color: var(--acero2); font-size: 12px; margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+
+  /* etapa 5: lienzo limpio + panel lateral de cristal */
+  body[data-e="5"] .cuerpo-e { display: grid; grid-template-columns: minmax(0, 1fr) 290px; grid-template-areas: "lienzo lado"; gap: 18px; align-items: start; }
+  body[data-e="5"] .salida-wrap { grid-area: lienzo; } body[data-e="5"] .etapa[data-e="5"] { grid-area: lado; }
+  .etapa.lado { display: none; } body[data-e="5"] .etapa.lado.on { display: grid; gap: 14px; }
+  body[data-e="5"] .salida-wrap { position: relative; height: calc(100vh - 300px); min-height: 460px; overflow: hidden; border-radius: var(--r3); cursor: grab; touch-action: none;
+    background: radial-gradient(circle at 1px 1px, #d6dbe3 1px, transparent 0) 0 0 / 24px 24px, #eef1f5; box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
+  body[data-e="5"] .salida-wrap.arrastrando { cursor: grabbing; }
+  body[data-e="5"] #salida { transform-origin: 0 0; padding: 18px; will-change: transform; }
+  body[data-e="5"] #salida .lamina { box-shadow: 0 10px 40px rgba(16, 24, 40, .18); border-color: #cfd6e0; }
+  body[data-e="5"] #salida .tabs-c { display: flex !important; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  body[data-e="5"] #salida .tabs-c button { height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid #cfd6e0; background: #fff; color: #33415a; font: 500 13px var(--f); cursor: pointer; }
+  body[data-e="5"] #salida .tabs-c button.on { background: #0c3442; color: #fff; border-color: #0c3442; }
+  .visor-hud { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 14px; cursor: default; background: var(--brillo), rgba(10, 16, 22, .86); }
+  .visor-hud button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--acero); font: 500 13px var(--f); cursor: pointer; transition: .25s; white-space: nowrap; }
+  .visor-hud button:hover, .visor-hud button.on { background: rgba(255, 255, 255, .1); color: var(--blanco); }
+  .visor-hud #zTxt { min-width: 56px; text-align: center; font-size: 13px; color: var(--blanco); font-variant-numeric: tabular-nums; }
+  body:not(.con-lupa) .lupa { display: none !important; }
+  .tablero { padding: 16px 18px; border-radius: var(--r2); }
+  .tablero h4 { margin: 0 0 10px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--acero); font-weight: 500; }
+  .tablero .val { grid-template-columns: 1fr auto; } .tablero .val .origen { grid-column: 2; justify-self: end; }
+  .capa { display: flex !important; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; color: var(--blanco); cursor: pointer; }
+  .capa .ic { color: var(--acero); width: 18px; height: 18px; } .capa input { display: none; }
+  .capa .sw { margin-left: auto; width: 38px; height: 22px; border-radius: 99px; background: rgba(255, 255, 255, .14); position: relative; border: 0; transition: background .3s; flex: none; }
+  .capa .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); transition: left .4s var(--resorte); }
+  .capa input:checked + .sw { background: linear-gradient(180deg, #5fd8ea, #2fb3cc); } .capa input:checked + .sw::after { left: 19px; }
+  .ayuda-visor { font-size: 12px; color: var(--acero); }
+  body.sin-prev #salida .planta .sen[data-capa="prev"], body.sin-reg #salida .planta .sen[data-capa="reg"], body.sin-info #salida .planta .sen[data-capa="info"],
+  body.sin-conos #salida .planta circle.cono, body.sin-cotas #salida .planta g.cota { display: none; }
+
+  /* etapa 6: formatos y tablas */
+  .formatos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 30px; }
+  .formato { padding: 22px 18px; border-radius: var(--r2); cursor: pointer; text-align: left; color: var(--blanco); font: inherit; transition: transform .5s var(--resorte), box-shadow .4s; }
+  .formato:hover { transform: translateY(-6px); box-shadow: 0 30px 70px rgba(0, 0, 0, .5), 0 0 0 1px rgba(63, 208, 230, .3); }
+  .formato .ic { width: 28px; height: 28px; color: var(--cian); margin-bottom: 26px; display: flex; } .formato b { display: block; font-size: 16px; font-weight: 500; } .formato span { color: var(--acero); font-size: 13px; }
+  details.sec { margin: 0 0 14px; padding: 0 20px; border-radius: var(--r2); background: var(--brillo), var(--vidrio); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--filo); box-shadow: 0 18px 44px rgba(0, 0, 0, .3); }
+  details.sec > summary { list-style: none; padding: 16px 0; cursor: pointer; } details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary h2 { margin: 0; font-size: 16px; font-weight: 500; color: var(--blanco); display: flex; align-items: center; gap: 10px; } details.sec > summary h2::before { content: ""; width: 3px; height: 16px; border-radius: 2px; background: var(--cian); }
+  details.sec[open] { padding-bottom: 16px; } details.avisos-sec > summary h2::before { background: var(--peligro); }
+  #salida table, .hoja-doc table, .dlg table { width: 100%; border-collapse: collapse; border-spacing: 0; font-size: 13px; }
+  #salida details.sec { overflow-x: auto; }
+  #salida details.sec th, .hoja-doc th, .dlg th { text-align: left; font-size: 12px; font-weight: 500; color: var(--acero); padding: 9px 10px; border-bottom: 1px solid var(--filo); background: none; }
+  #salida details.sec td, .hoja-doc td, .dlg td { padding: 10px; border-bottom: 1px solid rgba(255, 255, 255, .05); border-radius: 0 !important; background: none; color: var(--blanco); }
+  #salida details.sec tr { background: none; } #salida details.sec tr:last-child td { border-bottom: 0; }
+  #salida details.sec tr[data-k] { cursor: pointer; transition: background .25s; } #salida details.sec tr[data-k]:hover { background: rgba(63, 208, 230, .06); transform: none; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dir-a { color: #8fe6f2; } .dir-o { color: #ff9aa3; } .fuera { color: #ff8a94; }
+  .avisos { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .avisos li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r1); background: rgba(255, 77, 94, .08); border: 1px solid rgba(255, 77, 94, .2); color: var(--blanco); font-size: 14px; }
+  .avisos li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--peligro); box-shadow: 0 0 0 4px rgba(255, 77, 94, .15); }
+  .avisos li.info { background: rgba(255, 255, 255, .03); border-color: rgba(255, 255, 255, .07); color: var(--acero); } .avisos li.info::before { background: var(--cian); box-shadow: 0 0 0 4px rgba(63, 208, 230, .12); }
+  .sw { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, .4); vertical-align: -2px; margin-right: 6px; }
+  .celda-sen { display: flex; align-items: center; } .ico { width: 30px; height: 30px; margin-right: 8px; flex: none; }
+  .pie { color: var(--acero2); font-size: 12px; white-space: pre-line; margin-top: 18px; }
+
+  /* ---------- Biblioteca, manual y ajustes ---------- */
+  .hoja-doc { border-radius: var(--r3); padding: 26px 28px; max-width: 1080px; animation: sube .6s var(--suave) both; }
+  .hoja-doc h3 { font-size: 18px; font-weight: 500; margin: 26px 0 12px; } .hoja-doc h3:first-child { margin-top: 0; } .hoja-doc h3 small { color: var(--acero2); font-size: 12px; font-weight: 400; margin-left: 8px; }
+  .hoja-doc p { color: var(--acero); font-size: 14px; } .hoja-doc table + table { margin-top: 12px; }
+  .hoja-doc tr, .dlg tr { background: none !important; } .hoja-doc th:not(:first-child) { text-align: right; } .hoja-doc td:first-child { color: var(--acero); }
+  .hoja-doc { overflow-x: auto; }
+  .lista-sen { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .lista-sen > div { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: var(--r2); background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .06); }
+  .lista-sen span { display: block; color: var(--acero); font-size: 13px; margin-top: 2px; } .ico-g { width: 54px; height: 54px; flex: none; background: #eef1f5; border-radius: 10px; padding: 4px; }
+  .hoja-doc .campos { margin-bottom: 10px; }
+
+  /* ---------- Dock flotante ---------- */
+  .dock { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 4px; padding: 8px; border-radius: 22px; }
+  .dock button { position: relative; width: 56px; height: 56px; border: 0; border-radius: 16px; background: transparent; color: var(--acero); cursor: pointer; display: grid; place-items: center;
+    transition: transform .45s var(--resorte), color .3s var(--suave), background .3s var(--suave); }
+  .dock button .ic { width: 24px; height: 24px; }
+  .dock button:hover { transform: translateY(-4px) scale(1.08); color: var(--blanco); }
+  .dock button.on { color: #fff; transform: translateY(-6px) scale(1.12); background: linear-gradient(180deg, rgba(63, 208, 230, .22), rgba(61, 139, 255, .1)); box-shadow: inset 0 0 0 1px rgba(63, 208, 230, .35), 0 10px 26px rgba(63, 208, 230, .18); }
+  .dock button.on::after { content: ""; position: absolute; bottom: -9px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--cian); box-shadow: 0 0 10px var(--cian); }
+  .dock .tt { position: absolute; bottom: 70px; left: 50%; transform: translate(-50%, 6px); padding: 6px 10px; border-radius: 8px; font-size: 12px; color: var(--blanco); white-space: nowrap; opacity: 0; pointer-events: none;
+    background: var(--vidrio-f); border: 1px solid var(--filo); backdrop-filter: blur(16px); transition: .25s var(--suave); }
+  .dock button:hover .tt { opacity: 1; transform: translate(-50%, 0); }
+  .dock .sep { width: 1px; height: 30px; margin: 0 4px; background: var(--filo2); }
+
+  /* ---------- Avisos flotantes, ficha y ventanas ---------- */
+  .toast { position: fixed; right: 28px; top: 84px; left: auto; bottom: auto; z-index: 40; display: flex; align-items: center; gap: 12px; max-width: min(460px, 90vw); padding: 14px 18px; border-radius: var(--r2);
+    color: var(--blanco); font-size: 14px; opacity: 0; transform: translateY(-10px) scale(.98); pointer-events: none; transition: opacity .45s var(--suave), transform .45s var(--suave); }
+  .toast.on { opacity: 1; transform: none; }
+  .velo { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(2, 5, 8, .5); backdrop-filter: blur(0); opacity: 0; pointer-events: none; transition: opacity .4s var(--suave), backdrop-filter .4s var(--suave); }
+  .velo.on { opacity: 1; pointer-events: auto; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .ficha { width: min(520px, 92vw); display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; padding: 24px; border-radius: var(--r3); background: var(--brillo), var(--vidrio-f);
+    transform: translateY(16px) scale(.97); transition: transform .5s var(--resorte); }
+  .velo.on .ficha, .velo.on .dlg { transform: none; }
+  .ficha .grande { width: 120px; height: 120px; background: #eef1f5; border-radius: 14px; padding: 8px; } .ficha h4 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
+  .ficha .km { font-size: 26px; font-weight: 600; letter-spacing: -.02em; } .ficha p { color: var(--acero); font-size: 14px; margin: 6px 0; } .f-esp { font-size: 14px; line-height: 1.55; margin: 8px 0; }
+  .dlg { width: min(780px, 94vw); max-height: 84vh; overflow: auto; padding: 24px 26px; border-radius: var(--r3); background: var(--brillo), var(--vidrio-f); transform: translateY(16px) scale(.97); transition: transform .5s var(--resorte); }
+  .dlg h4 { margin: 0 0 12px; font-size: 20px; font-weight: 600; } .dlg p, .dlg li { color: var(--acero); font-size: 14px; } .dlg > .b { margin-top: 16px; }
+  .lamina { border-radius: 12px; }
+
+  /* ---------- Tablet y celular ---------- */
+  @media (max-width: 1100px) { .formatos { grid-template-columns: repeat(3, 1fr); } .metricas { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1000px) {
+    main.app { padding: 84px 16px 140px; } .cima { padding: 12px 16px; padding-top: max(12px, env(safe-area-inset-top)); } .ctx { display: none; } .marca small { display: none; }
+    h1 { font-size: 40px; } .vista > h2, .etapa > h2 { font-size: 30px; } .sub, .bajada { font-size: 15px; }
+    .inicio { grid-template-columns: 1fr; min-height: 0; gap: 26px; } .vitrina { height: 220px; } .atajos, .ops { grid-template-columns: 1fr 1fr; }
+    .campos, .opcion, .lista-sen { grid-template-columns: 1fr; } .formatos { grid-template-columns: 1fr 1fr; }
+    .pasos { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; } .pasos button { flex: none; }
+    body[data-e="5"] .cuerpo-e { grid-template-columns: 1fr; grid-template-areas: "lienzo" "lado"; } body[data-e="5"] .salida-wrap { height: 62vh; min-height: 360px; }
+    .dock { gap: 0; padding: 6px; border-radius: 20px; bottom: max(12px, env(safe-area-inset-bottom)); } .dock button { width: 44px; height: 46px; } .dock .ic { width: 22px; height: 22px; } .dock .sep { margin: 0 2px; } .dock .tt { display: none; }
+    .toast { left: 16px; right: 16px; top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); max-width: none; }
+    .ficha { grid-template-columns: 1fr; justify-items: start; } .velo { place-items: end center; } .ficha, .dlg { width: 100vw; border-radius: 22px 22px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+    .pie-paso { position: sticky; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 10; margin-top: 24px; padding: 12px; border: 1px solid var(--filo); border-radius: var(--r2); background: var(--vidrio-f); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .pie-paso small { display: none; } .pp-b { width: 100%; justify-content: space-between; } .metricas .met b { font-size: 30px; }
+  }
+  @media (max-width: 420px) { .ops, .atajos, .formatos { grid-template-columns: 1fr 1fr; gap: 10px; } .op { padding: 16px 14px; } .op .ic { margin-bottom: 16px; } h1 { font-size: 34px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+@media print {
+  .vista { display: none !important; } .vista[data-v="asistente"] { display: block !important; }
+  .etapa, .pasos, .progreso, .pie-paso, .visor-hud, .dock, .cima, .luz, .ambiente { display: none !important; }
+  .salida-wrap { display: block !important; height: auto !important; overflow: visible !important; background: none !important; box-shadow: none !important; }
+  #salida { transform: none !important; padding: 0 !important; } #salida [data-vista] { display: block !important; } #salida .tabs-c { display: none !important; }
+  main.app { padding: 0; max-width: none; } .lupa { display: none !important; }
+}
 </style>
 </head>
 <body>
-<div class="shell">
-<nav class="lat no-print" aria-label="Menú principal">
-  <div class="marca2"><i>A</i><div>Atlas<small>Señalización transitoria</small></div></div>
-  <a class="nv" data-ir="inicio"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /> </svg></span><span>Inicio</span></a>
-  <a class="nv" data-ir="datos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> </svg></span><span>Datos del plan</span></a>
-  <a class="nv" data-ir="lamina"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><span>Lámina</span></a>
-  <a class="nv" data-ir="senales"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><span>Señales</span><em id="nSen"></em></a>
-  <a class="nv" data-ir="conos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /> <path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /> <path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /> <path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /> </svg></span><span>Conos</span><em id="nCon"></em></a>
-  <a class="nv" data-ir="avisos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /> </svg></span><span>Por revisar</span><em id="nAv"></em></a>
-  <nav id="navC" hidden></nav>
-  <div class="lat-pie">
-    <a class="nv" onclick="guardarPlan()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span><span>Guardar plan</span></a>
-    <a class="nv" onclick="document.getElementById('abrirPlan').click()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span><span>Abrir plan</span></a>
-    <a class="nv" onclick="instalarApp()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg></span><span>Instalar app</span></a>
-    <a class="nv" onclick="verNorma('colores')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg></span><span>Norma de señales</span></a>
-    <a class="nv" onclick="verAyuda()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg></span><span>Ayuda</span></a>
-    <input type="file" id="abrirPlan" accept=".json,application/json" hidden>
-  </div>
-</nav>
-<div class="cen">
-<header class="top no-print">
-  <button type="button" class="b ico solo-movil-ico" onclick="irA('inicio')" aria-label="Inicio"><span class="logo2">A</span></button>
-  <div class="miga"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" /> </svg></span><span id="mCtr"></span></div>
+<div class="ambiente no-print" aria-hidden="true"></div><div class="luz l1 no-print" aria-hidden="true"></div><div class="luz l2 no-print" aria-hidden="true"></div><div class="luz l3 no-print" aria-hidden="true"></div>
+
+<header class="cima no-print">
+  <button type="button" class="marca" onclick="ir('inicio')" aria-label="Ir al inicio"><i>A</i><span>Atlas<small>INGENIERÍA DE SEÑALIZACIÓN</small></span></button>
   <div class="esp"></div>
-  <button type="button" class="chip2" id="chipEst" onclick="irA('avisos')"></button>
-  <button type="button" class="b solo-escr" onclick="window.print()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg></span><span>Imprimir</span></button>
-  <div class="menu-exp solo-escr">
-    <button type="button" class="b pri" id="btnExp" aria-haspopup="true"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><span>Exportar</span><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg></span></button>
-    <div class="desp" id="despExp" hidden>
-      <button type="button" onclick="guardarWord()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><span id="btnWord">Word (.docx)</span></button>
-      <button type="button" onclick="guardarPdf()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><span>PDF</span></button>
-      <button type="button" onclick="kmlCinta()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>KML para Google Earth</span></button>
-    </div>
-  </div>
+  <span class="ctx" id="mCtr"></span>
+  <button type="button" class="estado vidrio" id="chipEst" onclick="irEtapa(6)"></button>
 </header>
-<div class="pasos no-print" id="pasos">
-  <button type="button" data-paso="contrato"><b>1</b><span>Contrato</span></button>
-  <button type="button" data-paso="via"><b>2</b><span>Vía y trabajo</span></button>
-  <button type="button" data-paso="donde"><b>3</b><span>Dónde</span></button>
-  <button type="button" data-paso="vel"><b>4</b><span>Velocidad</span></button>
-  <button type="button" data-paso="avanz"><b><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg></span></b><span>Opciones</span></button>
-</div>
-<div class="grid">
-<aside>
+
 <form id="f" onsubmit="event.preventDefault(); generar();">
-  <div class="contrato" id="contrato" data-panel="contrato">
-    <div class="c-res"><span>Contrato</span><b id="cRes">Sin datos</b><button type="button" class="btn chico" id="cCambiar">Cambiar</button></div>
-    <div class="c-campos">
-      <label>Ruta <input id="ruta" value="" placeholder="Ruta K-60"></label>
-      <label>Tramo del contrato (km)
-        <span class="fila"><input id="r1" value="0,000" aria-label="Desde km"><input id="r2" value="1,000" aria-label="Hasta km"></span></label>
-      <label>Tipo de vía
-        <select id="tipo" class="oculto"><option value="rural">Rural</option><option value="urbana">Urbana</option><option value="autopista">Urb. autopista</option></select>
-        <div class="seg" data-for="tipo"></div></label>
-      <label>Clasificación (MDC Vol. 6: fija el tamaño mínimo de las señales)
-        <select id="clas" class="oculto"><option value="camino">Camino</option><option value="carretera">Carretera</option></select>
-        <div class="seg" data-for="clas"></div></label>
-      <div class="c-pie"><button type="button" class="btn prim" id="cListo">Listo</button><span>Se guarda solo en este equipo, no se sube a ninguna parte.</span></div>
-    </div>
-  </div>
+<main class="app">
 
-  <div class="preg" data-panel="via">
-    <h2>¿Cómo es la vía?</h2>
-    <div class="vias" id="vias"></div>
-    <select id="via" class="oculto"><option value="simple">simple</option><option value="unidir">unidir</option><option value="doble">doble</option><option value="nodo">nodo</option></select>
-    <select id="trabajo" class="oculto"><option value="">—</option><option value="unidirDer">unidirDer</option><option value="unidirIzq">unidirIzq</option><option value="exterior">exterior</option><option value="centro">centro</option><option value="bermaParte">bermaParte</option><option value="acera">acera</option><option value="aceraPaso">aceraPaso</option><option value="curva">curva</option><option value="movilSimple">movilSimple</option><option value="movilDoble">movilDoble</option><option value="cortaUni">cortaUni</option><option value="dosPistas">dosPistas</option><option value="cruce">cruce</option><option value="desvioOpuesta">desvioOpuesta</option><option value="desvioSimple">desvioSimple</option><option value="desvioDoble">desvioDoble</option><option value="pasoPeatonal">pasoPeatonal</option><option value="semaforoObra">semaforoObra</option><option value="intersec">intersec</option><option value="esquina">esquina</option></select>
-    <h2 class="sub no-cortes">¿Qué trabajo vas a hacer?</h2>
-    <p class="ayuda no-cortes">Solo aparecen los trabajos que el Capítulo 5 tiene para esa vía.</p>
-    <div class="tarjetas no-cortes" id="tarjetas"></div>
-    <select id="faja" class="oculto"><option value="berma">Berma</option><option value="bermaPista">Berma y pista</option><option value="banderero">Banderero o semáforo</option></select>
-    <select id="control" class="oculto"><option value="banderero">Banderero</option><option value="semaforo">Semáforo</option></select>
-    <select id="ctlUrb" class="oculto"><option value="pare">PARE/SIGA</option><option value="semaforo">Semáforo</option><option value="preferencia">Preferencia</option></select>
-  </div>
-
-  <div class="preg" data-panel="donde">
-    <h2>¿Dónde?</h2>
-    <label>¿Qué vas a generar?
-      <select id="modo" class="oculto"><option value="puntual">Una faena</option><option value="general">Plan general</option><option value="cortes">Varios cortes</option></select>
-      <div class="seg" data-for="modo"></div></label>
-    <label class="solo-puntual">La faena va desde el km… hasta el km
-      <span class="fila"><input id="w1" value="0,200" aria-label="Faena desde km"><input id="w2" value="0,400" aria-label="Faena hasta km"></span></label>
-    <label class="solo-general">Largo de cada faena (m) <input id="lmod" type="number" value="200" min="10" step="10"></label>
-
-    <div class="solo-cortes">
-      <label>Tramo de la ruta (km), el mismo del contrato
-        <span class="fila"><input id="cr1" aria-label="Tramo desde km"><input id="cr2" aria-label="Tramo hasta km"></span></label>
-      <p class="ayuda">Cada corte lleva su propio trabajo. La velocidad y el tipo de vía valen para todo el tramo.</p>
-      <div id="cortesL"></div>
-      <button type="button" class="btn btn-add" id="cAgregar">+ Agregar corte</button>
-    </div>
-    <div class="no-doble no-cortes">
-      <label>¿Qué pista cierras?</label>
-      <div class="opcion" id="pista">
-        <button type="button" data-v="1">La que va hacia el km mayor<small id="pistaA"></small></button>
-        <button type="button" data-v="-1">La que va hacia el km menor<small id="pistaB"></small></button>
+  <!-- ===================== INICIO ===================== -->
+  <section class="vista" data-v="inicio">
+    <div class="inicio">
+      <div class="escalon">
+        <div class="eti">Manual de Carreteras · Capítulo 5</div>
+        <h1>Diseña el corte.<br><em>Atlas calcula el resto.</em></h1>
+        <p class="sub">Elige la intervención, describe la vía y obtén el esquema con sus distancias normativas, listo para exportar.</p>
+        <div class="acciones"><button type="button" class="b pri grande" onclick="nuevoCorte()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Nuevo corte</span></button><button type="button" class="b grande" onclick="document.getElementById('abrirPlan').click()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span><span>Abrir proyecto</span></button></div>
       </div>
-      <select id="sentido" class="oculto"><option value="1">km creciente</option><option value="-1">km decreciente</option></select>
+      <div class="vitrina" id="vitrina" aria-hidden="true"></div>
     </div>
-    <label class="solo-flujoh">Vehículos por hora, sumando ambos sentidos <input id="flujoHora" type="number" min="0" placeholder="900"></label>
-    <label class="solo-flujod">Vehículos por día, sumando ambos sentidos <input id="flujoDia" type="number" min="0" placeholder="600"></label>
-    <label class="solo-flujod check"><input id="visib" type="checkbox"> Desde la primera señal se ve el tránsito contrario a 100 m o más</label>
-  </div>
+    <div class="estante">
+      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo</span></div>
+      <div class="fila" id="recientes"></div>
+      <div class="atajos">
+        <button type="button" class="atajo vidrio" onclick="ir('biblio')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><b>Biblioteca de señales</b><span>Color, medida y retrorreflexión</span></button>
+        <button type="button" class="atajo vidrio" onclick="ir('manual')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg></span><b>Consultar el Manual</b><span>Tablas D, Lt, Ls, As, C y conos</span></button>
+        <button type="button" class="atajo vidrio" onclick="ir('ajustes')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg></span><b>Ajustes</b><span>Empresa, logo y membrete</span></button>
+        <button type="button" class="atajo vidrio" onclick="instalarApp()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg></span><b>Instalar Atlas</b><span>PC, Android y iPhone</span></button>
+      </div>
+    </div>
+  </section>
 
-  <div class="preg" data-panel="vel">
-    <h2>¿A qué velocidad?</h2>
-    <label>Velocidad normal de la ruta (km/h)</label><div class="chips" data-for="xx"></div><input id="xx" type="hidden" value="100">
-    <label>Velocidad durante la obra (km/h)</label><div class="chips" data-for="yy"></div><input id="yy" type="hidden" value="60">
-    <div class="error" id="errVel" role="alert"></div>
-  </div>
+  <!-- ===================== ASISTENTE ===================== -->
+  <section class="vista" data-v="asistente">
+    <div class="progreso no-print"><div class="pista"><i id="barra"></i></div><span id="pasoTxt">Paso 1 de 6</span></div>
+    <div class="pasos no-print" id="pasos">
+      <button type="button" data-e="1">Intervención</button><button type="button" data-e="2">La vía</button><button type="button" data-e="3">El corte</button>
+      <button type="button" data-e="4">Cálculo</button><button type="button" data-e="5">Esquema</button><button type="button" data-e="6">Revisar y exportar</button>
+    </div>
+    <div class="cuerpo-e">
 
-  <details class="avanz" data-panel="avanz"><summary>Opciones avanzadas</summary><div>
-    <label>Tipo de calzada (se ajusta solo al elegir el trabajo)
-      <select id="calzada"><option value="bi">Una calzada, doble sentido</option><option value="uni">Una calzada, un solo sentido</option><option value="doble">Doble calzada: obra en la mediana (5.7.5.2)</option><option value="doble2">Doble calzada: una pista en cada sentido (5.7.5.3)</option></select></label>
-    <label>Ancho de la pista o franja que se cierra (m) <input id="a" value="3,5"></label>
-    <label class="solo-urbana check"><input id="velUrb" type="checkbox"> Agregar límite de velocidad y no adelantar (urbano; el esquema no los trae) [criterio]</label>
-    <label class="solo-rural no-doble">Escalón de velocidad intermedio (km/h) <input id="escalon" type="number" min="0" max="110" step="10" placeholder="50 (vacío = sin escalón)"></label>
-    <label class="solo-rural no-doble check"><input id="paso" type="checkbox"> Señal PASO OBLIGADO al final de la transición</label>
-    <label class="solo-rural no-doble check"><input id="opuesto" type="checkbox"> Señalizar también el sentido contrario (esquema de berma)</label>
-    <label class="solo-puntual">km de intersecciones (separar con ;) <input id="inter" placeholder="3,150; 3,620"></label>
-    <label class="solo-general">Reiterar PT-1 cada (m, opcional) <input id="reit" type="number" min="0" step="100" placeholder="Vacío = sin reiteración"></label>
-    <h3>Trazado de Google Earth</h3>
-    <label>Archivo .kml (no se guarda) <input id="kml" type="file" accept=".kml,application/vnd.google-earth.kml+xml"></label>
-    <label>Línea del archivo <select id="kmlLinea"><option value="">Sin trazado</option></select></label>
-    <span class="fila">
-      <label>km del primer punto <input id="kmlKm0" value="0,000"></label>
-      <label>Dibujado en sentido <select id="kmlSent"><option value="1">km creciente</option><option value="-1">km decreciente</option></select></label>
-    </span>
-    <div id="kmlInfo" class="info-kml"></div>
-    <h3>Datos de la lámina</h3>
-    <label>Empresa <input id="empresa" placeholder="Nombre de la empresa"></label>
-    <label>Obra <input id="obra" placeholder="Nombre del contrato"></label>
-    <span class="fila"><label>Revisión <input id="rev" value="01"></label><label>Página <input id="pagina" value="1 de 1"></label></span>
-    <label>Fecha <input id="fecha" placeholder="Noviembre 2026"></label>
-    <label>Logo (opcional, no se guarda) <input id="logo" type="file" accept="image/*"></label>
-    <label>Imagen de ubicación (opcional, no se guarda) <input id="ubic" type="file" accept="image/*"></label>
-  </div></details>
-  <span id="res1" hidden></span><span id="res2" hidden></span><span id="res3" hidden></span><span id="res4" hidden></span>
-</form>
-</aside>
-<main>
-<div id="salida"></div>
-<p class="pie">Fuente: MDC Vol. 6, Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía». Las páginas citadas (pág. 5-N) son las del capítulo.
+      <!-- Etapa 1: intervención -->
+      <div class="etapa" data-e="1">
+        <div class="eti">Paso 1</div><h2>¿Qué intervención harás?</h2>
+        <p class="bajada">Sirve para sugerirte esquemas del Manual. El esquema lo confirmas en el paso 3.</p>
+        <input type="hidden" id="interv" value="">
+        <div class="ops" id="intervOps"></div>
+      </div>
+
+      <!-- Etapa 2: la vía -->
+      <div class="etapa" data-e="2">
+        <div class="eti">Paso 2</div><h2>¿Cómo es la vía?</h2>
+        <p class="bajada">Solo lo necesario. Lo demás aparece cuando hace falta.</p>
+        <div class="contrato abierto" id="contrato">
+          <div class="c-res" hidden><span>Contrato</span><b id="cRes">Sin datos</b><button type="button" id="cCambiar">Cambiar</button></div>
+          <div class="c-campos campos">
+            <label class="campo">Ruta o calle <input id="ruta" value="" placeholder="Ruta K-60"></label>
+            <label class="campo">Tramo del contrato (km)
+              <span class="fila2"><input id="r1" value="0,000" aria-label="Desde km"><input id="r2" value="1,000" aria-label="Hasta km"></span></label>
+            <label class="campo">Entorno
+              <select id="tipo" class="oculto"><option value="rural">Rural</option><option value="urbana">Urbana</option><option value="autopista">Autopista urbana</option></select>
+              <div class="seg" data-for="tipo"></div></label>
+            <label class="campo">Clasificación <small>fija el tamaño mínimo de las señales (MDC Vol. 6)</small>
+              <select id="clas" class="oculto"><option value="camino">Camino</option><option value="carretera">Carretera</option></select>
+              <div class="seg" data-for="clas"></div></label>
+            <button type="button" id="cListo" hidden>Listo</button>
+          </div>
+        </div>
+        <div class="campo"><span class="lbl">Tipo de calzada</span><div class="vias" id="vias"></div></div>
+        <select id="via" class="oculto"><option value="simple">simple</option><option value="unidir">unidir</option><option value="doble">doble</option><option value="nodo">nodo</option></select>
+        <div class="campo"><span class="lbl">Velocidad normal de la vía (km/h)</span><div class="chips" data-for="xx"></div><input id="xx" type="hidden" value="100"></div>
+        <details class="mas"><summary><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg></span> Más detalles de la vía <small>ancho, calzada y trazado de Google Earth</small></summary><div class="campos">
+          <label class="campo">Ancho de la pista o franja que se cierra (m) <input id="a" value="3,5"></label>
+          <label class="campo">Tipo de calzada del cálculo <small>se ajusta solo al elegir el esquema</small>
+            <select id="calzada"><option value="bi">Una calzada, doble sentido</option><option value="uni">Una calzada, un solo sentido</option><option value="doble">Doble calzada: obra en la mediana (5.7.5.2)</option><option value="doble2">Doble calzada: una pista en cada sentido (5.7.5.3)</option></select></label>
+          <label class="campo">Trazado .kml <small>no se guarda</small><input id="kml" type="file" accept=".kml,application/vnd.google-earth.kml+xml"></label>
+          <label class="campo">Línea del archivo <select id="kmlLinea"><option value="">Sin trazado</option></select></label>
+          <label class="campo">km del primer punto <input id="kmlKm0" value="0,000"></label>
+          <label class="campo">Dibujado en sentido <select id="kmlSent"><option value="1">km creciente</option><option value="-1">km decreciente</option></select></label>
+          <div id="kmlInfo" class="info-kml"></div>
+        </div></details>
+      </div>
+
+      <!-- Etapa 3: el corte -->
+      <div class="etapa" data-e="3">
+        <div class="eti">Paso 3</div><h2>Configura el corte</h2>
+        <p class="bajada" id="sugTxt">Elige el esquema del Manual que aplicarás.</p>
+        <select id="trabajo" class="oculto"><option value="">—</option><option value="unidirDer">unidirDer</option><option value="unidirIzq">unidirIzq</option><option value="exterior">exterior</option><option value="centro">centro</option><option value="bermaParte">bermaParte</option><option value="acera">acera</option><option value="aceraPaso">aceraPaso</option><option value="curva">curva</option><option value="movilSimple">movilSimple</option><option value="movilDoble">movilDoble</option><option value="cortaUni">cortaUni</option><option value="dosPistas">dosPistas</option><option value="cruce">cruce</option><option value="desvioOpuesta">desvioOpuesta</option><option value="desvioSimple">desvioSimple</option><option value="desvioDoble">desvioDoble</option><option value="pasoPeatonal">pasoPeatonal</option><option value="semaforoObra">semaforoObra</option><option value="intersec">intersec</option><option value="esquina">esquina</option></select>
+        <select id="faja" class="oculto"><option value="berma">Berma</option><option value="bermaPista">Berma y pista</option><option value="banderero">Banderero o semáforo</option></select>
+        <select id="control" class="oculto"><option value="banderero">Banderero</option><option value="semaforo">Semáforo</option></select>
+        <select id="ctlUrb" class="oculto"><option value="pare">PARE/SIGA</option><option value="semaforo">Semáforo</option><option value="preferencia">Preferencia</option></select>
+        <div class="tarjetas no-cortes" id="tarjetas"></div>
+        <div class="campos">
+          <label class="campo ancho">¿Una faena o varias?
+            <select id="modo" class="oculto"><option value="puntual">Una faena</option><option value="general">Plan general del tramo</option><option value="cortes">Varios cortes</option></select>
+            <div class="seg" data-for="modo"></div></label>
+          <label class="campo solo-puntual">La faena va desde el km… hasta el km
+            <span class="fila2"><input id="w1" value="0,200" aria-label="Faena desde km"><input id="w2" value="0,400" aria-label="Faena hasta km"></span></label>
+          <label class="campo solo-general">Largo de cada faena (m) <input id="lmod" type="number" value="200" min="10" step="10"></label>
+        </div>
+        <div class="solo-cortes">
+          <label class="campo">Tramo de la ruta (km), el mismo del contrato
+            <span class="fila2"><input id="cr1" aria-label="Tramo desde km"><input id="cr2" aria-label="Tramo hasta km"></span></label>
+          <p class="bajada chica">Cada corte lleva su propio esquema. La velocidad y el tipo de vía valen para todo el tramo.</p>
+          <div id="cortesL"></div>
+          <button type="button" class="b fant" id="cAgregar"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Agregar corte</span></button>
+        </div>
+        <div class="no-doble no-cortes campo">
+          <span class="lbl">¿Qué pista cierras?</span>
+          <div class="opcion" id="pista">
+            <button type="button" data-v="1">La que va hacia el km mayor<small id="pistaA"></small></button>
+            <button type="button" data-v="-1">La que va hacia el km menor<small id="pistaB"></small></button>
+          </div>
+          <select id="sentido" class="oculto"><option value="1">km creciente</option><option value="-1">km decreciente</option></select>
+        </div>
+        <div class="campo"><span class="lbl">Velocidad durante la obra (km/h)</span><div class="chips" data-for="yy"></div><input id="yy" type="hidden" value="60">
+          <div class="error" id="errVel" role="alert"></div></div>
+        <div class="campos">
+          <label class="campo solo-flujoh">Vehículos por hora, sumando ambos sentidos <input id="flujoHora" type="number" min="0" placeholder="900"></label>
+          <label class="campo solo-flujod">Vehículos por día, sumando ambos sentidos <input id="flujoDia" type="number" min="0" placeholder="600"></label>
+          <label class="campo solo-flujod check"><input id="visib" type="checkbox"> Desde la primera señal se ve el tránsito contrario a 100 m o más</label>
+        </div>
+        <details class="mas"><summary><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg></span> Opciones del esquema <small>solo si tu caso las necesita</small></summary><div class="campos">
+          <label class="campo solo-urbana check"><input id="velUrb" type="checkbox"> Agregar límite de velocidad y no adelantar (urbano; el esquema no los trae) [criterio]</label>
+          <label class="campo solo-rural no-doble">Escalón de velocidad intermedio (km/h) <input id="escalon" type="number" min="0" max="110" step="10" placeholder="50 (vacío = sin escalón)"></label>
+          <label class="campo solo-rural no-doble check"><input id="paso" type="checkbox"> Señal PASO OBLIGADO al final de la transición</label>
+          <label class="campo solo-rural no-doble check"><input id="opuesto" type="checkbox"> Señalizar también el sentido contrario (esquema de berma)</label>
+          <label class="campo solo-puntual">km de intersecciones (separar con ;) <input id="inter" placeholder="3,150; 3,620"></label>
+          <label class="campo solo-general">Reiterar PT-1 cada (m, opcional) <input id="reit" type="number" min="0" step="100" placeholder="Vacío = sin reiteración"></label>
+        </div></details>
+      </div>
+
+      <!-- Etapa 4: cálculo -->
+      <div class="etapa" data-e="4">
+        <div class="eti">Paso 4</div><h2>Cálculo automático</h2>
+        <p class="bajada">Cada valor dice de dónde sale. Nada se estima: si el Manual no fija un valor, se marca para verificar.</p>
+        <div class="cargando" id="carga"><span class="anillo"></span>Aplicando las tablas del Capítulo 5…</div>
+        <div id="calcV"></div>
+      </div>
+
+      <!-- Etapa 5: esquema (el lienzo es #salida) -->
+      <div class="etapa lado" data-e="5">
+        <div class="tablero vidrio"><h4>Capas</h4>
+          <label class="capa"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span> Preventivas<input type="checkbox" data-capa="prev" checked><i class="sw"></i></label>
+          <label class="capa"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 9-6 6" /> <path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" /> <path d="m9 9 6 6" /> </svg></span> Reglamentarias<input type="checkbox" data-capa="reg" checked><i class="sw"></i></label>
+          <label class="capa"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></span> Informativas<input type="checkbox" data-capa="info" checked><i class="sw"></i></label>
+          <label class="capa"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /> <path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /> <path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /> <path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /> </svg></span> Conos<input type="checkbox" data-capa="conos" checked><i class="sw"></i></label>
+          <label class="capa"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /> </svg></span> Cotas<input type="checkbox" data-capa="cotas" checked><i class="sw"></i></label>
+        </div>
+        <div class="tablero vidrio" id="valLado"></div>
+        <div class="tablero vidrio ayuda-visor">Arrastra para mover · rueda o pellizco para acercar · toca una señal para ver su ficha.</div>
+      </div>
+
+      <!-- Etapa 6: revisar y exportar -->
+      <div class="etapa" data-e="6">
+        <div class="eti">Paso 6</div><h2>Revisar y exportar</h2>
+        <p class="bajada">Antes de exportar, resuelve lo que la norma marca.</p>
+        <div class="formatos">
+          <button type="button" class="formato vidrio" onclick="exportarWord()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><b id="btnWord">Word</b><span>Láminas y tablas, editable</span></button>
+          <button type="button" class="formato vidrio" onclick="guardarPdf()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><b>PDF</b><span>Para enviar o imprimir</span></button>
+          <button type="button" class="formato vidrio" onclick="kmlCinta()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><b>Google Earth</b><span>Señales con coordenadas</span></button>
+          <button type="button" class="formato vidrio" onclick="window.print()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg></span><b>Imprimir</b><span>Carta horizontal</span></button>
+          <button type="button" class="formato vidrio" onclick="guardarPlan()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span><b>Guardar proyecto</b><span>Archivo para abrirlo después</span></button>
+        </div>
+      </div>
+
+      <div class="salida-wrap" id="salidaWrap">
+        <div class="visor-hud vidrio no-print" id="hud">
+          <button type="button" data-z="-1" aria-label="Alejar"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="8" x2="14" y1="11" y2="11" /> </svg></span></button><span id="zTxt">100 %</span><button type="button" data-z="1" aria-label="Acercar"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /> </svg></span></button>
+          <button type="button" data-z="0"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> </svg></span><span>Ajustar</span></button><button type="button" id="btnLupa"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></span><span>Lupa</span></button>
+        </div>
+        <div id="salida"></div>
+        <p class="pie">Fuente: Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía» (pág. 5-N) y MDC Vol. 6, Sección 6.400.
 [VERIFICAR] = el capítulo no fija ese valor o es ambiguo: lo decide el profesional responsable. El esquema se adapta con criterio profesional (§5.7, pág. 5-49).
 Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).</p>
-</main>
-</div>
-</div></div>
-<nav class="tabm no-print" aria-label="Menú del celular">
-  <a data-ir="datos"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> </svg></span><span>Datos</span></a>
-  <a data-ir="lamina"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><span>Lámina</span></a>
-  <a data-ir="senales"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><span>Señales</span></a>
-  <a onclick="verMas()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></span><span>Más</span></a>
-</nav>
-<button type="button" class="fab no-print" onclick="verExportar()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><span>Exportar</span></button>
-<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
-<div class="velo no-print" id="velo" role="dialog" aria-modal="true" aria-labelledby="fN"><div class="ficha"><svg class="grande" id="fIco" viewBox="-20 -20 40 40" aria-hidden="true"></svg><div><h4 id="fN"></h4><div class="km" id="fK"></div><p id="fD"></p><div id="fE" class="f-esp"></div><p id="fF" class="fuente"></p><button type="button" id="fCerrar">Cerrar</button></div></div></div>
-<div class="velo no-print" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg"><h4 id="dlgT"></h4><div id="dlgC"></div><button type="button" id="dlgX">Cerrar</button></div></div>
+      </div>
+    </div>
+    <div class="pie-paso no-print"><small id="pieCtx"></small><div class="pp-b"><button type="button" class="b" id="eAtras"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span><span>Atrás</span></button><button type="button" class="b pri" id="eSig"><span>Continuar</span><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></button></div></div>
+  </section>
 
+  <!-- ===================== BIBLIOTECA, MANUAL Y AJUSTES ===================== -->
+  <section class="vista" data-v="biblio"><div class="eti">Biblioteca</div><h2>Señales de obra</h2><p class="bajada">Colores, medidas y retrorreflexión según el MDC Vol. 6, Sección 6.403.</p><div class="hoja-doc vidrio" id="biblioC"></div></section>
+  <section class="vista" data-v="manual"><div class="eti">Consulta</div><h2>Tablas del Manual</h2><p class="bajada">Los mismos valores que usa el cálculo, con su página.</p><div class="hoja-doc vidrio" id="manualC"></div></section>
+  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión.</p>
+    <div class="hoja-doc vidrio"><div class="campos">
+      <label class="campo">Empresa <input id="empresa" placeholder="Nombre de la empresa"></label>
+      <label class="campo">Obra <input id="obra" placeholder="Nombre del contrato"></label>
+      <label class="campo">Revisión <input id="rev" value="01"></label>
+      <label class="campo">Página <input id="pagina" value="1 de 1"></label>
+      <label class="campo">Fecha <input id="fecha" placeholder="Noviembre 2026"></label>
+      <label class="campo">Logo <small>opcional, no se guarda</small><input id="logo" type="file" accept="image/*"></label>
+      <label class="campo">Imagen de ubicación <small>opcional, no se guarda</small><input id="ubic" type="file" accept="image/*"></label>
+    </div>
+    <div class="acciones"><button type="button" class="b" onclick="guardarPlan()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span><span>Guardar proyecto</span></button><button type="button" class="b" onclick="document.getElementById('abrirPlan').click()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span><span>Abrir proyecto</span></button><button type="button" class="b fant" onclick="borrarRecientes()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /> </svg></span><span>Borrar recientes</span></button><button type="button" class="b fant" onclick="verFuentes()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg></span><span>Fuentes</span></button></div>
+    </div></section>
+</main>
+<span id="res1" hidden></span><span id="res2" hidden></span><span id="res3" hidden></span><span id="res4" hidden></span>
+</form>
+<input type="file" id="abrirPlan" accept=".json,application/json" hidden>
+
+<nav class="dock vidrio no-print" aria-label="Navegación">
+  <button type="button" data-ir="inicio" aria-label="Inicio"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg></span><span class="tt">Inicio</span></button>
+  <button type="button" data-ir="nuevo" aria-label="Nuevo corte"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span class="tt">Nuevo corte</span></button>
+  <button type="button" data-ir="esquema" aria-label="Esquema"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><span class="tt">Esquema</span></button>
+  <button type="button" data-ir="exportar" aria-label="Revisar y exportar"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> </svg></span><span class="tt">Revisar y exportar</span></button>
+  <span class="sep"></span>
+  <button type="button" data-ir="biblio" aria-label="Biblioteca de señales"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><span class="tt">Biblioteca</span></button>
+  <button type="button" data-ir="manual" aria-label="Manual"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg></span><span class="tt">Manual</span></button>
+  <button type="button" data-ir="ajustes" aria-label="Ajustes"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg></span><span class="tt">Ajustes</span></button>
+</nav>
+
+<div class="toast vidrio no-print" id="toast" role="status" aria-live="polite"></div>
+<div class="velo no-print" id="velo" role="dialog" aria-modal="true" aria-labelledby="fN"><div class="ficha vidrio"><svg class="grande" id="fIco" viewBox="-20 -20 40 40" aria-hidden="true"></svg><div><h4 id="fN"></h4><div class="km" id="fK"></div><p id="fD"></p><div id="fE" class="f-esp"></div><p id="fF" class="fuente"></p><button type="button" class="b" id="fCerrar">Cerrar</button></div></div></div>
+<div class="velo no-print" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlg vidrio"><h4 id="dlgT"></h4><div id="dlgC"></div><button type="button" class="b" id="dlgX">Cerrar</button></div></div>
 <script>
 // <calc>
 const NORMA = {
@@ -1543,8 +1800,8 @@ function rotuloSenal(sg, x, ySym, lado, txtPos) {
 }
 function cotaSvg(a, b, y, txt) {
   const x1 = Math.min(a, b), x2 = Math.max(a, b);
-  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${COL.azul}" stroke-width="1.2"/><line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${COL.azul}"/><line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${COL.azul}"/>`
-    + `<text x="${(x1 + x2) / 2}" y="${y - 4}" font-size="11" text-anchor="middle" fill="${COL.azul}" font-weight="bold">${txt}</text>`;
+  return `<g class="cota"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${COL.azul}" stroke-width="1.2"/><line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="${COL.azul}"/><line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="${COL.azul}"/>`
+    + `<text x="${(x1 + x2) / 2}" y="${y - 4}" font-size="11" text-anchor="middle" fill="${COL.azul}" font-weight="bold">${txt}</text></g>`;
 }
 
 // Planta del plan general: tramo completo con dos cortes; bloques de entrada ampliados en cada extremo
@@ -1849,9 +2106,9 @@ function planta(e, r) {
   const yCota = abajo ? H - 18 : 18;
   const cota = (a, b, txt) => {
     const x1 = Math.min(a, b), x2 = Math.max(a, b);
-    return `<line x1="${x1}" y1="${yCota}" x2="${x2}" y2="${yCota}" stroke="${COL.azul}" stroke-width="1.2"/>
+    return `<g class="cota"><line x1="${x1}" y1="${yCota}" x2="${x2}" y2="${yCota}" stroke="${COL.azul}" stroke-width="1.2"/>
       <line x1="${x1}" y1="${yCota - 6}" x2="${x1}" y2="${yCota + 6}" stroke="${COL.azul}"/><line x1="${x2}" y1="${yCota - 6}" x2="${x2}" y2="${yCota + 6}" stroke="${COL.azul}"/>
-      <text x="${(x1 + x2) / 2}" y="${yCota - 4}" font-size="11" text-anchor="middle" fill="${COL.azul}" font-weight="bold">${txt}</text>`;
+      <text x="${(x1 + x2) / 2}" y="${yCota - 4}" font-size="11" text-anchor="middle" fill="${COL.azul}" font-weight="bold">${txt}</text></g>`;
   };
   g += cota(X(s * (z.tIni - r.D)), xT, `D = ${r.D} m`);
   if (r.Lt > 0) g += cota(xT, xS, `Lt = ${fmtNum(r.Lt)}`);
@@ -1892,6 +2149,67 @@ function lamina(e, r) {
   <div class="m-nota">Ubicación de señales según MDC Vol. 6 Cap. 5; detalle, fuentes y puntos [VERIFICAR] en las hojas siguientes.</div>
 </section>`;
 }
+
+// Planta del tramo completo con los cortes (escala horizontal; pista decreciente arriba, creciente abajo)
+function plantaCortes(e, R) {
+  const W = 1400, H = 380, L0 = 90, L1 = W - 40, yA = 180, yM = 215, yB = 250;
+  const k0 = R.R1, k1 = R.R2, X = x => L0 + (x - k0) / (k1 - k0) * (L1 - L0);
+  const largo = k1 - k0, paso = [100, 200, 500, 1000, 2000, 5000].find(p => largo / p <= 12) || 10000;
+  let g = `<svg class="planta-cortes" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Planta del tramo con los cortes"><rect width="${W}" height="${H}" fill="#fff"/>`;
+  g += `<rect x="${L0}" y="${yA}" width="${L1 - L0}" height="${yB - yA}" fill="${COL.calzada}"/><line x1="${L0}" y1="${yM}" x2="${L1}" y2="${yM}" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>`;
+  g += `<text x="${L0 - 10}" y="${yA + 23}" font-size="22" text-anchor="end">←</text><text x="${L0 - 10}" y="${yM + 23}" font-size="22" text-anchor="end">→</text>`;
+  for (let k = Math.ceil(k0 / paso - 1e-9) * paso; k <= k1 + 1e-6; k += paso)
+    g += `<line x1="${X(k)}" y1="${yB + 2}" x2="${X(k)}" y2="${yB + 12}" stroke="#777"/><text x="${X(k)}" y="${yB + 30}" font-size="16" fill="#333" text-anchor="middle">${fmtKm(k)}</text>`;
+  g += `<text x="${L0 - 48}" y="${yB + 30}" font-size="15" fill="#555" text-anchor="end">km</text>`;
+  R.cortes.forEach((k, i) => {
+    const r = k.r, uni = k.e.calzada === 'uni';
+    [1, -1].forEach(d => {
+      if (uni && d !== k.e.sentido) return;
+      const [a, b] = extCorte(r, d), y0 = uni ? yA : (d > 0 ? yM : yA), h0 = uni ? yB - yA : yM - yA;
+      g += `<rect x="${X(a)}" y="${y0}" width="${Math.max(2, X(b) - X(a))}" height="${h0}" fill="${COL.amarillo}" opacity=".6"/>`;
+    });
+    const xa = X(r.W1), wa = Math.max(4, X(r.W2) - X(r.W1)), xm = xa + wa / 2;
+    const yT = uni ? yA : (k.e.sentido > 0 ? yM : yA), hT = uni ? yB - yA : yM - yA, sube = i % 2 ? 0 : 64;
+    g += `<rect x="${xa}" y="${yT + 4}" width="${wa}" height="${hT - 8}" fill="${COL.naranjo}" stroke="${COL.negro}"/>`;
+    g += `<line x1="${xm}" y1="${yA - 2}" x2="${xm}" y2="${yA - 28 - sube}" stroke="#111"/>`
+      + `<text x="${xm}" y="${yA - 74 - sube}" font-size="20" font-weight="bold" text-anchor="middle">C${k.n}</text>`
+      + `<text x="${xm}" y="${yA - 55 - sube}" font-size="14" fill="#333" text-anchor="middle">km ${fmtKm(r.W1)}–${fmtKm(r.W2)}</text>`
+      + `<text x="${xm}" y="${yA - 38 - sube}" font-size="14" fill="#333" text-anchor="middle">${esc(k.caso.t)}</text>`;
+  });
+  R.rev.forEach(t => {
+    const A = R.cortes[t.i].r, B = R.cortes[t.i + 1].r, col = t.ok ? '#1f5fd6' : COL.rojo, y = yB + 60;
+    if (t.libre > 0) g += `<line x1="${X(A.W2)}" y1="${y}" x2="${X(B.W1)}" y2="${y}" stroke="${col}" stroke-width="1.5"/><line x1="${X(A.W2)}" y1="${y - 5}" x2="${X(A.W2)}" y2="${y + 5}" stroke="${col}"/><line x1="${X(B.W1)}" y1="${y - 5}" x2="${X(B.W1)}" y2="${y + 5}" stroke="${col}"/>`;
+    g += `<text x="${(X(A.W2) + X(B.W1)) / 2}" y="${y + 22}" font-size="15" fill="${col}" text-anchor="middle">${t.libre > 0 ? fmtNum(t.libre, 0) + ' m' : 'se superponen'}${t.ok ? '' : ' ✗'}</text>`;
+    if (!t.ok) { const a = Math.min(t.iniB, t.finA), b = Math.max(t.iniB, t.finA); g += `<rect x="${X(a) - 2}" y="${yA - 4}" width="${Math.max(4, X(b) - X(a)) + 4}" height="${yB - yA + 8}" fill="none" stroke="${COL.rojo}" stroke-width="3"/>`; }
+  });
+  const yL = H - 14;
+  g += `<rect x="${L0}" y="${yL - 10}" width="16" height="11" fill="${COL.naranjo}" stroke="#111"/><text x="${L0 + 22}" y="${yL}" font-size="15">Área de trabajo</text>`
+    + `<rect x="${L0 + 170}" y="${yL - 10}" width="16" height="11" fill="${COL.amarillo}" opacity=".6"/><text x="${L0 + 192}" y="${yL}" font-size="15">Señales de cada sentido (de la primera señal al FIN TRABAJOS)</text>`
+    + `<text x="${L0 + 660}" y="${yL}" font-size="15" fill="#1f5fd6">— espacio libre entre trabajos</text>`
+    + `<rect x="${L0 + 900}" y="${yL - 10}" width="16" height="11" fill="none" stroke="${COL.rojo}" stroke-width="2"/><text x="${L0 + 922}" y="${yL}" font-size="15">Señales que se cruzan [criterio]</text>`;
+  return g + '</svg>';
+}
+
+function laminaCortes(e, R) {
+  const N = R.cortes.length, r0 = R.cortes[0].r;
+  const filas = R.cortes.map(k => `C${k.n} · km ${fmtKm(k.r.W1)} a ${fmtKm(k.r.W2)} · ${esc(k.caso.t)} · ${k.r.total} conos`).join('<br>');
+  return `<section class="lamina gen-c">
+  <table class="membrete"><tr>
+    <td class="m-logo">${IMG.logo ? `<img src="${IMG.logo}" alt="logo">` : `<b>${esc(e.empresa || '')}</b>`}</td>
+    <td class="m-tit"><div class="m-t1">Esquema de Señalización</div><div>Obra: ${esc(e.obra || '—')}</div></td>
+    <td class="m-rev">Revisión: ${esc(e.rev)}<br>Fecha: ${esc(e.fecha || '—')}<br>Página: ${esc(e.pagina)}</td>
+  </tr></table>
+  <div class="m-ruta">${esc((e.ruta || 'RUTA').toUpperCase())} · KM ${fmtKm(R.R1)} AL KM ${fmtKm(R.R2)} · PLAN GENERAL · ${N} ${N === 1 ? 'CORTE' : 'CORTES'} · ${e.tipo === 'rural' ? 'VÍA RURAL' : 'VÍA URBANA'}</div>
+  ${plantaCortes(e, R)}
+  <div class="m-pie">
+    <div class="m-res"><b>Cortes</b>${filas}</div>
+    <div class="m-res"><b>Parámetros (MDC Cap. 5)</b>Velocidad ${e.xx} → ${e.yy} km/h<br>D = ${r0.D} m (Tabla 5.2-3)<br><b>Conos del tramo: ${R.total}</b><br>Señales del tramo: ${R.nSen}</div>
+    ${IMG.ubic ? `<div class="m-ubic"><b>Ubicación</b><img src="${IMG.ubic}" alt="Ubicación de la obra"></div>` : ''}
+  </div>
+  <div class="m-nota">Cada corte tiene su lámina en las hojas siguientes. Revisión entre cortes según criterio: el Cap. 5 no trata cortes seguidos.</div>
+</section>`;
+}
+
 // <docx>
 // ---------- Exportar a Word (.docx) sin librerías: XML de Office Open + ZIP sin compresión ----------
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -2096,15 +2414,35 @@ function wEspec(lista, titulo) {
 }
 // </docx>
 
-// ---------- Guardar PDF (ventana del navegador) y Word (.docx generado aquí) ----------
-function aviso(texto, ms = 8000) {
-  const t = document.getElementById('toast'); t.textContent = texto; t.classList.add('on');
-  clearTimeout(aviso.tm); aviso.tm = setTimeout(() => t.classList.remove('on'), ms);
+
+// Word con todos los cortes: lámina general, una lámina por corte con sus tablas, y avisos al final
+async function guardarWordCortes() {
+  const e = leer(), R = ULTIMO, btn = document.getElementById('btnWord');
+  const svgG = document.querySelector('#salida .lam-c[data-n="0"] svg.planta-cortes');
+  if (!R || !svgG) { aviso('Primero completa los datos: no hay un plan generado para guardar.'); return; }
+  const txt = btn.textContent; btn.textContent = 'Generando…'; btn.disabled = true;
+  try {
+    const W = 2800, png = async svg => { const vb = svg.viewBox.baseVal, H = Math.round(W * vb.height / vb.width), u = svgUrl(svg, W, H); try { return await aPng(u, W, H); } finally { URL.revokeObjectURL(u); } };
+    const general = await png(svgG), plantas = [];
+    for (const k of R.cortes) { const s = document.querySelector(`#salida .lam-c[data-n="${k.n}"] svg.planta`); plantas.push(s ? await png(s) : null); }
+    let logo = null; if (IMG.logo) { try { logo = await aPng(IMG.logo, 600); } catch (err) { logo = null; } }
+    const coord = (lineaKml() && isFinite(e.kmlKm0)) ? (sg => { const c = coordDe(sg.x, sg.signo, e); return c ? `${c[1].toFixed(6)}, ${c[0].toFixed(6)}` : null; }) : null;
+    const bytes = armarDocxCortes(e, R, { general, plantas, logo: logo && logo.bytes, logoProp: logo && logo.prop, coord, avisos: R.avKml || [] });
+    const hoy = new Date(), f = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+    a.download = `Plan_senalizacion_${(e.ruta || 'ruta').replace(/[^\w-]+/g, '_')}_${R.cortes.length}_cortes_${f}.docx`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    aviso('Word generado: revisa la carpeta de descargas.', 5000);
+  } catch (err) { aviso('No se pudo generar el Word: ' + err.message); }
+  finally { btn.textContent = txt; btn.disabled = false; }
 }
+
 function guardarPdf() {
   aviso('En la ventana que se abre elige: Destino «Guardar como PDF», Diseño horizontal, Papel carta, y en «Más opciones» activa «Gráficos de fondo».', 12000);
   setTimeout(() => window.print(), 900);
 }
+
 // Convierte una imagen (SVG o dataURL) a PNG
 function aPng(src, ancho, alto) {
   return new Promise((ok, mal) => {
@@ -2119,12 +2457,14 @@ function aPng(src, ancho, alto) {
     im.src = src;
   });
 }
+
 function svgUrl(svg, W, H) {
   const clon = svg.cloneNode(true);
   clon.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); clon.setAttribute('width', W); clon.setAttribute('height', H);
   clon.insertAdjacentHTML('afterbegin', '<style>text{font-family:Arial,Helvetica,sans-serif}</style>');
   return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clon)], { type: 'image/svg+xml' }));
 }
+
 async function guardarWord() {
   if (ULTIMO && ULTIMO.cortes) return guardarWordCortes();
   const e = leer(), r = ULTIMO, svg = document.querySelector('#salida .lamina:not(.fantasma) svg.planta'), btn = document.getElementById('btnWord');
@@ -2146,6 +2486,12 @@ async function guardarWord() {
     aviso('Word generado: revisa la carpeta de descargas.', 5000);
   } catch (err) { aviso('No se pudo generar el Word: ' + err.message); }
   finally { btn.textContent = txt; btn.disabled = false; }
+}
+
+// ---------- Guardar PDF (ventana del navegador) y Word (.docx generado aquí) ----------
+function aviso(texto, ms = 8000) {
+  const t = document.getElementById('toast'); t.textContent = texto; t.classList.add('on');
+  clearTimeout(aviso.tm); aviso.tm = setTimeout(() => t.classList.remove('on'), ms);
 }
 
 // ---------- Interfaz: pasos, controles segmentados, cálculo en vivo, crossfade, lupa y ficha (solo pantalla) ----------
@@ -2554,65 +2900,7 @@ document.getElementById('salida').addEventListener('click', ev => {
   if (!document.querySelector('#salida .lam-c.on .lupa')) prepararLupa();
 });
 
-// Planta del tramo completo con los cortes (escala horizontal; pista decreciente arriba, creciente abajo)
-function plantaCortes(e, R) {
-  const W = 1400, H = 380, L0 = 90, L1 = W - 40, yA = 180, yM = 215, yB = 250;
-  const k0 = R.R1, k1 = R.R2, X = x => L0 + (x - k0) / (k1 - k0) * (L1 - L0);
-  const largo = k1 - k0, paso = [100, 200, 500, 1000, 2000, 5000].find(p => largo / p <= 12) || 10000;
-  let g = `<svg class="planta-cortes" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Planta del tramo con los cortes"><rect width="${W}" height="${H}" fill="#fff"/>`;
-  g += `<rect x="${L0}" y="${yA}" width="${L1 - L0}" height="${yB - yA}" fill="${COL.calzada}"/><line x1="${L0}" y1="${yM}" x2="${L1}" y2="${yM}" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>`;
-  g += `<text x="${L0 - 10}" y="${yA + 23}" font-size="22" text-anchor="end">←</text><text x="${L0 - 10}" y="${yM + 23}" font-size="22" text-anchor="end">→</text>`;
-  for (let k = Math.ceil(k0 / paso - 1e-9) * paso; k <= k1 + 1e-6; k += paso)
-    g += `<line x1="${X(k)}" y1="${yB + 2}" x2="${X(k)}" y2="${yB + 12}" stroke="#777"/><text x="${X(k)}" y="${yB + 30}" font-size="16" fill="#333" text-anchor="middle">${fmtKm(k)}</text>`;
-  g += `<text x="${L0 - 48}" y="${yB + 30}" font-size="15" fill="#555" text-anchor="end">km</text>`;
-  R.cortes.forEach((k, i) => {
-    const r = k.r, uni = k.e.calzada === 'uni';
-    [1, -1].forEach(d => {
-      if (uni && d !== k.e.sentido) return;
-      const [a, b] = extCorte(r, d), y0 = uni ? yA : (d > 0 ? yM : yA), h0 = uni ? yB - yA : yM - yA;
-      g += `<rect x="${X(a)}" y="${y0}" width="${Math.max(2, X(b) - X(a))}" height="${h0}" fill="${COL.amarillo}" opacity=".6"/>`;
-    });
-    const xa = X(r.W1), wa = Math.max(4, X(r.W2) - X(r.W1)), xm = xa + wa / 2;
-    const yT = uni ? yA : (k.e.sentido > 0 ? yM : yA), hT = uni ? yB - yA : yM - yA, sube = i % 2 ? 0 : 64;
-    g += `<rect x="${xa}" y="${yT + 4}" width="${wa}" height="${hT - 8}" fill="${COL.naranjo}" stroke="${COL.negro}"/>`;
-    g += `<line x1="${xm}" y1="${yA - 2}" x2="${xm}" y2="${yA - 28 - sube}" stroke="#111"/>`
-      + `<text x="${xm}" y="${yA - 74 - sube}" font-size="20" font-weight="bold" text-anchor="middle">C${k.n}</text>`
-      + `<text x="${xm}" y="${yA - 55 - sube}" font-size="14" fill="#333" text-anchor="middle">km ${fmtKm(r.W1)}–${fmtKm(r.W2)}</text>`
-      + `<text x="${xm}" y="${yA - 38 - sube}" font-size="14" fill="#333" text-anchor="middle">${esc(k.caso.t)}</text>`;
-  });
-  R.rev.forEach(t => {
-    const A = R.cortes[t.i].r, B = R.cortes[t.i + 1].r, col = t.ok ? '#1f5fd6' : COL.rojo, y = yB + 60;
-    if (t.libre > 0) g += `<line x1="${X(A.W2)}" y1="${y}" x2="${X(B.W1)}" y2="${y}" stroke="${col}" stroke-width="1.5"/><line x1="${X(A.W2)}" y1="${y - 5}" x2="${X(A.W2)}" y2="${y + 5}" stroke="${col}"/><line x1="${X(B.W1)}" y1="${y - 5}" x2="${X(B.W1)}" y2="${y + 5}" stroke="${col}"/>`;
-    g += `<text x="${(X(A.W2) + X(B.W1)) / 2}" y="${y + 22}" font-size="15" fill="${col}" text-anchor="middle">${t.libre > 0 ? fmtNum(t.libre, 0) + ' m' : 'se superponen'}${t.ok ? '' : ' ✗'}</text>`;
-    if (!t.ok) { const a = Math.min(t.iniB, t.finA), b = Math.max(t.iniB, t.finA); g += `<rect x="${X(a) - 2}" y="${yA - 4}" width="${Math.max(4, X(b) - X(a)) + 4}" height="${yB - yA + 8}" fill="none" stroke="${COL.rojo}" stroke-width="3"/>`; }
-  });
-  const yL = H - 14;
-  g += `<rect x="${L0}" y="${yL - 10}" width="16" height="11" fill="${COL.naranjo}" stroke="#111"/><text x="${L0 + 22}" y="${yL}" font-size="15">Área de trabajo</text>`
-    + `<rect x="${L0 + 170}" y="${yL - 10}" width="16" height="11" fill="${COL.amarillo}" opacity=".6"/><text x="${L0 + 192}" y="${yL}" font-size="15">Señales de cada sentido (de la primera señal al FIN TRABAJOS)</text>`
-    + `<text x="${L0 + 660}" y="${yL}" font-size="15" fill="#1f5fd6">— espacio libre entre trabajos</text>`
-    + `<rect x="${L0 + 900}" y="${yL - 10}" width="16" height="11" fill="none" stroke="${COL.rojo}" stroke-width="2"/><text x="${L0 + 922}" y="${yL}" font-size="15">Señales que se cruzan [criterio]</text>`;
-  return g + '</svg>';
-}
 
-function laminaCortes(e, R) {
-  const N = R.cortes.length, r0 = R.cortes[0].r;
-  const filas = R.cortes.map(k => `C${k.n} · km ${fmtKm(k.r.W1)} a ${fmtKm(k.r.W2)} · ${esc(k.caso.t)} · ${k.r.total} conos`).join('<br>');
-  return `<section class="lamina gen-c">
-  <table class="membrete"><tr>
-    <td class="m-logo">${IMG.logo ? `<img src="${IMG.logo}" alt="logo">` : `<b>${esc(e.empresa || '')}</b>`}</td>
-    <td class="m-tit"><div class="m-t1">Esquema de Señalización</div><div>Obra: ${esc(e.obra || '—')}</div></td>
-    <td class="m-rev">Revisión: ${esc(e.rev)}<br>Fecha: ${esc(e.fecha || '—')}<br>Página: ${esc(e.pagina)}</td>
-  </tr></table>
-  <div class="m-ruta">${esc((e.ruta || 'RUTA').toUpperCase())} · KM ${fmtKm(R.R1)} AL KM ${fmtKm(R.R2)} · PLAN GENERAL · ${N} ${N === 1 ? 'CORTE' : 'CORTES'} · ${e.tipo === 'rural' ? 'VÍA RURAL' : 'VÍA URBANA'}</div>
-  ${plantaCortes(e, R)}
-  <div class="m-pie">
-    <div class="m-res"><b>Cortes</b>${filas}</div>
-    <div class="m-res"><b>Parámetros (MDC Cap. 5)</b>Velocidad ${e.xx} → ${e.yy} km/h<br>D = ${r0.D} m (Tabla 5.2-3)<br><b>Conos del tramo: ${R.total}</b><br>Señales del tramo: ${R.nSen}</div>
-    ${IMG.ubic ? `<div class="m-ubic"><b>Ubicación</b><img src="${IMG.ubic}" alt="Ubicación de la obra"></div>` : ''}
-  </div>
-  <div class="m-nota">Cada corte tiene su lámina en las hojas siguientes. Revisión entre cortes según criterio: el Cap. 5 no trata cortes seguidos.</div>
-</section>`;
-}
 
 function generarCortes(e, out) {
   REL = null;
@@ -2651,29 +2939,12 @@ function generarCortes(e, out) {
   renderCortes(R.rev);
 }
 
-// Word con todos los cortes: lámina general, una lámina por corte con sus tablas, y avisos al final
-async function guardarWordCortes() {
-  const e = leer(), R = ULTIMO, btn = document.getElementById('btnWord');
-  const svgG = document.querySelector('#salida .lam-c[data-n="0"] svg.planta-cortes');
-  if (!R || !svgG) { aviso('Primero completa los datos: no hay un plan generado para guardar.'); return; }
-  const txt = btn.textContent; btn.textContent = 'Generando…'; btn.disabled = true;
-  try {
-    const W = 2800, png = async svg => { const vb = svg.viewBox.baseVal, H = Math.round(W * vb.height / vb.width), u = svgUrl(svg, W, H); try { return await aPng(u, W, H); } finally { URL.revokeObjectURL(u); } };
-    const general = await png(svgG), plantas = [];
-    for (const k of R.cortes) { const s = document.querySelector(`#salida .lam-c[data-n="${k.n}"] svg.planta`); plantas.push(s ? await png(s) : null); }
-    let logo = null; if (IMG.logo) { try { logo = await aPng(IMG.logo, 600); } catch (err) { logo = null; } }
-    const coord = (lineaKml() && isFinite(e.kmlKm0)) ? (sg => { const c = coordDe(sg.x, sg.signo, e); return c ? `${c[1].toFixed(6)}, ${c[0].toFixed(6)}` : null; }) : null;
-    const bytes = armarDocxCortes(e, R, { general, plantas, logo: logo && logo.bytes, logoProp: logo && logo.prop, coord, avisos: R.avKml || [] });
-    const hoy = new Date(), f = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
-    a.download = `Plan_senalizacion_${(e.ruta || 'ruta').replace(/[^\w-]+/g, '_')}_${R.cortes.length}_cortes_${f}.docx`;
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-    aviso('Word generado: revisa la carpeta de descargas.', 5000);
-  } catch (err) { aviso('No se pudo generar el Word: ' + err.message); }
-  finally { btn.textContent = txt; btn.disabled = false; }
-}
-// ---------- Especificación de señales en pantalla ----------
+// ===================================================================================
+// Atlas · interfaz: vistas, dock, asistente de 6 etapas, esquema con zoom y capas,
+// recientes, biblioteca, manual y ajustes. Solo presentación: no cambia ningún cálculo.
+// ===================================================================================
+
+// ---------- Especificación de señales en pantalla y en la ficha ----------
 function tablaEspec(lista) {
   const g = agruparEspec(lista); if (!g.length) return '';
   let h = `<h2>Especificación de señales (MDC Vol. 6)</h2><table><tr><th>Señal</th><th>Cant.</th><th>Forma</th><th>Color</th><th>Medida</th><th>Retrorreflexión mín.</th><th>Fuente</th></tr>`;
@@ -2687,116 +2958,67 @@ function fichaEspec(sg) {
   const es = sg.__esp; if (!es) return '';
   return `<span class="sw" style="background:${es.hex}"></span><b>${esc(es.colTxt)}</b> · ${esc(es.forma)}<br>Medida: <b>${esc(es.medida)}</b> (${esc(es.vel)})<br>Retrorreflexión: ${esc(es.ret)}${es.nota ? '<br>' + esc(es.nota) : ''}`;
 }
-
-// ---------- Cinta de pestañas: menú, paneles del asistente y vista ----------
-const CLAVE_V = 'planSenalizacion.vista';
-const VISTAS = ['lam', 'res', 'par', 'sen', 'esp', 'con', 'av'];
-let OCULTAS = (() => { try { return JSON.parse(localStorage.getItem(CLAVE_V) || '["par","con"]'); } catch (err) { return []; } })();
-let PANEL = null;
-document.querySelectorAll('.menu [data-tab]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.menu [data-tab]').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.cinta').forEach(c => { c.hidden = c.dataset.c !== b.dataset.tab; });
-  setTimeout(marcarSegs, 0);
-});
-function abrirPanel(p) {
-  PANEL = p;
-  document.querySelectorAll('aside [data-panel]').forEach(el => el.classList.toggle('visible', el.dataset.panel === p));
-  document.querySelectorAll('.cinta [data-panel]').forEach(b => b.classList.toggle('on', b.dataset.panel === p));
-  if (p === 'contrato') contrato.classList.add('abierto');
-  if (p === 'avanz') document.querySelector('details.avanz').open = true;
-  setTimeout(marcarSegs, 30);
-}
-document.querySelectorAll('.cinta [data-panel]').forEach(b => b.onclick = () => abrirPanel(b.dataset.panel));
-// Botón «Siguiente» al pie de cada panel
-const ORDEN_P = ['contrato', 'via', 'donde', 'vel', 'avanz'], NOMBRE_P = { contrato: 'Contrato', via: 'Vía y trabajo', donde: 'Dónde', vel: 'Velocidad', avanz: 'Opciones' };
-document.querySelectorAll('aside [data-panel]').forEach(el => {
-  const i = ORDEN_P.indexOf(el.dataset.panel); if (i < 0 || i >= ORDEN_P.length - 1) return;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sig'; b.textContent = `Siguiente: ${NOMBRE_P[ORDEN_P[i + 1]]} →`;
-  b.onclick = () => abrirPanel(ORDEN_P[i + 1]);
-  (el.querySelector('.c-campos') || el.querySelector('details > div') || el).appendChild(b);
-});
-document.getElementById('cListo').addEventListener('click', () => abrirPanel('via'));
-
-function aplicarVista() {
-  VISTAS.forEach(k => document.body.classList.toggle('oc-' + k, OCULTAS.includes(k)));
-  document.querySelectorAll('.cinta [data-vista]').forEach(b => b.classList.toggle('on', !OCULTAS.includes(b.dataset.vista)));
-}
-document.querySelectorAll('.cinta [data-vista]').forEach(b => b.onclick = () => {
-  const k = b.dataset.vista;
-  OCULTAS = OCULTAS.includes(k) ? OCULTAS.filter(x => x !== k) : OCULTAS.concat(k);
-  try { localStorage.setItem(CLAVE_V, JSON.stringify(OCULTAS)); } catch (err) { }
-  aplicarVista(); prepararLupa();
-});
-// Marca cada bloque del resultado con su vista
+// Marca cada bloque del resultado con su tipo (para mostrarlo en la etapa que corresponde)
 function marcarVistas() {
   const out = document.getElementById('salida');
   const res = out.querySelector('.resumen'); if (res) res.dataset.vista = 'res';
   out.querySelectorAll('.lam-c, .tabs-c, p.no-print').forEach(el => { el.dataset.vista = 'lam'; });
   out.querySelectorAll(':scope > .lamina').forEach(el => { el.dataset.vista = 'lam'; });
   out.querySelectorAll('details.sec').forEach(d => {
-    const t = d.querySelector('summary').textContent;
-    d.dataset.vista = /Especificación/.test(t) ? 'esp' : /^Señales/.test(t.trim()) ? 'sen' : /^Conos/.test(t.trim()) ? 'con'
-      : /Avisos|Revisión entre cortes/.test(t) ? 'av' : 'par';
+    const t = d.querySelector('summary').textContent.trim();
+    d.dataset.vista = /Especificación/.test(t) ? 'esp' : /^Señales/.test(t) ? 'sen' : /^Conos/.test(t) ? 'con' : /Avisos|Revisión entre cortes/.test(t) ? 'av' : 'par';
+    d.open = true;
   });
 }
 
-// Navegación de cortes en el panel izquierdo
+// ---------- Cortes: pestaña activa, agregar y unir ----------
 function mostrarTab(n) {
   TAB_C = n;
   document.querySelectorAll('#salida .tabs-c button').forEach(x => x.classList.toggle('on', +x.dataset.tab === n));
   document.querySelectorAll('#salida .lam-c').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
-  document.querySelectorAll('#navC a[data-n]').forEach(x => x.classList.toggle('on', +x.dataset.n === n));
-  if (!document.querySelector('#salida .lam-c.on .lupa')) prepararLupa();
+  marcarCapas(); pintarLado();
 }
-function renderNav() {
-  const nav = document.getElementById('navC'), r = ULTIMO;
-  if (!r || !r.cortes) { nav.hidden = true; nav.innerHTML = ''; return; }
-  const malo = n => r.rev.some(t => !t.ok && (t.a === n || t.b === n));
-  nav.hidden = false;
-  nav.innerHTML = `<div class="n-tit">${esc(val('ruta') || 'Ruta')} · km ${fmtKm(r.R1)}–${fmtKm(r.R2)}</div>`
-    + `<a data-n="0" class="${TAB_C === 0 ? 'on' : ''}">General<small>${r.cortes.length} cortes</small></a>`
-    + r.cortes.map(k => `<a data-n="${k.n}" class="${TAB_C === k.n ? 'on' : ''}${malo(k.n) ? ' mal' : ''}">C${k.n} · km ${fmtKm(k.r.W1)}–${fmtKm(k.r.W2)}<small>${malo(k.n) ? '✗ cruce' : '✓'}</small></a>`).join('')
-    + '<a class="add" data-add="1">+ Agregar corte</a>';
-}
-document.getElementById('navC').addEventListener('click', ev => {
-  const a = ev.target.closest('a'); if (!a) return;
-  if (a.dataset.add) return agregarCorteCinta();
-  mostrarTab(+a.dataset.n);
-});
-function agregarCorteCinta() {
-  if (val('modo') !== 'cortes') { fijar('modo', 'cortes'); marcarSegs(); }
-  abrirPanel('donde'); document.getElementById('cAgregar').click();
-}
+function agregarCorte() { if (val('modo') !== 'cortes') { fijar('modo', 'cortes'); marcarSegs(); } irEtapa(3); document.getElementById('cAgregar').click(); }
 function unirCruce() {
   const r = ULTIMO, t = r && r.rev && r.rev.find(x => !x.ok);
   if (!t) { aviso('No hay cortes con señales cruzadas para unir.', 4000); return; }
   unirCortes(t.i);
 }
 function kmlCinta() {
-  if (!lineaKml()) { abrirPanel('avanz'); aviso('Primero carga el trazado .kml en «Opciones» (Trazado de Google Earth).', 6000); return; }
+  if (!lineaKml()) { irEtapa(2); document.querySelector('.etapa[data-e="2"] details.mas').open = true; aviso('Primero carga el trazado .kml en «Más detalles de la vía».', 6000); return; }
   descargarKml();
 }
+function exportarWord() {
+  const t = document.getElementById('toast');
+  t.innerHTML = '<span class="anillo"></span>Generando el Word…'; t.classList.add('on');
+  setTimeout(guardarWord, 60);
+}
 
-// Archivo: guardar y abrir un plan (.json en el equipo)
-function guardarPlan() {
+// ---------- Guardar y abrir un proyecto (.json en el equipo) ----------
+function datosPlan() {
   const d = { app: 'Atlas', version: 1, campos: {}, cortes: CORTES };
   document.querySelectorAll('#f input[id], #f select[id]').forEach(el => { if (el.type === 'file') return; d.campos[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
+  return d;
+}
+function cargarPlan(d) {
+  if (d.app !== 'Atlas' || !d.campos) throw new Error('no es un proyecto de Atlas');
+  Object.entries(d.campos).forEach(([id, v]) => { const el = document.getElementById(id); if (!el || el.type === 'file') return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
+  if (Array.isArray(d.cortes) && d.cortes.length) { CORTES = JSON.parse(JSON.stringify(d.cortes)); firmaC = ''; guardarCortes(); }
+  guardarContrato(); pintarInterv(); generar();
+}
+function guardarPlan() {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(datosPlan(), null, 1)], { type: 'application/json' }));
   a.download = `Plan_${(val('ruta') || 'ruta').replace(/[^\w-]+/g, '_')}.json`;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  aviso('Plan guardado en la carpeta de descargas. Ábrelo después con «Archivo › Abrir plan».', 5000);
+  aviso('Proyecto guardado en la carpeta de descargas.', 4000);
 }
 document.getElementById('abrirPlan').addEventListener('change', ev => {
   const f = ev.target.files[0]; if (!f) return;
   const rd = new FileReader();
   rd.onload = () => {
-    try {
-      const d = JSON.parse(rd.result); if (d.app !== 'Atlas' || !d.campos) throw new Error('no es un plan de Atlas');
-      Object.entries(d.campos).forEach(([id, v]) => { const el = document.getElementById(id); if (!el || el.type === 'file') return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
-      if (Array.isArray(d.cortes) && d.cortes.length) { CORTES = d.cortes; firmaC = ''; guardarCortes(); }
-      guardarContrato(); generar(); aviso('Plan abierto.', 3000);
-    } catch (err) { aviso('No se pudo abrir el archivo: ' + err.message); }
+    try { PLAN_ID = 'p' + Date.now(); cargarPlan(JSON.parse(rd.result)); irEtapa(5); aviso('Proyecto abierto.', 3000); }
+    catch (err) { aviso('No se pudo abrir el archivo: ' + err.message); }
     ev.target.value = '';
   };
   rd.readAsText(f);
@@ -2805,149 +3027,307 @@ let pedidoInstalar = null;
 window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); pedidoInstalar = ev; });
 function instalarApp() {
   if (pedidoInstalar) { pedidoInstalar.prompt(); pedidoInstalar = null; return; }
-  if (location.protocol === 'file:') aviso('Para instalarla, abre https://nyklaaz.github.io/atlas-app-senalizacion/ y elige «Instalar» (PC) o «Agregar a la pantalla de inicio» (celular).', 12000);
-  else aviso('Ya está instalada, o el navegador no lo permite aquí: usa su menú y elige «Instalar app» o «Agregar a la pantalla de inicio».', 9000);
+  if (location.protocol === 'file:') aviso('Para instalarla, abre https://nyklaaz.github.io/atlas-app-senalizacion/ y elige «Instalar» (PC) o «Agregar a la pantalla de inicio» (celular; en iPhone, desde Safari › Compartir).', 12000);
+  else aviso('Usa el menú del navegador: «Instalar app» o «Agregar a la pantalla de inicio». En iPhone: Safari › Compartir.', 9000);
 }
 
-// Ventanas: norma de señales, ayuda y fuentes
+// ---------- Ventanas emergentes ----------
 const dlg = document.getElementById('dlg');
-function abrirDlg(titulo, html, ancla) {
-  document.getElementById('dlgT').textContent = titulo; document.getElementById('dlgC').innerHTML = html;
-  dlg.classList.add('on'); document.getElementById('dlgX').focus();
-  if (ancla) { const el = document.getElementById(ancla); if (el) el.scrollIntoView({ block: 'start' }); }
-}
+function abrirDlg(titulo, html) { document.getElementById('dlgT').textContent = titulo; document.getElementById('dlgC').innerHTML = html; dlg.classList.add('on'); document.getElementById('dlgX').focus(); }
 document.getElementById('dlgX').onclick = () => dlg.classList.remove('on');
 dlg.onclick = ev => { if (ev.target === dlg) dlg.classList.remove('on'); };
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') dlg.classList.remove('on'); });
-function verNorma(ancla) {
-  const vel = ['≤ 50', '60–70', '80–90', '100–110', '120'];
-  const col = k => `<span class="sw" style="background:${ESPEC.COLOR[k][1]}"></span>${ESPEC.COLOR[k][0]}`;
-  abrirDlg('Señales de obra – MDC Vol. 6, Sección 6.403', `
-  <h3 id="n-colores">Colores (6.403.402(2) y 6.403.302)</h3>
-  <ul><li>${col('amarilloF')}: PT-1 «Trabajos en la vía» cuando es la primera señal de la zona de advertencia.</li>
-  <li>${col('naranjoF')}: las PT-1 siguientes, PT(E)-1, en caminos y carreteras de Vialidad.</li>
-  <li>${col('naranjo')}: las demás señales de obra (advertencia e informativas).</li>
-  <li>${col('blanco')}: reglamentarias (velocidad máxima, no adelantar), iguales a las permanentes (Cap. 6.300).</li></ul>
-  <h3 id="n-medidas">Medidas (6.403.204)</h3>
-  <p>Zona de advertencia: según la velocidad antes de la obra, hasta la señal de velocidad máxima inclusive. Zona de obras: según la velocidad en la obra. Mínimo: camino 60 km/h (80 × 80 cm); carretera 80 km/h (100 × 100 cm).</p>
-  <table><tr><th>Velocidad (km/h)</th>${vel.map(v => `<th>${v}</th>`).join('')}</tr>
-  <tr><td>Rombo de advertencia, lado</td>${ESPEC.ADV.map(([, m]) => `<td>${m / 10} cm</td>`).join('')}</tr>
-  <tr><td>Reglamentaria circular, diámetro</td>${ESPEC.REG.map(([, m]) => `<td>${m / 10} cm</td>`).join('')}</tr></table>
-  <p class="fuente">Lado y diámetro: texto de las láminas del Cap. 6.302 [VERIFICAR lámina].</p>
-  <h3 id="n-retro">Retrorreflexión mínima (Tabla 6.403.203.A, cd·lx⁻¹·m⁻²)</h3>
-  <table><tr><th>Entrada / observación</th><th>Naranjo</th><th>Blanco</th><th>Amarillo limón fluor.</th><th>Amarillo fluor.</th><th>Naranjo fluor.</th></tr>
-  ${ESPEC.RET_ANG.map((a, i) => `<tr><td>${a}</td>${['naranjo', 'blanco', 'limon', 'amarilloF', 'naranjoF'].map(k => `<td>${ESPEC.RET[k][i]}</td>`).join('')}</tr>`).join('')}</table>
-  <p class="fuente">Colores normales: 80 % del Tipo III; fluorescentes: Tipo IX (ASTM D4956). Se mide antes de la obra y luego cada 3 meses.</p>`, 'n-' + ancla);
-}
-function verAyuda() {
-  abrirDlg('Cómo se usa', `<ol class="pasos">
-  <li><b>Plan › Contrato</b>: ruta, tramo y tipo de vía. Se guarda en este equipo.</li>
-  <li><b>Plan › Vía y trabajo</b>: cómo es la vía y qué trabajo harás.</li>
-  <li><b>Plan › Dónde</b>: una faena, plan general del tramo o <b>varios cortes</b>.</li>
-  <li><b>Plan › Velocidad</b>: velocidad normal y durante la obra.</li>
-  <li>Revisa los <b>avisos</b> en rojo y elige en <b>Vista</b> qué quieres ver.</li>
-  <li><b>Plan › Exportar</b>: Word, PDF, imprimir o KML para Google Earth.</li></ol>
-  <p class="fuente">Toca una señal en la lámina o en una tabla para ver su ficha.</p>`);
-}
 function verFuentes() {
   abrirDlg('Fuentes', `<p>Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía» (pág. 5-N).</p>
   <p>Manual de Carreteras, Vol. 6 Seguridad Vial (MOP – Dirección de Vialidad), Sección 6.400: colores, medidas y retrorreflexión de las señales de obra, y Tabla 6.402.202.A.</p>
   <p><b>[VERIFICAR]</b>: la norma no fija el valor o es ambigua; lo decide el profesional responsable. <b>[criterio]</b>: decisión de diseño de la app.</p>
   <p>Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado.</p>`);
 }
-function actualizarCtr() { document.getElementById('mCtr').textContent = document.getElementById('cRes').textContent; }
-abrirPanel(contrato.classList.contains('abierto') ? 'contrato' : 'via');
-// ---------- Rediseño: pantallas, menú lateral, pasos guiados y celular ----------
-const LU = { ok: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /> </svg></span>`, err: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg></span>`, adv: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span>`, capas: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg></span>`, obra: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="2" y="6" width="20" height="8" rx="1" /> <path d="M17 14v7" /> <path d="M7 14v7" /> <path d="M17 3v3" /> <path d="M7 3v3" /> <path d="M10 14 2.3 6.3" /> <path d="m14 6 7.7 7.7" /> <path d="m8 6 8 8" /> </svg></span>`, mas: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span>`,
-  word: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span>`, pdf: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span>`, kml: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span>`, imp: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg></span>`, ini: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /> </svg></span>`, cono: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /> <path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /> <path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /> <path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /> </svg></span>`,
-  av: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /> </svg></span>`, save: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span>`, abrir: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span>`, inst: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg></span>`, norma: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg></span>`, ayuda: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg></span>`,
-  sig: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span>`, atras: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg></span>` };
-// La vista por bloques de la cinta se reemplaza por pantallas
-OCULTAS = []; aplicarVista = () => {};
-try { localStorage.removeItem(CLAVE_V); } catch (err) { }
-VISTAS.forEach(k => document.body.classList.remove('oc-' + k));
 
-const PANT = { inicio: ['res', 'lam', 'av', 'esp'], lamina: ['lam'], senales: ['sen', 'esp'], conos: ['con', 'par'], avisos: ['av'] };
-function abrirSecs() {
-  const v = PANT[document.body.dataset.pant]; if (!v) return;
-  document.querySelectorAll('#salida details.sec').forEach(d => { if (v.includes(d.dataset.vista)) d.open = true; });
+// ---------- Biblioteca de señales y consulta del Manual (generadas desde los mismos datos del cálculo) ----------
+function htmlBiblioteca() {
+  const vel = ['≤ 50', '60–70', '80–90', '100–110', '120'];
+  const col = k => `<span class="sw" style="background:${ESPEC.COLOR[k][1]}"></span><b>${ESPEC.COLOR[k][0]}</b>`;
+  const ej = c => `<svg class="ico-g" viewBox="-20 -20 40 40" aria-hidden="true">${simbolo({ cod: c }, 0, 0, 1)}</svg>`;
+  return `<h3>Colores <small>6.403.402(2) y 6.403.302</small></h3>
+  <div class="lista-sen">
+    <div>${ej('PT-1')}<div>${col('amarilloF')}<span>PT-1 «Trabajos en la vía» cuando es la primera señal de la zona de advertencia.</span></div></div>
+    <div>${ej('PT-1')}<div>${col('naranjoF')}<span>Las PT-1 siguientes, PT(E)-1, en caminos y carreteras de Vialidad.</span></div></div>
+    <div>${ej('TRABAJADORES')}<div>${col('naranjo')}<span>Las demás señales de obra: advertencia e informativas.</span></div></div>
+    <div>${ej('VELOCIDAD MÁXIMA 50')}<div>${col('blanco')}<span>Reglamentarias (velocidad máxima, no adelantar), iguales a las permanentes (Cap. 6.300).</span></div></div>
+  </div>
+  <h3>Medidas <small>6.403.204</small></h3>
+  <p>Zona de advertencia: según la velocidad antes de la obra, hasta la señal de velocidad máxima inclusive. Zona de obras: según la velocidad en la obra. Mínimo: camino 60 km/h (80 × 80 cm); carretera 80 km/h (100 × 100 cm).</p>
+  <table><tr><th>Velocidad (km/h)</th>${vel.map(v => `<th>${v}</th>`).join('')}</tr>
+  <tr><td>Rombo de advertencia, lado</td>${ESPEC.ADV.map(([, m]) => `<td class="n">${m / 10} cm</td>`).join('')}</tr>
+  <tr><td>Reglamentaria circular, diámetro</td>${ESPEC.REG.map(([, m]) => `<td class="n">${m / 10} cm</td>`).join('')}</tr></table>
+  <p class="fuente">Lado y diámetro: texto de las láminas del Cap. 6.302 [VERIFICAR lámina].</p>
+  <h3>Retrorreflexión mínima <small>Tabla 6.403.203.A · cd·lx⁻¹·m⁻²</small></h3>
+  <table><tr><th>Entrada / observación</th><th>Naranjo</th><th>Blanco</th><th>Amarillo limón fluor.</th><th>Amarillo fluor.</th><th>Naranjo fluor.</th></tr>
+  ${ESPEC.RET_ANG.map((a, i) => `<tr><td>${a}</td>${['naranjo', 'blanco', 'limon', 'amarilloF', 'naranjoF'].map(k => `<td class="n">${ESPEC.RET[k][i]}</td>`).join('')}</tr>`).join('')}</table>
+  <p class="fuente">Colores normales: 80 % del Tipo III; fluorescentes: Tipo IX (ASTM D4956). Se mide antes de la obra y luego cada 3 meses.</p>`;
 }
-function irA(p) {
-  document.body.dataset.pant = p;
-  document.querySelectorAll('[data-ir]').forEach(a => a.classList.toggle('on', a.dataset.ir === p));
-  if (p === 'datos') abrirPanel(PANEL || 'contrato');
-  abrirSecs();
-  document.getElementById('despExp').hidden = true;
-  window.scrollTo({ top: 0 });
-  setTimeout(() => { marcarSegs(); if (!document.querySelector('#salida .lupa')) prepararLupa(); }, 30);
+function htmlManual() {
+  const vs = t => Object.keys(t).map(Number).sort((a, b) => a - b);
+  const fila = (t, f = v => v) => vs(t).map(v => `<td class="n">${f(t[v])}</td>`).join('');
+  const cab = t => vs(t).map(v => `<th>${v}</th>`).join('');
+  return `<h3>D: distancia de la PT-1 al inicio de la transición <small>Tabla 5.2-3, pág. 5-12 · velocidad antes de la obra</small></h3>
+  <table><tr><th>km/h</th>${cab(NORMA.D_RURAL)}</tr><tr><td>Rural (m)</td>${fila(NORMA.D_RURAL)}</tr></table>
+  <table><tr><th>km/h</th>${cab(NORMA.D_URBANA)}</tr><tr><td>Urbana (m)</td>${fila(NORMA.D_URBANA)}</tr></table>
+  <p class="fuente">Urbana a 90 km/h: 500 m según la Tabla 6.402.202.A del MDC Vol. 6 (la Tabla 5.2-3 dice 400 m); la app usa el mayor.</p>
+  <h3>Ls y As: zona y ancho de seguridad <small>Tablas 5.3-7 y 5.3-8, pág. 5-34 · velocidad en la obra</small></h3>
+  <table><tr><th>km/h</th>${cab(NORMA.LS)}</tr><tr><td>Ls (m)</td>${fila(NORMA.LS)}</tr><tr><td>As (m)</td>${fila(NORMA.AS, x => fmtNum(x))}</tr></table>
+  <h3>Lt: longitud de transición <small>Tablas 5.3-5 y 5.3-6, págs. 5-33 y 5-34</small></h3>
+  <table><tr><th>km/h \\ a (m)</th>${NORMA.LT_A.map(a => `<th>${fmtNum(a)}</th>`).join('')}</tr>${vs(NORMA.LT_TABLA).map(v => `<tr><td>${v}</td>${NORMA.LT_TABLA[v].map(x => `<td class="n">${x}</td>`).join('')}</tr>`).join('')}</table>
+  <p class="fuente">Mínimo ${NORMA.LT_MIN} m (pág. 5-33). Con control de tránsito, transición a 45° con elementos cada ${fmtNum(NORMA.CONO_45)} m (pág. 5-34). Cuando la fórmula y la tabla no coinciden, la app usa el mayor y lo avisa.</p>
+  <h3>Conos en la transición <small>Tabla 5.3-1, pág. 5-24</small></h3>
+  <table><tr><th>Lt hasta (m)</th>${NORMA.T531.map(r => `<th>${r[0]}</th>`).join('')}</tr><tr><td>Conos mínimos</td>${NORMA.T531.map(r => `<td class="n">${r[1]}</td>`).join('')}</tr><tr><td>Luces mínimas</td>${NORMA.T531.map(r => `<td class="n">${r[2]}</td>`).join('')}</tr></table>
+  <p class="fuente">Separación máxima ${NORMA.CONO_MAX} m con ancho constante (págs. 5-24 y 5-25).</p>
+  <h3>C: vehículo de advertencia en faenas móviles <small>Tabla 5.3-9, pág. 5-35</small></h3>
+  <table><tr><th>km/h</th>${cab(NORMA.C)}</tr><tr><td>C (m)</td>${fila(NORMA.C, x => x[0] + '–' + x[1])}</tr></table>
+  <h3>Otras distancias <small>págs. 5-11 y 5-13</small></h3>
+  <table><tr><th>Concepto</th><th>Rural</th><th>Urbana</th></tr>
+  <tr><td>PT-2 después del fin de la obra (m)</td><td class="n">${NORMA.PT2.rural}</td><td class="n">${NORMA.PT2.urbana}</td></tr>
+  <tr><td>PT-3 antes del banderero, mínimo (m)</td><td class="n">${NORMA.PT3.rural}</td><td class="n">${NORMA.PT3.urbana}</td></tr>
+  <tr><td>Llegar a 50 km/h antes del banderero (m)</td><td class="n">${NORMA.RED50.rural}</td><td class="n">${NORMA.RED50.urbana}</td></tr>
+  <tr><td>Distancia mínima señal–peligro (m)</td><td class="n" colspan="2">${NORMA.MIN_SENAL}</td></tr></table>`;
 }
-document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', () => irA(a.dataset.ir)));
 
-// Pasos guiados: 1 Contrato · 2 Vía y trabajo · 3 Dónde · 4 Velocidad · Opciones
-const ORDEN_PASOS = ['contrato', 'via', 'donde', 'vel', 'avanz'];
-const abrirPanelBase = abrirPanel;
-abrirPanel = function (p) {
-  abrirPanelBase(p);
-  const i = ORDEN_PASOS.indexOf(p);
-  document.querySelectorAll('#pasos [data-paso]').forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('hecho', j < i); });
+// ---------- Etapa 1: intervención (solo sugiere esquemas; no fija criterios del Manual) [criterio] ----------
+const INTERV = [
+  ['reparacion', 'construction', 'Reparación de calzada', 'Bacheo o sello en una pista', ['band', 'sema', 'bermaPista', 'bermaParte', 'pref']],
+  ['conservacion', 'shovel', 'Conservación vial', 'Berma, faja o demarcación', ['berma', 'bermaU', 'movilSimple', 'movilDoble', 'exterior', 'acera', 'centro']],
+  ['faja', 'layers', 'Reconstrucción de faja', 'Cierre de pista prolongado', ['band', 'sema', 'unidirDer', 'unidirIzq', 'dos', 'dosPistas']],
+  ['pavimento', 'square-dashed', 'Reposición de pavimento', 'Losas o carpeta', ['band', 'sema', 'desvioSimple', 'desvioDoble', 'desvioOpuesta', 'cruce']],
+  ['calle', 'octagon-x', 'Corte de calle', 'Urbano, total o parcial', ['band', 'sema', 'pref', 'unidirDer', 'unidirIzq', 'acera', 'aceraPaso', 'intersec', 'esquina', 'semaforoObra', 'pasoPeatonal']],
+  ['ruta', 'route', 'Corte de ruta', 'Rural, uno o varios cortes', ['band', 'sema', 'curva', 'desvioSimple', 'desvioDoble', 'desvioOpuesta', 'cruce', 'unidirDer']],
+  ['emergencia', 'siren', 'Emergencia', 'Corta duración o faena móvil', ['movilSimple', 'movilDoble', 'cortaUni', 'band']],
+  ['otra', 'ellipsis', 'Otra', 'Ver todos los esquemas', []]];
+const ICO_INT = { reparacion: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="2" y="6" width="20" height="8" rx="1" /> <path d="M17 14v7" /> <path d="M7 14v7" /> <path d="M17 3v3" /> <path d="M7 3v3" /> <path d="M10 14 2.3 6.3" /> <path d="m14 6 7.7 7.7" /> <path d="m8 6 8 8" /> </svg></span>`, conservacion: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.56 4.56a1.5 1.5 0 0 1 0 2.122l-.47.47a3 3 0 0 1-4.212-.03 3 3 0 0 1 0-4.243l.44-.44a1.5 1.5 0 0 1 2.121 0z" /> <path d="M3 22a1 1 0 0 1-1-1v-3.586a1 1 0 0 1 .293-.707l3.355-3.355a1.205 1.205 0 0 1 1.704 0l3.296 3.296a1.205 1.205 0 0 1 0 1.704l-3.355 3.355a1 1 0 0 1-.707.293z" /> <path d="m9 15 7.879-7.878" /> </svg></span>`, faja: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg></span>`, pavimento: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 3a2 2 0 0 0-2 2" /> <path d="M19 3a2 2 0 0 1 2 2" /> <path d="M21 19a2 2 0 0 1-2 2" /> <path d="M5 21a2 2 0 0 1-2-2" /> <path d="M9 3h1" /> <path d="M9 21h1" /> <path d="M14 3h1" /> <path d="M14 21h1" /> <path d="M3 9v1" /> <path d="M21 9v1" /> <path d="M3 14v1" /> <path d="M21 14v1" /> </svg></span>`, calle: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 9-6 6" /> <path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z" /> <path d="m9 9 6 6" /> </svg></span>`, ruta: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /> </svg></span>`, emergencia: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" /> </svg></span>`, otra: `<span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </svg></span>` };
+function pintarInterv() {
+  const v = val('interv');
+  document.getElementById('intervOps').innerHTML = INTERV.map(([id, , t, d]) => `<button type="button" class="op vidrio${v === id ? ' on' : ''}" data-int="${id}">${ICO_INT[id]}<b>${t}</b><span>${d}</span></button>`).join('');
+}
+document.getElementById('intervOps').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-int]'); if (!b) return;
+  document.getElementById('interv').value = b.dataset.int; pintarInterv(); guardarReciente();
+  setTimeout(() => irEtapa(2), 260);
+});
+function sugerirEsquemas() {
+  const v = val('interv'), it = INTERV.find(x => x[0] === v), ids = it ? it[4] : [];
+  document.querySelectorAll('#tarjetas .tarj').forEach(b => {
+    const s = ids.includes(b.dataset.id); b.classList.toggle('sugerido', s);
+    if (s && !b.querySelector('.sug')) b.insertAdjacentHTML('afterbegin', '<span class="sug">Sugerido</span>');
+  });
+  const n = document.querySelectorAll('#tarjetas .tarj.sugerido').length;
+  document.getElementById('sugTxt').textContent = it && n ? `Esquemas del Manual para «${it[2]}» marcados como sugeridos (sugerencia de la app, no del Manual). Puedes elegir cualquiera.`
+    : 'Elige el esquema del Manual que aplicarás. Solo aparecen los que el Capítulo 5 tiene para esta vía.';
+}
+
+// ---------- Etapa 4: valores con su origen ----------
+const ORIGEN = { man: ['Manual', 'o-man'], for: ['Fórmula', 'o-for'], usu: ['Tú', 'o-usu'], ver: ['Verificar', 'o-ver'], cri: ['Criterio', 'o-ver'] };
+const etq = (k, t) => `<span class="origen ${ORIGEN[k][1]}" title="${esc(t || '')}">${ORIGEN[k][0]}</span>`;
+function valoresDe(r, e) {
+  const v = [];
+  if (r.movil) v.push(['Distancia C', `${r.cMin}–${r.cMax} m`, 'man', 'Tabla 5.3-9, pág. 5-35']);
+  else {
+    v.push(['Distancia D', `${r.D} m`, 'man', 'Tabla 5.2-3, pág. 5-12' + (e.tipo === 'urbana' && r.rD && r.rD.fila === 90 ? ' y Tabla 6.402.202.A' : '')]);
+    v.push(['Transición Lt', r.Lt > 0 ? `${fmtNum(r.Lt)} m` : 'No aplica', r.Lt > 0 ? 'for' : 'man', r.ltTxt + ' · ' + r.ltFuente]);
+    v.push(['Seguridad Ls', r.Ls > 0 ? `${r.Ls} m` : 'No aplica', 'man', 'Tabla 5.3-7, pág. 5-34']);
+    v.push(['Ancho As', `${fmtNum(r.As)} m`, 'man', 'Tabla 5.3-8, pág. 5-34']);
+  }
+  v.push(['Largo de la faena', `${fmtNum(r.W2 - r.W1, 0)} m`, 'usu', 'Ingresado en el paso 3']);
+  v.push(['Velocidades', `${e.xx} → ${e.yy} km/h`, 'usu', 'Ingresadas en los pasos 2 y 3']);
+  v.push(['Conos', `${r.total}`, 'for', 'Tabla 5.3-1 y separación máxima de 9 m']);
+  v.push(['Separación entre señales', '≥ 30 m, repartidas en D', 'cri', 'El capítulo no da cotas entre señales intermedias (págs. 5-11 y 5-49)']);
+  const nv = r.senales.filter(sg => /VERIFICAR/.test(sg.cod) || (sg.__esp && sg.__esp.ver)).length;
+  if (nv) v.push(['Señales por verificar', `${nv}`, 'ver', 'Código o medida no confirmados en el Manual']);
+  return v;
+}
+function pintarCalculo() {
+  const box = document.getElementById('calcV'), r = ULTIMO, e = leer();
+  if (!r || !document.querySelector('#salida .lamina')) { box.innerHTML = '<div class="vacio"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></span><b>Faltan datos</b><span>Completa los pasos anteriores para calcular.</span></div>'; return; }
+  const una = (rr, ee, tit) => {
+    const v = valoresDe(rr, ee), top = v.slice(0, 4);
+    return `${tit ? `<h3 class="tit-c">${tit}</h3>` : ''}<div class="metricas">${top.map(([n, x, k, f]) => `<div class="met vidrio"><span>${n}</span><b>${x}</b>${etq(k, f)}</div>`).join('')}</div>
+      <div class="valores vidrio">${v.slice(4).map(([n, x, k, f]) => `<div class="val"><span>${n}</span><b>${x}</b>${etq(k, f)}<small>${esc(f)}</small></div>`).join('')}</div>`;
+  };
+  let h = r.cortes ? r.cortes.map(k => una(k.r, k.e, `C${k.n} · km ${fmtKm(k.r.W1)}–${fmtKm(k.r.W2)} · ${esc(k.caso.t)}`)).join('') : una(r, e, '');
+  h += `<p class="leyenda">${etq('man')} valor fijado por el Manual · ${etq('for')} calculado con su fórmula o tabla · ${etq('usu')} ingresado por ti · ${etq('cri')} criterio o valor por verificar</p>`;
+  box.innerHTML = h;
+}
+// Panel lateral del esquema: valores del corte visible
+function pintarLado() {
+  const box = document.getElementById('valLado'), r = ULTIMO; if (!box) return;
+  if (!r || !document.querySelector('#salida .lamina')) { box.innerHTML = ''; return; }
+  let rr = r, ee = leer(), tit = 'Valores del esquema';
+  if (r.cortes) { const k = r.cortes.find(x => x.n === TAB_C); if (k) { rr = k.r; ee = k.e; tit = `C${k.n} · km ${fmtKm(k.r.W1)}–${fmtKm(k.r.W2)}`; } else { box.innerHTML = `<h4>Plan general</h4><div class="val"><span>Cortes</span><b>${r.cortes.length}</b></div><div class="val"><span>Señales</span><b>${r.nSen}</b></div><div class="val"><span>Conos</span><b>${r.total}</b></div>`; return; } }
+  box.innerHTML = `<h4>${tit}</h4>` + valoresDe(rr, ee).slice(0, 6).map(([n, x, k, f]) => `<div class="val"><span>${n}</span><b>${x}</b>${etq(k, f)}</div>`).join('');
+}
+
+// ---------- Etapa 5: visor con zoom, desplazamiento y capas ----------
+const VISOR = { z: 1, x: 0, y: 0 };
+function aplicarVisor() {
+  const s = document.getElementById('salida');
+  if (ETAPA !== 5 || VISTA !== 'asistente') { s.style.transform = ''; return; }
+  s.style.transform = `translate(${VISOR.x}px, ${VISOR.y}px) scale(${VISOR.z})`;
+  document.getElementById('zTxt').textContent = Math.round(VISOR.z * 100) + ' %';
+}
+function zoomA(z, cx, cy) {
+  const w = document.getElementById('salidaWrap').getBoundingClientRect(), nz = Math.min(6, Math.max(.4, z));
+  const px = (cx === undefined ? w.width / 2 : cx - w.left), py = (cy === undefined ? w.height / 2 : cy - w.top);
+  VISOR.x = px - (px - VISOR.x) * nz / VISOR.z; VISOR.y = py - (py - VISOR.y) * nz / VISOR.z; VISOR.z = nz; aplicarVisor();
+}
+function ajustarVisor() { VISOR.z = 1; VISOR.x = 0; VISOR.y = 0; aplicarVisor(); }
+document.getElementById('hud').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-z]'); if (!b) return;
+  const d = +b.dataset.z; if (!d) ajustarVisor(); else zoomA(VISOR.z * (d > 0 ? 1.25 : 0.8));
+});
+document.getElementById('btnLupa').onclick = () => {
+  const on = document.body.classList.toggle('con-lupa'); document.getElementById('btnLupa').classList.toggle('on', on);
+  if (on) { ajustarVisor(); if (!document.querySelector('#salida .lupa')) prepararLupa(); }
 };
-document.querySelectorAll('#pasos [data-paso]').forEach(b => b.onclick = () => abrirPanel(b.dataset.paso));
-document.querySelectorAll('aside [data-panel]').forEach(el => {
-  const i = ORDEN_PASOS.indexOf(el.dataset.panel), sig = el.querySelector('.btn.sig');
-  const acc = document.createElement('div'); acc.className = 'acc';
-  if (i > 0) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'b fant'; b.innerHTML = LU.atras + '<span>Atrás</span>';
-    b.onclick = () => abrirPanel(ORDEN_PASOS[i - 1]); acc.appendChild(b);
-  } else acc.appendChild(document.createElement('span'));
-  if (sig) { sig.className = 'b pri'; sig.innerHTML = `<span>${esc(sig.textContent.replace(' →', ''))}</span>` + LU.sig; acc.appendChild(sig); }
-  else { const v = document.createElement('button'); v.type = 'button'; v.className = 'b pri'; v.innerHTML = '<span>Ver el plan</span>' + LU.sig; v.onclick = () => irA('inicio'); acc.appendChild(v); }
-  (el.querySelector('.c-campos') || el.querySelector('details > div') || el).appendChild(acc);
+(() => {
+  const w = document.getElementById('salidaWrap'), ptr = new Map(); let ini = null, pinch = null, movio = false;
+  w.addEventListener('wheel', ev => { if (ETAPA !== 5 || VISTA !== 'asistente') return; ev.preventDefault(); zoomA(VISOR.z * Math.exp(-ev.deltaY * 0.0015), ev.clientX, ev.clientY); }, { passive: false });
+  w.addEventListener('pointerdown', ev => {
+    if (ETAPA !== 5 || VISTA !== 'asistente' || ev.target.closest('#hud') || document.body.classList.contains('con-lupa')) return;
+    ptr.set(ev.pointerId, { x: ev.clientX, y: ev.clientY }); movio = false;
+    if (ptr.size === 1) ini = { x: ev.clientX - VISOR.x, y: ev.clientY - VISOR.y, cx: ev.clientX, cy: ev.clientY };
+    if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: VISOR.z }; }
+  });
+  w.addEventListener('pointermove', ev => {
+    if (!ptr.has(ev.pointerId)) return; ptr.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (ptr.size === 2 && pinch) { const [a, b] = [...ptr.values()]; zoomA(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); movio = true; return; }
+    if (ini && (movio || Math.hypot(ev.clientX - ini.cx, ev.clientY - ini.cy) > 5)) {
+      if (!movio) { movio = true; w.setPointerCapture(ev.pointerId); w.classList.add('arrastrando'); }
+      VISOR.x = ev.clientX - ini.x; VISOR.y = ev.clientY - ini.y; aplicarVisor();
+    }
+  });
+  const fin = ev => { ptr.delete(ev.pointerId); if (ptr.size < 2) pinch = null; if (!ptr.size) { ini = null; w.classList.remove('arrastrando'); } };
+  w.addEventListener('pointerup', fin); w.addEventListener('pointercancel', fin);
+  w.addEventListener('click', ev => { if (movio) { ev.stopPropagation(); ev.preventDefault(); movio = false; } }, true);
+})();
+// Capas: clasifica cada elemento del dibujo sin moverlo
+function marcarCapas() {
+  const r = ULTIMO; if (!r) return;
+  document.querySelectorAll('#salida .planta').forEach(svg => {
+    const lc = svg.closest('.lam-c'), k = r.cortes && lc ? r.cortes.find(x => x.n === +lc.dataset.n) : null, lista = k ? k.r.senales : r.senales;
+    svg.querySelectorAll('.sen[data-i]').forEach(g => {
+      const sg = lista[+g.dataset.i], es = sg && sg.__esp;
+      g.dataset.capa = !es ? 'otro' : /^Rectangular/.test(es.forma) ? 'info' : es.forma === 'Rombo' ? 'prev' : 'reg';
+    });
+    svg.querySelectorAll('circle').forEach(c => { if (c.getAttribute('fill') === COL.naranjo) c.classList.add('cono'); });
+  });
+}
+document.querySelectorAll('[data-capa]').forEach(cb => cb.addEventListener('change', ev => { ev.stopPropagation(); document.body.classList.toggle('sin-' + cb.dataset.capa, !cb.checked); }));
+// Cualquier cambio del usuario convierte el plan en un «reciente»
+document.getElementById('f').addEventListener('change', ev => { if (!PLAN_ID && !ev.target.dataset.capa) PLAN_ID = 'p' + Date.now(); }, true);
+
+// ---------- Recientes (se guardan solos en este equipo) ----------
+const CLAVE_R = 'planSenalizacion.recientes';
+let PLAN_ID = null, tRec = null;
+const leerRecientes = () => { try { return JSON.parse(localStorage.getItem(CLAVE_R) || '[]'); } catch (err) { return []; } };
+function guardarReciente() {
+  clearTimeout(tRec);
+  tRec = setTimeout(() => {
+    const r = ULTIMO; if (!PLAN_ID || !r || !document.querySelector('#salida .lamina')) return;   // solo planes que el usuario tocó
+    const e = leer(), it = INTERV.find(x => x[0] === e.interv);
+    const R1 = r.R1, R2 = r.R2, L = Math.max(1, R2 - R1);
+    const obras = (r.cortes ? r.cortes.map(k => [k.r.W1, k.r.W2]) : r.generales ? [] : [[r.W1, r.W2]]).map(([a, b]) => [(a - R1) / L, (b - a) / L]);
+    const titulo = `${e.ruta || 'Sin nombre'} · ${r.cortes ? r.cortes.length + ' cortes' : r.generales ? 'plan general' : (casoActual() || { t: 'faena' }).t}`;
+    const sub = `${{ rural: 'Rural', urbana: 'Urbana', autopista: 'Autopista urbana' }[e.tipo]} · ${e.xx} → ${e.yy} km/h${it ? ' · ' + it[2] : ''}`;
+    let lista = leerRecientes().filter(x => x.id !== PLAN_ID);
+    lista.unshift({ id: PLAN_ID, titulo, sub, fecha: Date.now(), obras, datos: datosPlan() });
+    try { localStorage.setItem(CLAVE_R, JSON.stringify(lista.slice(0, 12))); } catch (err) { }
+    if (VISTA === 'inicio') pintarRecientes();
+  }, 1200);
+}
+const miniVia = obras => `<div class="mini"><i></i>${obras.map(([x, w]) => `<b style="left:${(6 + 88 * x).toFixed(1)}%;width:${Math.max(2, 88 * w).toFixed(1)}%"></b>`).join('')}</div>`;
+function pintarRecientes() {
+  const lista = leerRecientes(), box = document.getElementById('recientes');
+  const cuando = t => { const d = Math.round((Date.now() - t) / 864e5); return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : new Date(t).toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }); };
+  box.innerHTML = lista.length ? lista.map((x, i) => `<button type="button" class="poster vidrio" data-rec="${i}" style="animation-delay:${i * 50}ms"><div class="img">${miniVia(x.obras || [])}</div><div class="txt"><b>${esc(x.titulo)}</b><span>${esc(x.sub)} · ${cuando(x.fecha)}</span></div></button>`).join('')
+    : `<div class="vacio vidrio"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><b>Aún no hay esquemas</b><span>Crea tu primer corte y aparecerá aquí.</span></div>`;
+  document.getElementById('vitrina').innerHTML = [0, 1, 2].map(i => `<div class="lam">${miniVia((lista[2 - i] || {}).obras || [[0.45 + i * 0.05, 0.14]])}</div>`).join('');
+}
+document.getElementById('recientes').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-rec]'); if (!b) return;
+  const x = leerRecientes()[+b.dataset.rec]; if (!x) return;
+  try { PLAN_ID = x.id; cargarPlan(x.datos); irEtapa(5); } catch (err) { aviso('No se pudo abrir: ' + err.message); }
+});
+function borrarRecientes() {
+  if (!confirm('¿Borrar la lista de esquemas recientes de este equipo? Los proyectos guardados como archivo no se tocan.')) return;
+  try { localStorage.removeItem(CLAVE_R); } catch (err) { } pintarRecientes(); aviso('Recientes borrados.', 3000);
+}
+
+// ---------- Navegación: vistas, etapas y dock ----------
+let VISTA = '', ETAPA = 1;
+const NOMBRE_E = ['', 'Intervención', 'La vía', 'El corte', 'Cálculo', 'Esquema', 'Revisar y exportar'];
+function ir(v) {
+  if (v === VISTA && v !== 'asistente') return;
+  VISTA = v; document.body.dataset.v = v;
+  document.querySelectorAll('.vista').forEach(s => s.classList.toggle('on', s.dataset.v === v));
+  if (v === 'inicio') pintarRecientes();
+  if (v === 'biblio') document.getElementById('biblioC').innerHTML = htmlBiblioteca();
+  if (v === 'manual') document.getElementById('manualC').innerHTML = htmlManual();
+  marcarDock(); aplicarVisor(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function irEtapa(n) {
+  ETAPA = Math.min(6, Math.max(1, n)); document.body.dataset.e = ETAPA;
+  if (VISTA !== 'asistente') ir('asistente');
+  document.querySelectorAll('.etapa').forEach(el => el.classList.toggle('on', +el.dataset.e === ETAPA));
+  document.querySelectorAll('#pasos [data-e]').forEach(b => { const k = +b.dataset.e; b.classList.toggle('on', k === ETAPA); b.classList.toggle('hecho', k < ETAPA); });
+  document.getElementById('barra').style.width = (ETAPA / 6 * 100) + '%';
+  document.getElementById('pasoTxt').textContent = `Paso ${ETAPA} de 6 · ${NOMBRE_E[ETAPA]}`;
+  document.getElementById('eAtras').style.visibility = ETAPA > 1 ? 'visible' : 'hidden';
+  document.getElementById('eSig').querySelector('span').textContent = ETAPA === 3 ? 'Calcular' : ETAPA === 4 ? 'Ver el esquema' : ETAPA === 5 ? 'Revisar y exportar' : ETAPA === 6 ? 'Terminar' : 'Continuar';
+  if (ETAPA === 3) sugerirEsquemas();
+  if (ETAPA === 4) { const c = document.getElementById('carga'), v = document.getElementById('calcV'); c.hidden = false; v.hidden = true; setTimeout(() => { c.hidden = true; v.hidden = false; pintarCalculo(); }, 650); }
+  if (ETAPA === 5) { ajustarVisor(); marcarCapas(); pintarLado(); }
+  aplicarVisor(); marcarDock(); setTimeout(marcarSegs, 40);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function nuevoCorte() { PLAN_ID = 'p' + Date.now(); irEtapa(1); }
+document.getElementById('pasos').addEventListener('click', ev => { const b = ev.target.closest('[data-e]'); if (b) irEtapa(+b.dataset.e); });
+document.getElementById('eAtras').onclick = () => irEtapa(ETAPA - 1);
+document.getElementById('eSig').onclick = () => { if (ETAPA === 6) { ir('inicio'); return; } irEtapa(ETAPA + 1); };
+function marcarDock() {
+  const activo = VISTA === 'asistente' ? (ETAPA === 5 ? 'esquema' : ETAPA === 6 ? 'exportar' : 'nuevo') : VISTA;
+  document.querySelectorAll('.dock [data-ir]').forEach(b => b.classList.toggle('on', b.dataset.ir === activo));
+}
+document.querySelectorAll('.dock [data-ir]').forEach(b => b.onclick = () => {
+  const d = b.dataset.ir;
+  if (d === 'nuevo') return nuevoCorte();
+  if (d === 'esquema') return irEtapa(5);
+  if (d === 'exportar') return irEtapa(6);
+  ir(d);
 });
 
-// Estado en la barra superior y contadores del menú
+// ---------- Estado (barra superior) ----------
 function actualizarEstado() {
   const r = ULTIMO, chip = document.getElementById('chipEst'), hay = !!document.querySelector('#salida .lamina');
-  const set = (id, t) => { document.getElementById(id).textContent = t; };
-  if (!r || !hay) { chip.className = 'chip2 err'; chip.innerHTML = LU.err + '<span>Faltan datos</span>'; set('nSen', ''); set('nCon', ''); set('nAv', ''); return; }
+  document.getElementById('mCtr').textContent = document.getElementById('cRes').textContent;
+  if (!r || !hay) { chip.className = 'estado vidrio err'; chip.innerHTML = '<span class="punto"></span>Faltan datos'; return; }
   const cruces = r.rev ? r.rev.filter(t => !t.ok).length : 0, nav = (r.avKml || []).length + (r.av || []).length;
-  chip.className = 'chip2 ' + (cruces ? 'err' : nav ? 'adv' : 'ok');
-  chip.innerHTML = (cruces ? LU.err : nav ? LU.adv : LU.ok) + `<span>${cruces ? cruces + (cruces === 1 ? ' cruce entre cortes' : ' cruces entre cortes') : nav ? nav + (nav === 1 ? ' aviso' : ' avisos') : 'Sin avisos'}</span>`;
-  set('nSen', r.nSen || (r.senales.filter(g => g.tipo !== 'veh').length + (r.generales ? r.generales.length : 0)));
-  set('nCon', r.total); set('nAv', nav || '');
+  chip.className = 'estado vidrio ' + (cruces ? 'err' : nav ? 'adv' : 'ok');
+  chip.innerHTML = `<span class="punto"></span>${cruces ? cruces + (cruces === 1 ? ' cruce entre cortes' : ' cruces entre cortes') : nav ? nav + (nav === 1 ? ' aviso' : ' avisos') : 'Sin avisos'}`;
+  document.getElementById('pieCtx').textContent = `${val('ruta') || 'Sin nombre'} · ${{ rural: 'rural', urbana: 'urbana', autopista: 'autopista urbana' }[val('tipo')]} · ${val('xx')} → ${val('yy')} km/h`;
 }
-// Menú Exportar
-document.getElementById('btnExp').onclick = ev => { ev.stopPropagation(); const d = document.getElementById('despExp'); d.hidden = !d.hidden; };
-document.addEventListener('click', () => { document.getElementById('despExp').hidden = true; });
 
-// Cortes en el menú lateral
-renderNav = function () {
-  const nav = document.getElementById('navC'), r = ULTIMO;
-  if (!r || !r.cortes || !document.querySelector('#salida .lam-c')) { nav.hidden = true; nav.innerHTML = ''; return; }
-  const malo = n => r.rev.some(t => !t.ok && (t.a === n || t.b === n));
-  nav.hidden = false;
-  nav.innerHTML = `<div class="gtit">Cortes</div><a data-n="0" class="nv${TAB_C === 0 ? ' on' : ''}">${LU.capas}<span>General</span></a>`
-    + r.cortes.map(k => `<a data-n="${k.n}" class="nv${TAB_C === k.n ? ' on' : ''}">${LU.obra}<span>C${k.n} · km ${fmtKm(k.r.W1)}–${fmtKm(k.r.W2)}</span>${malo(k.n) ? '<em class="err">cruce</em>' : ''}</a>`).join('')
-    + `<a class="nv add" data-add="1">${LU.mas}<span>Agregar corte</span></a>`;
-};
-document.getElementById('navC').addEventListener('click', ev => { if (ev.target.closest('a[data-n]')) irA('lamina'); });
-
-// Celular: hojas «Más» y «Exportar»
-function hoja(items) {
-  return `<div class="hoja">${items.map(([ic, t, fn]) => `<button type="button" class="hoja-b" onclick="document.getElementById('dlg').classList.remove('on'); ${fn}">${ic}<span>${t}</span></button>`).join('')}</div>`;
-}
-function verMas() {
-  abrirDlg('Más', hoja([[LU.ini, 'Inicio', "irA('inicio')"], [LU.cono, 'Conos y parámetros', "irA('conos')"], [LU.av, 'Por revisar', "irA('avisos')"],
-    [LU.imp, 'Imprimir', 'window.print()'], [LU.save, 'Guardar plan', 'guardarPlan()'], [LU.abrir, 'Abrir plan', "document.getElementById('abrirPlan').click()"],
-    [LU.inst, 'Instalar app', 'instalarApp()'], [LU.norma, 'Norma de señales', "verNorma('colores')"], [LU.ayuda, 'Ayuda', 'verAyuda()']]));
-}
-function verExportar() {
-  abrirDlg('Exportar', hoja([[LU.word, 'Word (.docx)', 'guardarWord()'], [LU.pdf, 'PDF', 'guardarPdf()'], [LU.kml, 'KML para Google Earth', 'kmlCinta()'], [LU.imp, 'Imprimir', 'window.print()']]));
-}
-irA(contrato.classList.contains('abierto') ? 'datos' : 'inicio');
+// ---------- Arranque ----------
 const generarConLamina = generar;
-generar = function () { generarConLamina(); organizarSalida(); asistente(); marcarVistas(); aplicarVista(); renderNav(); actualizarCtr(); actualizarEstado(); abrirSecs(); };
-
+generar = function () {
+  generarConLamina(); organizarSalida(); asistente(); marcarVistas(); marcarCapas(); actualizarEstado();
+  if (ETAPA === 3) sugerirEsquemas();
+  if (ETAPA === 4 && !document.getElementById('calcV').hidden) pintarCalculo();
+  if (ETAPA === 5) pintarLado();
+  aplicarVisor(); guardarReciente();
+};
+pintarInterv();
 generar();
+irEtapa(1);
+ir('inicio');
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');</script>
 </body>
