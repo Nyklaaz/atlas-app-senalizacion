@@ -704,7 +704,7 @@
         <select id="faja" class="oculto"><option value="berma">Berma</option><option value="bermaPista">Berma y pista</option><option value="banderero">Banderero o semáforo</option></select>
         <select id="control" class="oculto"><option value="banderero">Banderero</option><option value="semaforo">Semáforo</option></select>
         <select id="ctlUrb" class="oculto"><option value="pare">PARE/SIGA</option><option value="semaforo">Semáforo</option><option value="preferencia">Preferencia</option></select>
-        <div class="tarjetas no-cortes" id="tarjetas"></div>
+        <div class="tarjetas" id="tarjetas"></div>
         <div class="campos">
           <label class="campo ancho">¿Una faena o varias?
             <select id="modo" class="oculto"><option value="puntual">Una faena</option><option value="general">Plan general del tramo</option><option value="cortes">Varios cortes</option></select>
@@ -2140,7 +2140,7 @@ function lamina(e, r) {
   ${r.generales ? plantaGeneral(e, r) + '<div class="m-mod">MÓDULO TIPO DE FAENA (se traslada con la obra) · posiciones respecto del inicio de faena F</div>' + planta(e, r) : planta(e, r)}
   <div class="m-pie">
     <div class="m-ley"><b>Simbología</b>${ley}</div>
-    <div class="m-res"><b>Parámetros (MDC Cap. 5)</b>
+    <div class="m-res"><b>Parámetros (Cap. 5 CONASET)</b>
       ${r.movil ? `C = ${r.cMin} a ${r.cMax} m (Tabla 5.3-9)<br>Recorrido = ${fmtNum(r.recorrido, 0)} m<br>` : `D = ${r.D} m (Tabla 5.2-3)<br>Lt = ${fmtNum(r.Lt)} m (§5.3.2.1)<br>Ls = ${r.Ls} m (Tabla 5.3-7)<br>As = ${fmtNum(r.As)} m (Tabla 5.3-8)<br>`}
       Velocidad ${e.xx} → ${e.escalon && e.escalon < e.xx && e.escalon > e.yy ? e.escalon + ' → ' : ''}${e.yy} km/h<br>
       <b>Conos: ${r.total}</b> · altura mín. ${r.altura} cm<br>${conosTxt}</div>
@@ -2204,7 +2204,7 @@ function laminaCortes(e, R) {
   ${plantaCortes(e, R)}
   <div class="m-pie">
     <div class="m-res"><b>Cortes</b>${filas}</div>
-    <div class="m-res"><b>Parámetros (MDC Cap. 5)</b>Velocidad ${e.xx} → ${e.yy} km/h<br>D = ${r0.D} m (Tabla 5.2-3)<br><b>Conos del tramo: ${R.total}</b><br>Señales del tramo: ${R.nSen}</div>
+    <div class="m-res"><b>Parámetros (Cap. 5 CONASET)</b>Velocidad ${e.xx} → ${e.yy} km/h<br>D = ${r0.D} m (Tabla 5.2-3)<br><b>Conos del tramo: ${R.total}</b><br>Señales del tramo: ${R.nSen}</div>
     ${IMG.ubic ? `<div class="m-ubic"><b>Ubicación</b><img src="${IMG.ubic}" alt="Ubicación de la obra"></div>` : ''}
   </div>
   <div class="m-nota">Cada corte tiene su lámina en las hojas siguientes. Revisión entre cortes según criterio: el Cap. 5 no trata cortes seguidos.</div>
@@ -2265,7 +2265,7 @@ function armarDocx(e, r, img, pos) {
   const anchoMod = img.general ? Math.round(6.6 * EMU) : anchoPlanta;
   b.push(wImagen('rIdPlanta', 1, anchoMod, Math.round(anchoMod * 600 / 1400), 'planta.png'));
   const simb = [...new Set(r.senales.concat(r.generales || []).map(sg => limpio(sg.cod).replace(' + placa FIN TRABAJOS', '')))];
-  b.push(wTabla(['Simbología del esquema', 'Parámetros (MDC Cap. 5)' + (gen ? ' – por módulo' : '')], [[simb.join('\n'),
+  b.push(wTabla(['Simbología del esquema', 'Parámetros (Cap. 5 CONASET)' + (gen ? ' – por módulo' : '')], [[simb.join('\n'),
     [...(r.movil ? [`C = ${r.cMin} a ${r.cMax} m (Tabla 5.3-9)`, `Recorrido = ${fmtNum(r.recorrido, 0)} m`] : [`D = ${r.D} m (Tabla 5.2-3)`, `Lt = ${fmtNum(r.Lt)} m (§5.3.2.1)`, `Ls = ${r.Ls} m (Tabla 5.3-7)`, `As = ${fmtNum(r.As)} m (Tabla 5.3-8)`]),
       `Velocidad ${e.xx} → ${e.escalon && e.escalon < e.xx && e.escalon > e.yy && e.tipo !== 'urbana' ? e.escalon + ' → ' : ''}${e.yy} km/h`, `Conos: ${r.total}, altura mínima ${r.altura} cm`].join('\n')]], [8600, 6000]));
   b.push(wPar(wRun('Esquema sin escala; cotas en metros. Ubicación de señales según Cap. 5 del Manual de Señalización de Tránsito (CONASET) y MDC Vol. 6; detalle, fuentes y puntos [VERIFICAR] en las hojas siguientes.', { sz: 15, color: '444444' })));
@@ -2362,7 +2362,7 @@ function armarDocxCortes(e, R, img) {
     b.push(wSalto(), membrete(i + 1));
     b.push(barra(`CORTE C${k.n} · ${(e.ruta || 'RUTA').toUpperCase()} · TRABAJO KM ${fmtKm(r.W1)} AL KM ${fmtKm(r.W2)} · ${via} · ${String(r.esq).toUpperCase()}`));
     if (img.plantas[i]) b.push(imagen(img.plantas[i], `planta${k.n}.png`));
-    b.push(wTabla(['Trabajo', 'Parámetros (MDC Cap. 5)'], [[k.caso.t,
+    b.push(wTabla(['Trabajo', 'Parámetros (Cap. 5 CONASET)'], [[k.caso.t,
       [...(r.movil ? [`C = ${r.cMin} a ${r.cMax} m (Tabla 5.3-9)`, `Recorrido = ${fmtNum(r.recorrido, 0)} m`] : [`D = ${r.D} m (Tabla 5.2-3)`, `Lt = ${fmtNum(r.Lt)} m (§5.3.2.1)`, `Ls = ${r.Ls} m (Tabla 5.3-7)`, `As = ${fmtNum(r.As)} m (Tabla 5.3-8)`]),
         `Velocidad ${e.xx} → ${e.yy} km/h`, `Conos: ${r.total}, altura mínima ${r.altura} cm`].join('\n')]], [8600, 6000]));
     b.push(wSalto());
@@ -2808,7 +2808,7 @@ function calcularCortes(e) {
   if (CORTES.map(c => c.w1 + '|' + c.w2).join() !== antes) { firmaC = ''; guardarCortes(); }
   const casos = casosDe(), BASE = { trabajo: '', faja: 'berma', control: 'banderero', ctlUrb: 'pare' }, cortes = [];
   for (let i = 0; i < CORTES.length; i++) {
-    const c = CORTES[i], caso = casos.find(k => k.id === c.caso) || casos[0];
+    const c = CORTES[i], caso = casos.find(k => k.id === c.caso) || casoActual() || casos[0];
     const ei = { ...e, ...BASE, ...caso.f, w1: parseKm(c.w1), w2: parseKm(c.w2), sentido: Number(c.sentido) || 1, inter: [] };
     const r = calcular(ei);
     if (r.error) return { error: `Corte C${i + 1}: ${r.error}` };
@@ -2836,7 +2836,8 @@ function renderCortes(rev) {
   const box = document.getElementById('cortesL'); if (!box) return;
   ['r1', 'r2'].forEach((id, i) => { const c = document.getElementById(i ? 'cr2' : 'cr1'); if (document.activeElement !== c) c.value = val(id); });
   const casos = casosDe(), firma = CORTES.length + '|' + val('via') + '|' + val('tipo');
-  CORTES.forEach(c => { if (!casos.some(k => k.id === c.caso)) c.caso = casos[0].id; });
+  const porDefecto = (casoActual() || casos[0]).id;   // el esquema elegido en la grilla, no el primero de la lista
+  CORTES.forEach(c => { if (!casos.some(k => k.id === c.caso)) c.caso = porDefecto; });
   if (firma !== firmaC) {
     firmaC = firma;
     box.innerHTML = CORTES.map((c, i) => `<div class="corte" data-i="${i}">
@@ -2848,7 +2849,7 @@ function renderCortes(rev) {
   }
   box.querySelectorAll('.corte').forEach(d => {
     const c = CORTES[+d.dataset.i]; if (!c) return;
-    const caso = casos.find(k => k.id === c.caso) || casos[0], a = parseKm(c.w1), b = parseKm(c.w2);
+    const caso = casos.find(k => k.id === c.caso) || casoActual() || casos[0], a = parseKm(c.w1), b = parseKm(c.w2);
     d.querySelector('[data-c=caso]').value = caso.id;
     d.querySelector('[data-c=sentido]').value = String(c.sentido);
     d.querySelector('.c-pista').hidden = ['doble', 'doble2'].includes(caso.f.calzada);
@@ -3113,6 +3114,12 @@ document.getElementById('intervOps').addEventListener('click', ev => {
   const b = ev.target.closest('[data-int]'); if (!b) return;
   document.getElementById('interv').value = b.dataset.int; pintarInterv(); guardarReciente();
   setTimeout(() => irEtapa(2), 260);
+});
+// Con varios cortes, elegir un esquema en la grilla lo aplica a todos los cortes (después se cambia el de cada uno)
+document.getElementById('tarjetas').addEventListener('click', ev => {
+  const b = ev.target.closest('.tarj'); if (!b || val('modo') !== 'cortes') return;
+  CORTES.forEach(c => { c.caso = b.dataset.id; }); firmaC = ''; guardarCortes();
+  aviso(`Esquema aplicado a los ${CORTES.length} cortes. Puedes cambiar el de cada corte más abajo.`, 4000);
 });
 function sugerirEsquemas() {
   const v = val('interv'), it = INTERV.find(x => x[0] === v), ids = it ? it[4] : [];
