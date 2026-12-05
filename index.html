@@ -626,7 +626,7 @@
   <section class="vista" data-v="inicio">
     <div class="inicio">
       <div class="escalon">
-        <div class="eti">Manual de Carreteras · Capítulo 5</div>
+        <div class="eti">Manual de Señalización de Tránsito · Capítulo 5 · MDC Vol. 6</div>
         <h1>Diseña el corte.<br><em>Atlas calcula el resto.</em></h1>
         <p class="sub">Elige la intervención, describe la vía y obtén el esquema con sus distancias normativas, listo para exportar.</p>
         <div class="acciones"><button type="button" class="b pri grande" onclick="nuevoCorte()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Nuevo corte</span></button><button type="button" class="b grande" onclick="document.getElementById('abrirPlan').click()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span><span>Abrir proyecto</span></button></div>
@@ -785,7 +785,7 @@
           <button type="button" data-z="0"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> </svg></span><span>Ajustar</span></button><button type="button" id="btnLupa"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></span><span>Lupa</span></button>
         </div>
         <div id="salida"></div>
-        <p class="pie">Fuente: Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía» (pág. 5-N) y MDC Vol. 6, Sección 6.400.
+        <p class="pie">Fuente: Manual de Señalización de Tránsito (CONASET), Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía» (pág. 5-N) y MDC Vol. 6, Sección 6.400.
 [VERIFICAR] = el capítulo no fija ese valor o es ambiguo: lo decide el profesional responsable. El esquema se adapta con criterio profesional (§5.7, pág. 5-49).
 Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).</p>
       </div>
@@ -911,7 +911,7 @@ function calcular(e) {
   // --- Ls y As: Tablas 5.3-7 / 5.3-8 con YY
   const rLs = porVelocidad(NORMA.LS, e.yy), rAs = porVelocidad(NORMA.AS, e.yy);
   if (rLs.valor === null) return { error: `YY = ${e.yy} km/h supera las Tablas 5.3-7 y 5.3-8 (máx. 100 km/h, pág. 5-34). [VERIFICAR]` };
-  if (rLs.nota === 'bajo') av.push(`YY = ${e.yy} km/h es menor que la primera fila de las Tablas 5.3-7/5.3-8 (40 km/h); se usó 40 km/h. [VERIFICAR]`);
+  if (rLs.nota === 'bajo') av.push(`YY = ${e.yy} km/h es menor que la primera fila de las Tablas 5.3-7/5.3-8 (40 km/h); se muestra la fila de 40 km/h solo como referencia: el Manual no da valores bajo 40 km/h y requiere evaluación técnica. [VERIFICAR]`);
   if (rLs.nota === 'superior') av.push(`YY = ${e.yy} km/h no es fila de las Tablas 5.3-7/5.3-8; se usó ${rLs.fila} km/h (más exigente).`);
   const Ls = rLs.valor, As = rAs.valor;
 
@@ -925,7 +925,7 @@ function calcular(e) {
     const sen = [], dir = sg => sg > 0 ? 'km creciente' : 'km decreciente';
     const extremos = sg => {
       const ini = sg > 0 ? W1 : W2, fin = sg > 0 ? W2 : W1;
-      sen.push({ x: ini, signo: sg, dir: dir(sg), cod: 'TRABAJADORES (amarilla) [código VERIFICAR]', nom: `Advertencia de trabajadores al inicio del recorrido${t === 'movilDoble' ? ', ambos costados de la calzada' : ''}`, tipo: 'adv', placa: prox, fte: esqM });
+      sen.push({ x: ini, signo: sg, dir: dir(sg), cod: 'PT-1', nom: `TRABAJOS EN LA VÍA al inicio del recorrido${t === 'movilDoble' ? ', ambos costados de la calzada' : ''}`, tipo: 'adv', placa: prox, fte: esqM });
       sen.push({ x: fin, signo: sg, dir: dir(sg), cod: 'PT-2 + placa FIN TRABAJOS', nom: `FIN TRABAJOS al final del recorrido${t === 'movilDoble' ? ', ambos costados' : ''}`, tipo: 'fin', placa: '', fte: esqM });
     };
     if (t === 'movilSimple') { extremos(1); extremos(-1); }
@@ -956,7 +956,7 @@ function calcular(e) {
   if (e.calzada === 'doble') {
     const senales = [], esqM = 'Esq. 5.7.5.2, pág. 5-77';
     [[1, W1, 'km creciente'], [-1, W2, 'km decreciente']].forEach(([sg, ini, dir]) => {
-      senales.push({ x: ini - sg * D, signo: sg, dir, cod: 'TRABAJADORES (amarilla) [código VERIFICAR]', nom: 'Advertencia de trabajadores, costado derecho de la calzada', tipo: 'adv', placa: `A ${D} m`, fte: esqM + '; D según Tabla 5.2-3, pág. 5-12' });
+      senales.push({ x: ini - sg * D, signo: sg, dir, cod: 'PT-1', nom: 'TRABAJOS EN LA VÍA, costado derecho de la calzada', tipo: 'adv', placa: `A ${D} m`, fte: esqM + '; D según Tabla 5.2-3, pág. 5-12' });
       senales.push({ x: ini, signo: sg, dir, cod: 'PT-1', nom: 'TRABAJOS EN LA VÍA, a la altura del inicio de la obra', tipo: 'adv', placa: '', fte: esqM });
     });
     senales.sort((p, q) => p.x - q.x);
@@ -988,7 +988,7 @@ function calcular(e) {
     else {
       ltRaw = Math.max(f1, f2);
       ltTxt = `V = 60 km/h: se usa el mayor entre 0,6·a·V = ${fmtNum(f1)} m y 0,8·a·V²/150 = ${fmtNum(f2)} m`;
-      av.push('En 60 km/h el texto (fórmula V ≤ 60) y la Tabla 5.3-5 (fila 60 con 0,6·a·V) no coinciden; se tomó el valor mayor. [VERIFICAR]');
+      av.push('En 60 km/h el texto (fórmula V ≤ 60) y la Tabla 5.3-5 (fila 60 con 0,6·a·V) no coinciden (inconsistencia del Manual en 60 km/h); se muestra el valor mayor y el diseño requiere validación. [VERIFICAR]');
     }
     const ltForm = Math.max(NORMA.LT_MIN, ceilTo(ltRaw, 5));
     // Tabla: fila de V y columna de a iguales o superiores (más exigente)
@@ -1004,7 +1004,8 @@ function calcular(e) {
       av.push(`a = ${fmtNum(e.a)} m o V = ${V} km/h quedan fuera de las Tablas 5.3-5/5.3-6; se usa solo la fórmula. [VERIFICAR]`);
     }
     ltFuente = '§5.3.2.1, pág. 5-33; Tablas 5.3-5/5.3-6, págs. 5-33/5-34';
-    info.push('V en la fórmula de Lt = XX (velocidad con que se llega a la transición). El capítulo no precisa si es XX o YY. [VERIFICAR]');
+    info.push('V en la fórmula de Lt = velocidad máxima permitida (pág. 5-33); la app usa XX, la velocidad con que se llega a la transición. El capítulo no precisa si es XX o YY. [VERIFICAR]');
+    info.push('Lt es la longitud mínima recomendada para vía recta y sin pendiente (pág. 5-33): en curvas, pendientes u otras condiciones desfavorables, evaluar y aumentar.');
   }
 
   // --- Señales: se calculan en "u" = metros en el sentido de avance del tránsito afectado; km = s·u
@@ -1013,11 +1014,11 @@ function calcular(e) {
   const senales = [];
   const vYY = { cod: `VELOCIDAD MÁXIMA ${e.yy}`, nom: `Límite de velocidad con trabajos (YY = ${e.yy} km/h)`, tipo: 'reg', fte: 'Cap. 2; leyenda esquemas pág. 5-64' };
   const vXX = { cod: `VELOCIDAD MÁXIMA ${e.xx}`, nom: `Límite de velocidad sin trabajos (XX = ${e.xx} km/h)`, tipo: 'reg', fte: 'Cap. 2; leyenda esquemas pág. 5-64' };
-  const TRAB = { cod: 'TRABAJADORES (amarilla) [código VERIFICAR]', nom: 'Advertencia de trabajadores, señal permanente del Cap. 2', tipo: 'adv', fte: 'esquema' };
+  const TRAB = { cod: 'PT-1', nom: 'TRABAJOS EN LA VÍA, primera señal de la zona de advertencia', tipo: 'adv', fte: 'esquema' };
   const PT1 = { cod: 'PT-1', nom: 'TRABAJOS EN LA VÍA', tipo: 'adv', fte: 'pág. 5-12' };
   const PTF = { cod: 'PTF-1b', nom: 'ANGOSTAMIENTO A LA DERECHA', tipo: 'adv', fte: 'pág. 5-14' };
-  const NOAD = { cod: 'NO ADELANTAR [código VERIFICAR]', nom: 'Prohibición de adelantar (Cap. 2)', tipo: 'reg', fte: 'esquema' };
-  const FNOAD = { cod: 'FIN NO ADELANTAR [código VERIFICAR]', nom: 'Fin prohibición de adelantar (Cap. 2)', tipo: 'reg', fte: 'esquema' };
+  const NOAD = { cod: 'RPO-3 NO ADELANTAR', nom: 'Prohibición de adelantar', tipo: 'reg', fte: 'esquema' };
+  const FNOAD = { cod: 'RR-9 FIN PROHIBICIÓN O RESTRICCIÓN', nom: 'Fin de la prohibición de adelantar', tipo: 'reg', fte: 'esquema' };
   const PT2 = { cod: 'PT-2 + placa FIN TRABAJOS', nom: 'FIN TRABAJOS', tipo: 'fin', fte: 'pág. 5-13' };
   const PT3 = { cod: 'PT-3', nom: 'BANDERERO (alternativa: semáforo)', tipo: 'adv', fte: 'pág. 5-13' };
   const esqT = { unidirDer: urb ? 'Esq. 5.7.3.6, pág. 5-55' : 'Esq. 5.7.4.6, pág. 5-69', unidirIzq: 'Esq. 5.7.3.14, pág. 5-63', exterior: 'Esq. 5.7.4.12, pág. 5-75', centro: 'Esq. 5.7.5.1, pág. 5-76', bermaParte: 'Esq. 5.7.4.3, pág. 5-66', acera: 'Esq. 5.7.3.1, pág. 5-50', aceraPaso: 'Esq. 5.7.3.2, pág. 5-51', curva: 'Esq. 5.7.4.11, pág. 5-74', dosPistas: 'Esq. 5.7.4.4, pág. 5-67', cruce: 'Esq. 5.7.4.5, pág. 5-68', desvioOpuesta: 'Esq. 5.7.4.9, pág. 5-72', desvioSimple: 'Esq. 5.7.4.7, pág. 5-70', desvioDoble: 'Esq. 5.7.4.8, pág. 5-71', pasoPeatonal: 'Esq. 5.7.3.7, pág. 5-56', semaforoObra: 'Esq. 5.7.3.8 a 5.7.3.10, págs. 5-57 a 5-59', intersec: 'Esq. 5.7.3.12, pág. 5-61', esquina: 'Esq. 5.7.3.13, pág. 5-62' }[e.trabajo];
@@ -1041,7 +1042,7 @@ function calcular(e) {
     seq.forEach((sg, i) => {
       const d = i === 0 ? NORMA.PT2[amb] : NORMA.PT2[amb] + i * NORMA.MIN_SENAL;
       senales.push({ x: dirSigno * (desdeU + d), dir: dirTxt, signo: dirSigno, ...sg, placa: sg.placa || '',
-        fte: i === 0 ? `pág. 5-13 (≥ ${NORMA.PT2[amb]} m) [VERIFICAR punto de referencia]` : `${esq}; separación ${NORMA.MIN_SENAL} m [criterio]` });
+        fte: i === 0 ? `pág. 5-13 (≥ ${NORMA.PT2[amb]} m, medido desde el fin del trabajo [criterio])` : `${esq}; separación ${NORMA.MIN_SENAL} m [criterio]` });
     });
   }
 
@@ -1051,7 +1052,7 @@ function calcular(e) {
   const pt1Primero = { ...PT1, placa: zonaPlaca };
 
   let seqA, seqSal, seqO = null, seqOSal = null;
-  const PTFc = { cod: 'PTF-1c', nom: 'ANGOSTAMIENTO A LA IZQUIERDA (la pista cerrada queda a su izquierda) [VERIFICAR]', tipo: 'adv', fte: 'pág. 5-14; esquema' };
+  const PTFc = { cod: 'PTF-1c', nom: 'ANGOSTAMIENTO A LA IZQUIERDA (visto por el conductor que se acerca)', tipo: 'adv', fte: 'pág. 5-14; esquema' };
   // --- Fase 3: dobles transiciones y desvíos (5.7.4.4, 5.7.4.5, 5.7.4.7, 5.7.4.8, 5.7.4.9)
   if (['dosPistas', 'cruce', 'desvioOpuesta', 'desvioSimple', 'desvioDoble'].includes(e.trabajo)) {
     const t = e.trabajo;
@@ -1117,7 +1118,7 @@ function calcular(e) {
   if (e.trabajo === 'curva') info.push('Banderero o semáforo en curva (5.7.4.11, pág. 5-74): según la distancia S entre la curva y la obra, la canalización debe terminar antes del inicio de la curva o empezar después de su fin (criterios 1,5 × Ls y 0,5 × Ls del esquema). Revisar en terreno. [VERIFICAR texto exacto en el manual]');
   // --- Fase 1: esquemas 5.7.3.1, 5.7.3.2, 5.7.3.6, 5.7.3.14, 5.7.4.3, 5.7.4.6, 5.7.4.12 y 5.7.5.1
   if (sinCtl) {
-    const PASOn = { cod: 'PASO OBLIGADO (RO-6a/RO-6b) [VERIFICAR cuál]', tipo: 'reg', placa: '', fte: esq };
+    const PASOn = { cod: (e.trabajo === 'unidirIzq' ? 'RO-6a PASO OBLIGADO DERECHA' : 'RO-6b PASO OBLIGADO IZQUIERDA'), tipo: 'reg', placa: '', fte: esq };
     const ITPd = { cod: 'ITP-1a', nom: 'FIN PISTA DERECHA (pista que termina)', tipo: 'adv', fte: 'pág. 5-18; esquema' };
     const SIN = { cod: 'CAMINO SINUOSO (desvío de pistas) [código VERIFICAR]', nom: 'Advertencia: las pistas se desvían', tipo: 'adv', fte: 'esquema' };
     const t = e.trabajo, sinTrans = t === 'exterior' || t === 'acera';
@@ -1170,7 +1171,7 @@ function calcular(e) {
       [1, 2].forEach(i => senales.push({ x: s * u1, dir: 'calle transversal', signo: 0, cod: 'CRUCE PEATONAL NO HABILITADO (letrero)', nom: `Letrero con barrera peatonal en la acera ${i} del cruce`, tipo: 'reg', placa: '', fte: esq }));
       senales.push({ x: s * (u2 + D), dir: dirA, signo: s, ...PT2, fte: esq + ' (a D después de la obra)' });
     }
-    if (t === 'esquina') ['TRABAJADORES (amarilla) [código VERIFICAR]', 'PTF-1b', 'PASO OBLIGADO (RO-6a/RO-6b) [VERIFICAR cuál]'].forEach((c, i) => senales.push({ x: s * u1, dir: 'calle transversal', signo: 0, cod: c, nom: ['Acceso de la calle que cruza: advertencia de trabajadores', 'Acceso de la calle que cruza: angostamiento', 'Acceso de la calle que cruza: paso obligado'][i], tipo: i < 2 ? 'adv' : 'reg', placa: '', fte: esq }));
+    if (t === 'esquina') ['PT-1 + placa flecha (calle transversal)', 'PTF-1b', 'RO-6a/RO-6b PASO OBLIGADO (según el lado de la obra) [criterio]'].forEach((c, i) => senales.push({ x: s * u1, dir: 'calle transversal', signo: 0, cod: c, nom: ['Acceso de la calle que cruza: trabajos en la vía (PT-1)', 'Acceso de la calle que cruza: angostamiento', 'Acceso de la calle que cruza: paso obligado'][i], tipo: i < 2 ? 'adv' : 'reg', placa: '', fte: esq }));
     if (t === 'aceraPaso') [[u1, 'inicio'], [u2, 'fin']].forEach(([u, q]) => senales.push({ x: s * u, dir: dirA, signo: s, cod: 'PEATONES (letrero con flecha)', nom: `Letrero de paso peatonal (${q} del pasillo)`, tipo: 'reg', placa: '', fte: esq }));
     if (sO) {
       const finO = -u2 - LsL - LtL;
@@ -1181,7 +1182,7 @@ function calcular(e) {
     const interN = (e.inter || []).filter(isFinite);
     if (interN.length && senales.length) {
       const xs = senales.map(g => g.x), a0 = Math.min(...xs), b0 = Math.max(...xs);
-      interN.forEach(kk => { if (kk >= a0 && kk <= b0) senales.push({ x: kk, dir: 'calle transversal', signo: 0, cod: 'TRABAJADORES + placa flecha (calle transversal) [código VERIFICAR]', nom: `En cada acceso de la calle que cruza en km ${fmtKm(kk)}, con flecha hacia los trabajos`, tipo: 'trans', placa: 'FLECHA', fte: 'pág. 5-12; esq. 5.7.3.12, pág. 5-61' }); });
+      interN.forEach(kk => { if (kk >= a0 && kk <= b0) senales.push({ x: kk, dir: 'calle transversal', signo: 0, cod: 'PT-1 + placa flecha (calle transversal)', nom: `En cada acceso de la calle que cruza en km ${fmtKm(kk)}, con flecha hacia los trabajos`, tipo: 'trans', placa: 'FLECHA', fte: 'pág. 5-12; esq. 5.7.3.12, pág. 5-61' }); });
     }
     senales.sort((p, q) => p.x - q.x);
     const fueraN = senales.filter(sg => sg.x < R1 || sg.x > R2);
@@ -1251,15 +1252,15 @@ function calcular(e) {
       av.push('El control ' + nombres[e.ctlUrb] + ' exige ' + cond[e.ctlUrb] + '; con Ls + trabajo = ' + fmtNum(largoW, 0) + ' m' + (falta.length ? ' y sin dato de ' + falta.join(' ni ') : '') + ' no se cumple. ' + (sirven.length ? 'Cumple(n): ' + sirven.join(', ') + '.' : 'Ningún esquema urbano calza exacto: decidir con criterio profesional. [VERIFICAR]'));
     } else info.push('Condiciones del esquema ' + nombres[e.ctlUrb] + ' cumplidas: ' + cond[e.ctlUrb] + ' (Ls + trabajo = ' + fmtNum(largoW, 0) + ' m).');
     if (e.ctlUrb === 'preferencia') {
-      const PREF = { cod: 'CEDA EL PASO AL TRÁNSITO CONTRARIO [código VERIFICAR]', nom: 'Señal de preferencia: el sentido afectado cede el paso al que viene en contra', tipo: 'reg', fte: 'esquema' };
+      const PREF = { cod: 'RO-4 PREFERENCIA AL SENTIDO CONTRARIO', nom: 'Señal de preferencia: el sentido afectado cede el paso al que viene en contra', tipo: 'reg', fte: 'esquema' };
       seqA = [TRAB, PTF, PREF]; seqO = [TRAB, PTFc];
     } else if (e.ctlUrb === 'pare') {
       const p3u = { ...PT3, nom: 'BANDERERO', minAntes: NORMA.PT3.urbana, fteExtra: '≥ ' + NORMA.PT3.urbana + ' m antes del punto de control' };
       seqA = [TRAB, p3u, { ...PTF, placa: 'A 1 PISTA' }]; seqO = [TRAB, p3u, { ...PTFc, placa: 'A 1 PISTA' }];
       if (e.yy > 50) av.push('Con banderero la velocidad máxima donde trabaja no debe superar 50 km/h (pág. 5-13). YY = ' + e.yy + ' km/h no cumple.');
-      av.push('El cap. 5 dice que no deben usarse conos para segregar donde opera un banderero (pág. 5-25), pero el esquema 5.7.3.4 los dibuja. Evaluar sistema de contención. [VERIFICAR]');
+      av.push('El cap. 5 dice que no deben usarse conos para segregar donde opera un banderero (pág. 5-25), pero el esquema 5.7.3.4 los dibuja. Usar sistema de contención y ubicar al banderero fuera de la calzada, detrás de barreras. [VERIFICAR]');
     } else {
-      const ADVS = { cod: 'SEMÁFORO (advertencia) [código VERIFICAR]', nom: 'Advertencia de semáforo', tipo: 'adv', fte: 'esquema' };
+      const ADVS = { cod: 'PO-11 PROXIMIDAD DE SEMÁFORO', nom: 'Advertencia de semáforo', tipo: 'adv', fte: 'esquema' };
       const LUZ = { cod: 'LUZ ROJA ESPERE AQUÍ', nom: 'Letrero junto a la línea de detención del semáforo', tipo: 'reg', fte: 'esquema' };
       seqA = [TRAB, ADVS, { ...PTF, placa: 'UNA PISTA' }, LUZ]; seqO = [TRAB, ADVS, { ...PTFc, placa: 'UNA PISTA' }, LUZ];
       info.push('Semáforo: la regulación de semáforos está en §5.5.4 (pág. 5-41), no incorporada en este cálculo. [VERIFICAR]');
@@ -1285,7 +1286,7 @@ function calcular(e) {
   } else {
     const ctl = e.xx > 50 ? { minAntes: NORMA.RED50[amb], fteExtra: `reducir a 50 km/h ≥ ${NORMA.RED50[amb]} m antes del banderero, pág. 5-13` } : {};
     const p3 = e.control === 'semaforo'
-      ? { cod: 'SEMÁFORO (advertencia) [código VERIFICAR]', nom: 'Advertencia de semáforo, alternativa a PT-3 en esquema 5.7.4.10', tipo: 'adv', minAntes: NORMA.PT3[amb],
+      ? { cod: 'PO-11 PROXIMIDAD DE SEMÁFORO', nom: 'Advertencia de semáforo, alternativa a PT-3 en esquema 5.7.4.10', tipo: 'adv', minAntes: NORMA.PT3[amb],
           fte: 'Esq. 5.7.4.10, pág. 5-73', fteExtra: `misma distancia que PT-3 (≥ ${NORMA.PT3[amb]} m) [criterio]` }
       : { ...PT3, minAntes: NORMA.PT3[amb], fteExtra: `≥ ${NORMA.PT3[amb]} m antes del punto de control` };
     seqA = [TRAB, NOAD, p3, { ...vYY, ...ctl }, PTF];
@@ -1295,7 +1296,7 @@ function calcular(e) {
     if (e.control === 'semaforo') info.push('Semáforo: la regulación de semáforos está en §5.5.4 (pág. 5-41), no incorporada en este cálculo. [VERIFICAR]');
     else {
       if (e.yy > 50) av.push(`Con banderero la velocidad máxima donde trabaja no debe superar 50 km/h (pág. 5-13). YY = ${e.yy} km/h no cumple.`);
-      av.push('El cap. 5 dice que no deben usarse conos para segregar donde opera un banderero (pág. 5-25), pero el esquema 5.7.4.10 los dibuja. Evaluar sistema de contención. [VERIFICAR]');
+      av.push('El cap. 5 dice que no deben usarse conos para segregar donde opera un banderero (pág. 5-25), pero el esquema 5.7.4.10 los dibuja. Usar sistema de contención y ubicar al banderero fuera de la calzada, detrás de barreras. [VERIFICAR]');
     }
   }
 
@@ -1306,11 +1307,11 @@ function calcular(e) {
       const vEsc = { cod: `VELOCIDAD MÁXIMA ${e.escalon}`, nom: `Reducción escalonada (escalón intermedio ${e.escalon} km/h)`, tipo: 'reg', fte: 'práctica del mandante; el Cap. 5 no fija escalones [VERIFICAR]' };
       const ins = seq => { const i = seq.findIndex(sg => sg.cod === vYY.cod); if (i >= 0) seq.splice(i, 0, vEsc); };
       ins(seqA); if (seqO && seqO !== seqA) ins(seqO);
-      av.push(`Reducción escalonada ${e.xx} → ${e.escalon} → ${e.yy} km/h: el Cap. 5 solo exige llegar a 50 km/h al menos ${NORMA.RED50[amb]} m antes del banderero (pág. 5-13); el escalón intermedio es criterio. [VERIFICAR]`);
+      av.push(`Reducción escalonada ${e.xx} → ${e.escalon} → ${e.yy} km/h: el Cap. 5 solo exige llegar a 50 km/h al menos ${NORMA.RED50[amb]} m antes del banderero (pág. 5-13); el escalón intermedio es opcional: el Manual no impone una secuencia. [criterio]`);
     }
   }
 
-  const PASO_COD = 'PASO OBLIGADO (RO-6a/RO-6b) [VERIFICAR cuál]';
+  const PASO_COD = (e.trabajo === 'unidirIzq' ? 'RO-6a PASO OBLIGADO DERECHA' : 'RO-6b PASO OBLIGADO IZQUIERDA');
   const ctlCod = urb ? ({ pare: 'BANDERERO', semaforo: 'SEMÁFORO' }[e.ctlUrb] || null) : (e.faja === 'banderero' ? (e.control === 'semaforo' ? 'SEMÁFORO' : 'BANDERERO') : null);
   const ctlNom = ctlCod === 'BANDERERO' ? (urb ? 'Banderero con letrero PARE/SIGA' : 'Banderero') : 'Semáforo';
   {
@@ -1318,7 +1319,7 @@ function calcular(e) {
     salida(seqSal, u2, dirA, s);
     if (ctlCod) senales.push({ x: s * tIni, dir: dirA, signo: s, cod: ctlCod, nom: ctlNom + ', inicio transición a 45°', tipo: 'ctl', placa: '', fte: esq });
     if (urb) [[sIni, 'inicio'], [u2, 'fin']].forEach(([u, t]) => senales.push({ x: s * u, dir: dirA, signo: s, cod: PASO_COD, nom: `Paso obligado (${t} de la canalización), detrás de los conos`, tipo: 'reg', placa: '', fte: esq + '; señales en la transición detrás de la canalización, pág. 5-8' }));
-    else if (e.paso) senales.push({ x: s * sIni, dir: dirA, signo: s, cod: 'PASO OBLIGADO (RO-6a/RO-6b) [VERIFICAR cuál]', nom: 'Paso obligado, al final de la transición y detrás de la canalización', tipo: 'reg', placa: '',
+    else if (e.paso) senales.push({ x: s * sIni, dir: dirA, signo: s, cod: (e.trabajo === 'unidirIzq' ? 'RO-6a PASO OBLIGADO DERECHA' : 'RO-6b PASO OBLIGADO IZQUIERDA'), nom: 'Paso obligado, al final de la transición y detrás de la canalización', tipo: 'reg', placa: '',
       fte: 'señal citada en pág. 5-35; ubicación según ejemplo del mandante; señales en la transición detrás de la canalización, pág. 5-8' });
   }
   if (seqO) {
@@ -1338,7 +1339,7 @@ function calcular(e) {
   if (inter.length && senales.length) {
     const xs = senales.map(g => g.x), a0 = Math.min(...xs), b0 = Math.max(...xs);
     inter.forEach(k => {
-      if (k >= a0 && k <= b0) senales.push({ x: k, dir: 'calle transversal', signo: 0, cod: 'TRABAJADORES + placa flecha (calle transversal) [código VERIFICAR]', nom: `En cada acceso de la calle que cruza en km ${fmtKm(k)}, con flecha hacia los trabajos`, tipo: 'trans', placa: 'FLECHA', fte: 'pág. 5-12; esq. 5.7.3.12, pág. 5-61' });
+      if (k >= a0 && k <= b0) senales.push({ x: k, dir: 'calle transversal', signo: 0, cod: 'PT-1 + placa flecha (calle transversal)', nom: `En cada acceso de la calle que cruza en km ${fmtKm(k)}, con flecha hacia los trabajos`, tipo: 'trans', placa: 'FLECHA', fte: 'pág. 5-12; esq. 5.7.3.12, pág. 5-61' });
       else info.push(`Intersección km ${fmtKm(k)}: fuera de la zona señalizada, no requiere señal transversal por esta faena.`);
     });
   }
@@ -1399,11 +1400,10 @@ function revisarCortes(cortes) {   // cortes ordenados por km: [{ n, r }]
 
 // ---------- Especificación de señales: color, medida y retrorreflexión (MDC Vol. 6, Sección 6.403) ----------
 const ESPEC = {
-  // Lado del rombo de advertencia y diámetro de la reglamentaria circular (mm) por velocidad (hasta V km/h).
-  // Texto de las láminas del Cap. 6.302 (MDC Vol. 6); coincide con los mínimos de 6.403.204 (80 cm a 60 km/h, 100 cm a 80 km/h). [VERIFICAR lámina]
-  ADV: [[50, 600], [70, 800], [90, 1000], [110, 1200], [999, 1400]],
-  REG: [[50, 500], [70, 600], [90, 800], [110, 1000], [999, 1200]],
+  // Medidas: no hay una tabla única. Cada señal se dimensiona con su lámina y el factor de escala del Anexo 3
+  // según su código y la velocidad. Solo se fija el mínimo de 6.403.204 para las de advertencia (lado del rombo, cm).
   MIN: { camino: 60, carretera: 80 },   // 6.403.204: velocidad mínima para dimensionar
+  MIN_LADO: { camino: 80, carretera: 100 },
   // Tabla 6.403.203.A (cd·lx⁻¹·m⁻²), ángulos [entrada/observación]: -4°/0,2° · 30°/0,2° · -4°/0,5° · 30°/0,5°
   RET_ANG: ['−4° / 0,2°', '30° / 0,2°', '−4° / 0,5°', '30° / 0,5°'],
   RET: { naranjo: [80, 48, 24, 20], blanco: [200, 120, 76, 52], limon: [240, 136, 160, 88], amarilloF: [184, 104, 128, 65], naranjoF: [92, 52, 58, 33] },
@@ -1411,7 +1411,8 @@ const ESPEC = {
     amarilloF: ['Amarillo fluorescente, leyenda negra', '#f4ff1a', 'Tipo IX'],
     naranjoF: ['Naranjo fluorescente, leyenda negra', '#ff6a13', 'Tipo IX'],
     naranjo: ['Naranjo, leyenda y orla negras', '#f7941d', '80 % del Tipo III'],
-    blanco: ['Blanco, orla roja, símbolo negro', '#ffffff', '80 % del Tipo III']
+    blanco: ['Blanco, orla roja, símbolo negro', '#ffffff', '80 % del Tipo III'],
+    azul: ['Azul, flecha blanca', '#1f5fbf', 'Tipo III']
   }
 };
 // Arma la función que especifica cada señal de un resultado r (calcular) con los datos e
@@ -1425,35 +1426,35 @@ function especificar(r, e) {
     if (sg.cod === `VELOCIDAD MÁXIMA ${e.yy}` && (uRR[sg.signo] === undefined || u < uRR[sg.signo])) uRR[sg.signo] = u;
     if (sg.cod === 'PT-1' && (!pt1[sg.signo] || u < pt1[sg.signo].u)) pt1[sg.signo] = { u, sg };
   });
-  const fila = (t, v) => t.find(([vv]) => v <= vv)[1];
   return sg => {
     const c = sg.cod;
     if (sg.tipo === 'veh' || sg.tipo === 'ctl' || /^(BANDERERO|SEMÁFORO$|FLECHA LUMINOSA|DELINEADORES|BARRERA|VEHÍCULO)/.test(c)) return null;
     const enObra = sg.signo && uRR[sg.signo] !== undefined && sg.signo * sg.x > uRR[sg.signo] + 0.5;
     const v = enObra ? e.yy : e.xx, vu = Math.max(v, vMin);
     const velTxt = vu > v ? `${vu} km/h (mínimo para ${clas})` : `${vu} km/h (${enObra ? 'velocidad en la obra' : 'velocidad antes de la obra'})`;
-    const fteMed = `6.403.204; lámina Cap. 6.302 [VERIFICAR lámina]`;
-    let forma, col, medida, ver = false, nota = '';
-    if (/^(VELOCIDAD|NO ADELANTAR|FIN NO ADELANTAR|PASO OBLIGADO)/.test(c)) {
-      forma = 'Circular'; col = 'blanco'; medida = `Ø ${fila(ESPEC.REG, vu) / 10} cm`;
-      if (c.startsWith('PASO')) { ver = true; nota = 'Color y diseño de la PASO OBLIGADO según Cap. 6.302 [VERIFICAR]'; }
-    } else if (c.startsWith('CEDA')) {
-      forma = 'Triangular'; col = 'blanco'; medida = 'Según lámina Cap. 6.302 [VERIFICAR]'; ver = true;
+    const factor = `Lámina del código × factor de escala del Anexo 3 para ${vu} km/h`;
+    let forma, col, medida, ver = false, nota = '', ret = null;
+    if (/^(VELOCIDAD|RPO-3|RR-9|RO-6)/.test(c)) {
+      forma = 'Circular'; col = /^RO-6/.test(c) ? 'azul' : 'blanco'; medida = factor + ' [VERIFICAR]'; ver = true;
+      if (col === 'azul') { ret = 'Tipo III · según Tabla 6.302.305 (azul)'; nota = 'RO-6a si la obra queda a la izquierda; RO-6b si queda a la derecha. [criterio]'; }
+      if (/^RR-9/.test(c)) nota = 'RR-9 marca el fin de prohibiciones o restricciones en general, no solo del NO ADELANTAR.';
+    } else if (/^RO-4/.test(c)) {
+      forma = 'Según lámina RO-4'; col = 'blanco'; medida = factor + ' [VERIFICAR]'; ver = true;
     } else if (/^(ITP|DESVÍO|PEATONES|SEMÁFORO FUERA|CRUCE PEATONAL|LUZ ROJA)/.test(c)) {
-      forma = 'Rectangular (letrero)'; col = 'naranjo'; medida = 'Según leyenda: altura de letra Tabla 6.302.603.A [VERIFICAR]'; ver = true;
+      forma = 'Rectangular (letrero)'; col = 'naranjo'; medida = 'Según el mensaje y la altura de letra (Anexo 1 y Tabla 6.302.603.A) [VERIFICAR]'; ver = true;
     } else {
-      forma = 'Rombo'; const l = fila(ESPEC.ADV, vu) / 10; medida = `${l} × ${l} cm`;
+      forma = 'Rombo'; const l = ESPEC.MIN_LADO[clas]; medida = `Mínimo ${l} × ${l} cm (${clas})`;
+      nota = 'Medida final: ' + factor + '.';
       if (c === 'PT-1') {
         const primera = pt1[sg.signo] && pt1[sg.signo].sg === sg;
         col = primera ? 'amarilloF' : 'naranjoF';
-        nota = primera ? 'Primera señal de la zona de advertencia: amarillo fluorescente (6.403.402(2)).' : 'PT-1 siguiente (PT(E)-1): naranjo fluorescente en caminos de Vialidad (6.403.402(2)).';
-      } else col = 'naranjo';
-      if (c.startsWith('TRABAJADORES')) nota = 'El Cap. 5 la indica amarilla; el MDC Vol. 6 pide naranjo para las señales de obra (6.403.402(2)). [VERIFICAR]';
+        nota = (primera ? 'Primera señal de la zona de advertencia: amarillo fluorescente.' : 'PT-1 siguiente (PT(E)-1): naranjo fluorescente en caminos de Vialidad (6.403.402(2)).') + ' ' + nota;
+      } else if (/^PT-1 \+ placa/.test(c)) col = 'amarilloF';
+      else col = 'naranjo';
     }
     const [colTxt, hex, tipoRet] = ESPEC.COLOR[col];
-    const retKey = col === 'blanco' ? 'blanco' : col;
-    return { forma, col, colTxt, hex, medida, vel: velTxt, ret: `${tipoRet} · mín. ${ESPEC.RET[retKey][0]}`, ver, nota,
-      fte: `Color 6.403.402(2) / 6.403.302 · medida ${fteMed} · retrorreflexión Tabla 6.403.203.A` };
+    return { forma, col, colTxt, hex, medida, vel: velTxt, ret: ret || `${tipoRet} · mín. ${ESPEC.RET[col][0]}`, ver, nota,
+      fte: `Color: Cap. 5 y 6.403.402(2) · medida: 6.403.204 y Anexo 3 · retrorreflexión: Tabla 6.403.203.A` };
   };
 }
 function anotarEspec(r, e) { const f = especificar(r, e); r.senales.concat(r.generales || []).forEach(sg => { sg.__esp = f(sg); }); }
@@ -1504,7 +1505,7 @@ function senalesGenerales(e, D) {
   const Db = Math.min(D, L / 2);
   dirs.forEach(sg => {
     const ini = sg > 0 ? R1 : R2, fin = sg > 0 ? R2 : R1, dir = sg > 0 ? 'km creciente' : 'km decreciente';
-    out.push({ x: ini, signo: sg, dir, cod: 'TRABAJADORES (amarilla) [código VERIFICAR]', nom: 'Advertencia de trabajadores – inicio del bloque de entrada', placa: `A ${fmtNum(Db, 0)} m`, tipo: 'adv',
+    out.push({ x: ini, signo: sg, dir, cod: 'PT-1', nom: 'TRABAJOS EN LA VÍA – inicio del bloque de entrada', placa: `A ${fmtNum(Db, 0)} m`, tipo: 'adv',
       fte: 'págs. 5-11 y 5-12; bloque de entrada de largo D (Tabla 5.2-3) [criterio]' });
     out.push({ x: ini + sg * Db, signo: sg, dir, cod: 'PT-1', nom: 'TRABAJOS EN LA VÍA – fin del bloque de entrada', placa: prox(L - Db), tipo: 'adv',
       fte: 'pág. 5-12 (placa PRÓXIMOS XX km); a D del inicio del tramo [criterio]' });
@@ -1611,9 +1612,9 @@ function infoKml(e, r) {
 // ---------- Exportar KML de señales para Google Earth ----------
 function claseKml(sg) {
   const c = sg.cod;
-  if (c.startsWith('TRAB')) return 'adv';
-  if (c.startsWith('VELOC') || c.startsWith('NO ADEL') || c.startsWith('FIN NO')) return 'reg';
-  if (c.startsWith('PASO')) return 'azul';
+  if (c.startsWith('PT-1')) return 'adv';
+  if (c.startsWith('VELOC') || /^(RPO-3|RR-9|RO-4)/.test(c)) return 'reg';
+  if (/^RO-6/.test(c)) return 'azul';
   if (sg.tipo === 'ctl') return 'ctl';
   return 'faena';
 }
@@ -1733,11 +1734,11 @@ function corto(sg) {
   const c = sg.cod;
   if (c.startsWith('VELOCIDAD')) return c.replace('VELOCIDAD MÁXIMA ', '') + ' km/h';
   if (c.startsWith('PT-2')) return 'PT-2';
-  if (c.startsWith('TRABAJADORES')) return 'TRABAJAD.';
-  if (c.startsWith('FIN NO')) return 'FIN NO ADEL.';
-  if (c.startsWith('NO ADEL')) return 'NO ADEL.';
-  if (c.startsWith('PASO')) return 'PASO OBL.';
-  if (c.startsWith('CEDA')) return 'CEDA PASO';
+  if (c.startsWith('PT-1 + placa')) return 'PT-1 TRANSV.';
+  if (c.startsWith('RR-9')) return 'RR-9';
+  if (c.startsWith('RPO-3')) return 'RPO-3';
+  if (/^RO-6/.test(c)) return c.slice(0, 5).replace('/', '');
+  if (c.startsWith('RO-4')) return 'RO-4';
   if (c.startsWith('CAMINO')) return 'SINUOSO';
   if (c.startsWith('VEHÍCULO DE TRABAJO')) return 'VEH. TRABAJO';
   if (c.startsWith('DESVÍO')) return 'DESVÍO';
@@ -1750,8 +1751,8 @@ function corto(sg) {
   if (c.startsWith('VEHÍCULO')) return 'VEH. APOYO';
   if (c.startsWith('PEATONES')) return 'PEATONES';
   if (c.startsWith('LUZ ROJA')) return 'LUZ ROJA';
-  if (c.startsWith('TRABAJADORES + placa flecha')) return 'TRANSV.';
-  if (c.startsWith('SEMÁFORO (adv')) return 'ADV. SEMÁF.';
+
+  if (c.startsWith('PO-11')) return 'PO-11';
   return c.split(' ')[0];
 }
 
@@ -1765,9 +1766,9 @@ function simbolo0(sg, x, y) {
   const circulo = (ring, inner, fill = '#fff') => `<g transform="translate(${x},${y})"><circle r="13" fill="${fill}" stroke="${ring}" stroke-width="3.5"/>${inner}</g>`;
   const obrero = `<circle cx="-1" cy="-6" r="2.2" fill="${COL.negro}"/><path d="M-1-4 L-2 3 M-2 3 L-6 8 M-2 3 L2 8 M-1-2 L5 1 M5 1 L7 7" stroke="${COL.negro}" stroke-width="1.8" fill="none"/>`;
   if (c.startsWith('VELOCIDAD')) return circulo(COL.rojo, `<text y="4.5" font-size="11" font-weight="bold" text-anchor="middle">${c.replace('VELOCIDAD MÁXIMA ', '')}</text>`);
-  if (c.startsWith('FIN NO')) return circulo(COL.negro, `<path d="M-8 6 L6 -8 M-6 8 L8 -6 M-9 3 L3 -9" stroke="${COL.gris}" stroke-width="1.5"/>`).replace('stroke-width="3.5"', 'stroke-width="1.5"');
-  if (c.startsWith('NO ADEL')) return circulo(COL.rojo, `<rect x="-8" y="-3" width="6" height="7" fill="${COL.negro}"/><rect x="1" y="-3" width="6" height="7" fill="${COL.rojo}"/><path d="M-9 9 L9 -9" stroke="${COL.rojo}" stroke-width="2.5"/>`);
-  if (c.startsWith('PASO')) return circulo(COL.azul, `<path d="M-5 5 L5 -5 M5 -5 L-1 -5 M5 -5 L5 1" stroke="#fff" stroke-width="2.5" fill="none"/>`, COL.azul).replace(`stroke="${COL.azul}"`, 'stroke="#fff"');
+  if (c.startsWith('RR-9')) return circulo(COL.negro, `<path d="M-8 6 L6 -8 M-6 8 L8 -6 M-9 3 L3 -9" stroke="${COL.gris}" stroke-width="1.5"/>`).replace('stroke-width="3.5"', 'stroke-width="1.5"');
+  if (c.startsWith('RPO-3')) return circulo(COL.rojo, `<rect x="-8" y="-3" width="6" height="7" fill="${COL.negro}"/><rect x="1" y="-3" width="6" height="7" fill="${COL.rojo}"/><path d="M-9 9 L9 -9" stroke="${COL.rojo}" stroke-width="2.5"/>`);
+  if (/^RO-6/.test(c)) return circulo(COL.azul, `<path d="M-5 5 L5 -5 M5 -5 L-1 -5 M5 -5 L5 1" stroke="#fff" stroke-width="2.5" fill="none"/>`, COL.azul).replace(`stroke="${COL.azul}"`, 'stroke="#fff"');
   if (c.startsWith('SEMÁFORO FUERA') || c.startsWith('CRUCE PEATONAL')) return `<g transform="translate(${x},${y})"><rect x="-25" y="-11" width="50" height="22" rx="2" fill="${COL.naranjo}" stroke="${COL.negro}"/><text y="-2" font-size="5.2" text-anchor="middle" font-weight="bold">${c.startsWith('CRUCE') ? 'CRUCE PEATONAL' : 'SEMÁFORO'}</text><text y="5" font-size="5.2" text-anchor="middle" font-weight="bold">${c.startsWith('CRUCE') ? 'NO HABILITADO' : 'FUERA DE SERVICIO'}</text></g>`;
   if (c.startsWith('DESVÍO')) return `<g transform="translate(${x},${y})"><rect x="-17" y="-11" width="34" height="22" rx="2" fill="${COL.naranjo}" stroke="${COL.negro}"/><text y="-2" font-size="6.5" text-anchor="middle" font-weight="bold">DESVÍO</text><path d="M-9 7 H3 Q9 7 9 1 M6 3 L9 0 L12 3" stroke="${COL.negro}" stroke-width="1.4" fill="none"/></g>`;
   if (c.startsWith('FLECHA LUMINOSA') || c.startsWith('DELINEADORES')) return `<g transform="translate(${x},${y})"><rect x="-16" y="-9" width="32" height="18" rx="2" fill="${COL.negro}"/><path d="M10 0 H-8 M-4 -4 L-8 0 L-4 4" stroke="#ffd200" stroke-width="2.2" fill="none"/>${c.startsWith('DELINEADORES') ? `<path d="M-14 12 l4 4 l-4 4 M-6 12 l4 4 l-4 4" stroke="#ffd200" stroke-width="2" fill="none"/>` : ''}</g>`;
@@ -1776,14 +1777,14 @@ function simbolo0(sg, x, y) {
   if (c.startsWith('ITP')) return `<g transform="translate(${x},${y})"><rect x="-11" y="-15" width="22" height="30" rx="2" fill="${COL.naranjo}" stroke="${COL.negro}"/><path d="M-4 11 L-4 -9 M-7 -6 L-4 -10 L-1 -6 M5 11 L5 2 L0 -4" stroke="${COL.negro}" stroke-width="2" fill="none"/></g>`;
   if (c.startsWith('CAMINO')) return `<g transform="translate(${x},${y})"><rect x="-11" y="-15" width="22" height="30" rx="2" fill="${COL.naranjo}" stroke="${COL.negro}"/><path d="M-2 12 C 6 6, -8 0, 0 -6 L 0 -10 M-3 -7 L0 -11 L3 -7" stroke="${COL.negro}" stroke-width="2" fill="none"/></g>`;
   if (c.startsWith('PEATONES')) return `<g transform="translate(${x},${y})"><rect x="-18" y="-8" width="36" height="16" rx="2" fill="${COL.naranjo}" stroke="${COL.negro}"/><text y="-1" font-size="5.5" text-anchor="middle" font-weight="bold">PEATONES</text><path d="M-10 4 H10 M7 2 L10 4 L7 6" stroke="${COL.negro}" stroke-width="1.2" fill="none"/></g>`;
-  if (c.startsWith('CEDA')) return `<g transform="translate(${x},${y})"><rect x="-11" y="-14" width="22" height="28" fill="#fff" stroke="${COL.rojo}" stroke-width="2.5"/><path d="M-4 8 L-4 -8 M-7 -5 L-4 -9 L-1 -5" stroke="${COL.negro}" stroke-width="2" fill="none"/><path d="M4 -8 L4 8 M1 5 L4 9 L7 5" stroke="${COL.rojo}" stroke-width="2" fill="none"/></g>`;
+  if (c.startsWith('RO-4')) return `<g transform="translate(${x},${y})"><rect x="-11" y="-14" width="22" height="28" fill="#fff" stroke="${COL.rojo}" stroke-width="2.5"/><path d="M-4 8 L-4 -8 M-7 -5 L-4 -9 L-1 -5" stroke="${COL.negro}" stroke-width="2" fill="none"/><path d="M4 -8 L4 8 M1 5 L4 9 L7 5" stroke="${COL.rojo}" stroke-width="2" fill="none"/></g>`;
   if (c.startsWith('LUZ ROJA')) return `<g transform="translate(${x},${y})"><rect x="-17" y="-9" width="34" height="18" fill="${COL.naranjo}" stroke="${COL.negro}"/><text y="-1" font-size="5.5" text-anchor="middle" font-weight="bold">LUZ ROJA</text><text y="6" font-size="5.5" text-anchor="middle" font-weight="bold">ESPERE AQUÍ</text></g>`;
-  if (c.startsWith('TRABAJADORES')) return rombo(COL.amarillo, obrero);
-  if (c === 'PT-1') return rombo(COL.naranjo, obrero);
+  if (c.startsWith('PT-1 + placa')) return rombo(COL.amarillo, obrero);
+  if (c === 'PT-1') return rombo(sg.__esp && sg.__esp.col === 'naranjoF' ? COL.naranjo : COL.amarillo, obrero);
   if (c.startsWith('PT-2')) return rombo(COL.naranjo, `${obrero}<path d="M-9 9 L9 -9" stroke="${COL.negro}" stroke-width="1.5"/>`);
   if (c.startsWith('PT-3')) return rombo(COL.naranjo, `${obrero}<rect x="5" y="-9" width="4" height="4" fill="${COL.rojo}"/>`);
   if (c.startsWith('PTF')) return rombo(COL.naranjo, `<path d="M-4 8 L-4 0 L-1 -7 M4 8 L4 0 L1 -7" stroke="${COL.negro}" stroke-width="1.8" fill="none"/>`);
-  if (c.startsWith('SEMÁFORO (adv')) return rombo(COL.naranjo, `<rect x="-3" y="-8" width="6" height="15" fill="${COL.negro}"/><circle cy="-5" r="1.6" fill="${COL.rojo}"/><circle r="1.6" fill="${COL.amarillo}"/><circle cy="4.5" r="1.6" fill="#1a9c3e"/>`);
+  if (c.startsWith('PO-11')) return rombo(COL.naranjo, `<rect x="-3" y="-8" width="6" height="15" fill="${COL.negro}"/><circle cy="-5" r="1.6" fill="${COL.rojo}"/><circle r="1.6" fill="${COL.amarillo}"/><circle cy="4.5" r="1.6" fill="#1a9c3e"/>`);
   if (c === 'SEMÁFORO') return `<g transform="translate(${x},${y})"><rect x="-6" y="-14" width="12" height="28" rx="2" fill="${COL.negro}"/><circle cy="-8" r="3.2" fill="${COL.rojo}"/><circle r="3.2" fill="${COL.amarillo}"/><circle cy="8" r="3.2" fill="#1a9c3e"/></g>`;
   if (c === 'BANDERERO') return `<g transform="translate(${x},${y})"><circle cy="-9" r="3.5" fill="${COL.negro}"/><path d="M0 -5 L0 6 M0 6 L-5 14 M0 6 L5 14 M0 -3 L8 -10" stroke="${COL.naranjo}" stroke-width="3.5" fill="none"/><line x1="8" y1="-10" x2="8" y2="-17" stroke="${COL.negro}" stroke-width="1.2"/><circle cx="8" cy="-19" r="4" fill="${COL.rojo}" stroke="#fff" stroke-width="1"/></g>`;
   return `<g transform="translate(${x},${y})"><rect x="-12" y="-12" width="24" height="24" fill="#fff" stroke="${COL.negro}"/><text y="4" font-size="9" text-anchor="middle">?</text></g>`;
@@ -1794,7 +1795,7 @@ function rotuloSenal(sg, x, ySym, lado, txtPos) {
   let g = '';
   const yt = lado > 0 ? ySym + 26 : ySym - 32, placa = sg.placa ? sg.placa.replace(' (opcional)', '') : '';
   const wp = Math.max(56, placa.length * 5.4 + 10);
-  if (placa) g += `<rect x="${x - wp / 2}" y="${yt - 9}" width="${wp}" height="12" fill="${sg.cod.startsWith('TRAB') ? COL.amarillo : COL.naranjo}" stroke="${COL.negro}" stroke-width=".6"/><text x="${x}" y="${yt}" font-size="7.5" text-anchor="middle">${esc(placa)}</text>`;
+  if (placa) g += `<rect x="${x - wp / 2}" y="${yt - 9}" width="${wp}" height="12" fill="${(sg.__esp && sg.__esp.col === 'amarilloF') ? COL.amarillo : COL.naranjo}" stroke="${COL.negro}" stroke-width=".6"/><text x="${x}" y="${yt}" font-size="7.5" text-anchor="middle">${esc(placa)}</text>`;
   const yk = lado > 0 ? yt + (placa ? 14 : 2) : yt - (placa ? 24 : 2);
   return g + `<text x="${x}" y="${yk}" font-size="9" text-anchor="middle" font-weight="bold">${esc(corto(sg))}</text><text x="${x}" y="${yk + 10}" font-size="9" text-anchor="middle" fill="${COL.azul}">${txtPos}</text>`;
 }
@@ -2090,13 +2091,13 @@ function planta(e, r) {
     const lado = sg.signo > 0 ? 1 : -1, x = X(sg.x);
     const filas = ult[lado]; let f = 0; while (filas[f] !== undefined && Math.abs(x - filas[f]) < 62) f++; filas[f] = x;
     const ySym = lado > 0 ? yB2 + 34 + f * 72 : yB1 - 34 - f * 72;
-    const esCtl = sg.tipo === 'ctl' || sg.cod.startsWith('PASO');
+    const esCtl = sg.tipo === 'ctl' || /^RO-6/.test(sg.cod);
     const yS = esCtl ? (lado > 0 ? yB2 - 7 : yB1 + 7) : ySym;   // banderero, semáforo y paso obligado: sobre la berma, detrás de la canalización
     if (!esCtl) g += `<line x1="${x}" y1="${lado > 0 ? yB2 : yB1}" x2="${x}" y2="${yS}" stroke="${COL.negro}" stroke-width="1"/>`;
     g += simbolo(sg, x, yS);
     const yt = lado > 0 ? yS + 26 : yS - 32;
     const placa = sg.placa ? sg.placa.replace(' (opcional)', '') : '';
-    if (placa) g += `<rect x="${x - 26}" y="${yt - 9}" width="52" height="12" fill="${sg.cod.startsWith('TRAB') ? COL.amarillo : COL.naranjo}" stroke="${COL.negro}" stroke-width=".6"/><text x="${x}" y="${yt}" font-size="7.5" text-anchor="middle">${esc(placa.length > 16 ? placa.slice(0, 16) : placa)}</text>`;
+    if (placa) g += `<rect x="${x - 26}" y="${yt - 9}" width="52" height="12" fill="${(sg.__esp && sg.__esp.col === 'amarilloF') ? COL.amarillo : COL.naranjo}" stroke="${COL.negro}" stroke-width=".6"/><text x="${x}" y="${yt}" font-size="7.5" text-anchor="middle">${esc(placa.length > 16 ? placa.slice(0, 16) : placa)}</text>`;
     const yk = lado > 0 ? yt + (placa ? 14 : 2) : yt - (placa ? 24 : 2);   // arriba: código y km sobre la placa, sin encimarse
     if (!esCtl) g += `<text x="${x}" y="${yk}" font-size="9" text-anchor="middle" font-weight="bold">${esc(corto(sg))}</text><text x="${x}" y="${yk + 10}" font-size="9" text-anchor="middle" fill="${COL.azul}">${posTxt(sg.x)}</text>`;
     g += '</g>';
@@ -2122,9 +2123,9 @@ function planta(e, r) {
 
 function lamina(e, r) {
   const leyenda = [
-    ['PT-1', 'TRABAJOS EN LA VÍA'], ['TRABAJADORES', 'Advertencia trabajadores'], ['PTF-1b', 'Angostamiento'],
-    ['VELOCIDAD MÁXIMA 50', 'Límite de velocidad'], ['NO ADELANTAR', 'No adelantar'], ['PT-2', 'FIN TRABAJOS'],
-    ['PT-3', 'Banderero (advertencia)'], ['CEDA', 'Ceda el paso al tránsito contrario'], ['ITP', 'Fin pista derecha'], ['CAMINO', 'Desvío de pistas'], ['PEATONES', 'Paso peatonal'], ['VEHÍCULO DE APOYO + FLECHA', 'Vehículo de apoyo con flecha luminosa'], ['VEHÍCULO DE TRABAJO', 'Vehículo de trabajo'], ['DESVÍO', 'Proximidad de desvío'], ['FLECHA LUMINOSA', 'Flecha direccional luminosa'], ['DELINEADORES', 'Delineadores direccionales'], ['BARRERA', 'Barrera de separación'], ['SEMÁFORO FUERA', 'Semáforo fuera de servicio'], ['CRUCE PEATONAL', 'Cruce peatonal no habilitado'], ['LUZ ROJA', 'Luz roja espere aquí'], ['BANDERERO', 'Banderero'], ['SEMÁFORO', 'Semáforo'], ['PASO OBLIGADO', 'Paso obligado']
+    ['PT-1', 'TRABAJOS EN LA VÍA'], ['PTF-1b', 'Angostamiento'],
+    ['VELOCIDAD MÁXIMA 50', 'Límite de velocidad'], ['RPO-3', 'No adelantar'], ['RR-9', 'Fin prohibición o restricción'], ['PT-2', 'FIN TRABAJOS'],
+    ['PT-3', 'Banderero (advertencia)'], ['RO-4', 'Preferencia al sentido contrario'], ['PO-11', 'Proximidad de semáforo'], ['ITP', 'Fin pista derecha'], ['CAMINO', 'Desvío de pistas'], ['PEATONES', 'Paso peatonal'], ['VEHÍCULO DE APOYO + FLECHA', 'Vehículo de apoyo con flecha luminosa'], ['VEHÍCULO DE TRABAJO', 'Vehículo de trabajo'], ['DESVÍO', 'Proximidad de desvío'], ['FLECHA LUMINOSA', 'Flecha direccional luminosa'], ['DELINEADORES', 'Delineadores direccionales'], ['BARRERA', 'Barrera de separación'], ['SEMÁFORO FUERA', 'Semáforo fuera de servicio'], ['CRUCE PEATONAL', 'Cruce peatonal no habilitado'], ['LUZ ROJA', 'Luz roja espere aquí'], ['BANDERERO', 'Banderero'], ['SEMÁFORO', 'Semáforo'], ['PASO OBLIGADO', 'Paso obligado']
   ].filter(([c]) => r.senales.some(sg => sg.cod.startsWith(c) || (c.startsWith('VELOCIDAD') && sg.cod.startsWith('VELOCIDAD'))));
   const ley = leyenda.map(([c, t]) => `<div class="ley-i"><svg viewBox="-16 -20 32 40" width="26" height="30">${simbolo({ cod: c }, 0, 0, 1)}</svg>${t}</div>`).join('')
     + `<div class="ley-i"><svg viewBox="-8 -8 16 16" width="14" height="14"><circle r="5" fill="${COL.naranjo}" stroke="${COL.negro}"/></svg>Elemento de canalización (cono, tambor o cilindro)</div>`;
@@ -2146,7 +2147,7 @@ function lamina(e, r) {
     ${r.generales ? `<div class="m-res"><b>Señales generales del tramo</b>${r.generales.map(sg => `${esc(corto(sg))} km ${fmtKm(sg.x)} (${sg.dir})${sg.placa ? ' · ' + esc(sg.placa) : ''}`).join('<br>')}</div>` : ''}
     ${IMG.ubic ? `<div class="m-ubic"><b>Ubicación</b><img src="${IMG.ubic}" alt="Ubicación de la obra"></div>` : ''}
   </div>
-  <div class="m-nota">Ubicación de señales según MDC Vol. 6 Cap. 5; detalle, fuentes y puntos [VERIFICAR] en las hojas siguientes.</div>
+  <div class="m-nota">Ubicación de señales según Cap. 5 del Manual de Señalización de Tránsito (CONASET) y MDC Vol. 6; detalle, fuentes y puntos [VERIFICAR] en las hojas siguientes.</div>
 </section>`;
 }
 
@@ -2267,7 +2268,7 @@ function armarDocx(e, r, img, pos) {
   b.push(wTabla(['Simbología del esquema', 'Parámetros (MDC Cap. 5)' + (gen ? ' – por módulo' : '')], [[simb.join('\n'),
     [...(r.movil ? [`C = ${r.cMin} a ${r.cMax} m (Tabla 5.3-9)`, `Recorrido = ${fmtNum(r.recorrido, 0)} m`] : [`D = ${r.D} m (Tabla 5.2-3)`, `Lt = ${fmtNum(r.Lt)} m (§5.3.2.1)`, `Ls = ${r.Ls} m (Tabla 5.3-7)`, `As = ${fmtNum(r.As)} m (Tabla 5.3-8)`]),
       `Velocidad ${e.xx} → ${e.escalon && e.escalon < e.xx && e.escalon > e.yy && e.tipo !== 'urbana' ? e.escalon + ' → ' : ''}${e.yy} km/h`, `Conos: ${r.total}, altura mínima ${r.altura} cm`].join('\n')]], [8600, 6000]));
-  b.push(wPar(wRun('Esquema sin escala; cotas en metros. Ubicación de señales según MDC Vol. 6 Cap. 5; detalle, fuentes y puntos [VERIFICAR] en las hojas siguientes.', { sz: 15, color: '444444' })));
+  b.push(wPar(wRun('Esquema sin escala; cotas en metros. Ubicación de señales según Cap. 5 del Manual de Señalización de Tránsito (CONASET) y MDC Vol. 6; detalle, fuentes y puntos [VERIFICAR] en las hojas siguientes.', { sz: 15, color: '444444' })));
   // Hojas siguientes: tablas
   b.push(wSalto());
   const titulo = t => wPar(wRun(t, { b: true, color: '0B3D91', sz: 22 }), { antes: 120, despues: 80 });
@@ -2294,7 +2295,7 @@ function armarDocx(e, r, img, pos) {
   b.push(titulo('Avisos y puntos a verificar'));
   (img.avisos || []).concat(r.av).forEach(t => b.push(wPar(wRun('• ' + t, { color: 'C00000', sz: 17 }))));
   r.info.forEach(t => b.push(wPar(wRun('• ' + t, { sz: 17 }))));
-  b.push(wPar(wRun('Fuente: MDC Vol. 6, Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía». [VERIFICAR] = el capítulo no fija ese valor o es ambiguo: lo decide el profesional responsable. Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).', { sz: 15, color: '444444' }), { antes: 160 }));
+  b.push(wPar(wRun('Fuente: Manual de Señalización de Tránsito (CONASET), Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía», y MDC Vol. 6, Sección 6.400. [VERIFICAR] = el capítulo no fija ese valor o es ambiguo: lo decide el profesional responsable. Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).', { sz: 15, color: '444444' }), { antes: 160 }));
 
   const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
@@ -2381,7 +2382,7 @@ function armarDocxCortes(e, R, img) {
   b.push(titulo('Avisos y puntos a verificar'));
   (img.avisos || []).concat(R.av).forEach(t => b.push(wPar(wRun('• ' + t, { color: 'C00000', sz: 17 }))));
   R.info.forEach(t => b.push(wPar(wRun('• ' + t, { sz: 17 }))));
-  b.push(wPar(wRun('Fuente: MDC Vol. 6, Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía». [VERIFICAR] = el capítulo no fija ese valor o es ambiguo: lo decide el profesional responsable. Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).', { sz: 15, color: '444444' }), { antes: 160 }));
+  b.push(wPar(wRun('Fuente: Manual de Señalización de Tránsito (CONASET), Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía», y MDC Vol. 6, Sección 6.400. [VERIFICAR] = el capítulo no fija ese valor o es ambiguo: lo decide el profesional responsable. Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado (§5.1.7).', { sz: 15, color: '444444' }), { antes: 160 }));
 
   const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
     + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
@@ -3038,7 +3039,7 @@ document.getElementById('dlgX').onclick = () => dlg.classList.remove('on');
 dlg.onclick = ev => { if (ev.target === dlg) dlg.classList.remove('on'); };
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') dlg.classList.remove('on'); });
 function verFuentes() {
-  abrirDlg('Fuentes', `<p>Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía» (pág. 5-N).</p>
+  abrirDlg('Fuentes', `<p>Manual de Señalización de Tránsito (CONASET), Capítulo 5 «Señalización transitoria y medidas de seguridad para trabajos en la vía» (pág. 5-N). Códigos de señales: capítulos de señales del mismo manual.</p>
   <p>Manual de Carreteras, Vol. 6 Seguridad Vial (MOP – Dirección de Vialidad), Sección 6.400: colores, medidas y retrorreflexión de las señales de obra, y Tabla 6.402.202.A.</p>
   <p><b>[VERIFICAR]</b>: la norma no fija el valor o es ambigua; lo decide el profesional responsable. <b>[criterio]</b>: decisión de diseño de la app.</p>
   <p>Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad aprobado.</p>`);
@@ -3046,22 +3047,22 @@ function verFuentes() {
 
 // ---------- Biblioteca de señales y consulta del Manual (generadas desde los mismos datos del cálculo) ----------
 function htmlBiblioteca() {
-  const vel = ['≤ 50', '60–70', '80–90', '100–110', '120'];
   const col = k => `<span class="sw" style="background:${ESPEC.COLOR[k][1]}"></span><b>${ESPEC.COLOR[k][0]}</b>`;
   const ej = c => `<svg class="ico-g" viewBox="-20 -20 40 40" aria-hidden="true">${simbolo({ cod: c }, 0, 0, 1)}</svg>`;
   return `<h3>Colores <small>6.403.402(2) y 6.403.302</small></h3>
   <div class="lista-sen">
     <div>${ej('PT-1')}<div>${col('amarilloF')}<span>PT-1 «Trabajos en la vía» cuando es la primera señal de la zona de advertencia.</span></div></div>
-    <div>${ej('PT-1')}<div>${col('naranjoF')}<span>Las PT-1 siguientes, PT(E)-1, en caminos y carreteras de Vialidad.</span></div></div>
-    <div>${ej('TRABAJADORES')}<div>${col('naranjo')}<span>Las demás señales de obra: advertencia e informativas.</span></div></div>
-    <div>${ej('VELOCIDAD MÁXIMA 50')}<div>${col('blanco')}<span>Reglamentarias (velocidad máxima, no adelantar), iguales a las permanentes (Cap. 6.300).</span></div></div>
+    <div><svg class="ico-g" viewBox="-20 -20 40 40" aria-hidden="true">${simbolo({ cod: 'PT-1', __esp: { col: 'naranjoF' } }, 0, 0, 1)}</svg><div>${col('naranjoF')}<span>Las PT-1 siguientes, PT(E)-1, en caminos y carreteras de Vialidad.</span></div></div>
+    <div>${ej('PTF-1b')}<div>${col('naranjo')}<span>Las demás señales de obra (advertencia e informativas): fondo naranja, letras y orla negras.</span></div></div>
+    <div>${ej('VELOCIDAD MÁXIMA 50')}<div>${col('blanco')}<span>Reglamentarias: velocidad máxima, RPO-3 NO ADELANTAR, RR-9 fin de prohibición o restricción.</span></div></div>
+    <div>${ej('RO-6b')}<div>${col('azul')}<span>RO-6a PASO OBLIGADO DERECHA · RO-6b PASO OBLIGADO IZQUIERDA, según el lado del obstáculo.</span></div></div>
   </div>
-  <h3>Medidas <small>6.403.204</small></h3>
-  <p>Zona de advertencia: según la velocidad antes de la obra, hasta la señal de velocidad máxima inclusive. Zona de obras: según la velocidad en la obra. Mínimo: camino 60 km/h (80 × 80 cm); carretera 80 km/h (100 × 100 cm).</p>
-  <table><tr><th>Velocidad (km/h)</th>${vel.map(v => `<th>${v}</th>`).join('')}</tr>
-  <tr><td>Rombo de advertencia, lado</td>${ESPEC.ADV.map(([, m]) => `<td class="n">${m / 10} cm</td>`).join('')}</tr>
-  <tr><td>Reglamentaria circular, diámetro</td>${ESPEC.REG.map(([, m]) => `<td class="n">${m / 10} cm</td>`).join('')}</tr></table>
-  <p class="fuente">Lado y diámetro: texto de las láminas del Cap. 6.302 [VERIFICAR lámina].</p>
+  <h3>Medidas <small>6.403.204 y Anexo 3</small></h3>
+  <p>No hay una medida única: cada señal se dimensiona con su lámina y el factor de escala del Anexo 3 que corresponde a su código y a la velocidad. Zona de advertencia: velocidad antes de la obra, hasta la señal de velocidad máxima inclusive; zona de obras: velocidad en la obra.</p>
+  <table><tr><th>Mínimo para señales de advertencia (6.403.204)</th><th>Velocidad base</th><th>Lado mínimo</th></tr>
+  <tr><td>Camino</td><td class="n">${ESPEC.MIN.camino} km/h</td><td class="n">${ESPEC.MIN_LADO.camino} × ${ESPEC.MIN_LADO.camino} cm</td></tr>
+  <tr><td>Carretera</td><td class="n">${ESPEC.MIN.carretera} km/h</td><td class="n">${ESPEC.MIN_LADO.carretera} × ${ESPEC.MIN_LADO.carretera} cm</td></tr></table>
+  <p class="fuente">Los letreros rectangulares se dimensionan por su mensaje, cantidad de líneas y altura de letra (Anexo 1 y Tabla 6.302.603.A).</p>
   <h3>Retrorreflexión mínima <small>Tabla 6.403.203.A · cd·lx⁻¹·m⁻²</small></h3>
   <table><tr><th>Entrada / observación</th><th>Naranjo</th><th>Blanco</th><th>Amarillo limón fluor.</th><th>Amarillo fluor.</th><th>Naranjo fluor.</th></tr>
   ${ESPEC.RET_ANG.map((a, i) => `<tr><td>${a}</td>${['naranjo', 'blanco', 'limon', 'amarilloF', 'naranjoF'].map(k => `<td class="n">${ESPEC.RET[k][i]}</td>`).join('')}</tr>`).join('')}</table>
