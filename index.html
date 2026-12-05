@@ -623,6 +623,7 @@
 @media screen { .met .det { display: block; margin-top: 10px; font-size: 12px; line-height: 1.45; color: var(--acero2); } }
 @media screen { .error-calc { max-width: 900px; margin: 0 0 22px; padding: 14px 16px; border-radius: var(--r2); background: rgba(255, 77, 94, .1); border: 1px solid rgba(255, 77, 94, .35); color: #ffb3ba; font-size: 14px; } }
 @media screen and (max-width: 1000px) { body[data-e="5"] .pie-paso { position: static; } }
+@media screen { body:not([data-inter="1"]) .solo-inter, body[data-modo="general"] .solo-inter, body:not([data-semobra="1"]) .solo-semobra { display: none !important; } .solo-semobra { margin: 0 0 22px; } }
 </style>
 </head>
 <body>
@@ -650,7 +651,7 @@
       <div class="vitrina" id="vitrina" aria-hidden="true"></div>
     </div>
     <div class="estante">
-      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 05-12-2026, 07:10 p. m.</span></div>
+      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 05-12-2026, 07:41 p. m.</span></div>
       <div class="fila" id="recientes"></div>
       <div class="atajos">
         <button type="button" class="atajo vidrio" onclick="ir('biblio')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><b>Biblioteca de señales</b><span>Color, medida y retrorreflexión</span></button>
@@ -747,6 +748,8 @@
           </div>
           <select id="sentido" class="oculto"><option value="1">km creciente</option><option value="-1">km decreciente</option></select>
         </div>
+        <div class="campos solo-inter"><label class="campo">km del cruce o de los cruces <small>separados con ; · para la PT-1 con flecha en la calle transversal</small><input id="inter" placeholder="3,150; 3,620"></label></div>
+        <label class="campo check solo-semobra"><input id="vehObra" type="checkbox"> Con vehículo de trabajo en el área (esquemas 5.7.3.9 y 5.7.3.10)</label>
         <div class="campo"><span class="lbl">Velocidad durante la obra (km/h)</span><div class="chips" data-for="yy"></div><input id="yy" type="hidden" value="60">
           <div class="error" id="errVel" role="alert"></div></div>
         <div class="error-calc" id="errCalc" role="alert" hidden></div>
@@ -760,7 +763,6 @@
           <label class="campo solo-rural no-doble">Escalón de velocidad intermedio (km/h) <input id="escalon" type="number" min="0" max="110" step="10" placeholder="50 (vacío = sin escalón)"></label>
           <label class="campo solo-rural no-doble check"><input id="paso" type="checkbox"> Señal PASO OBLIGADO al final de la transición</label>
           <label class="campo solo-rural no-doble check"><input id="opuesto" type="checkbox"> Señalizar también el sentido contrario (esquema de berma)</label>
-          <label class="campo solo-puntual">km de intersecciones (separar con ;) <input id="inter" placeholder="3,150; 3,620"></label>
           <label class="campo solo-general">Reiterar PT-1 cada (m, opcional) <input id="reit" type="number" min="0" step="100" placeholder="Vacío = sin reiteración"></label>
         </div></details>
       </div>
@@ -816,7 +818,7 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
   <!-- ===================== BIBLIOTECA, MANUAL Y AJUSTES ===================== -->
   <section class="vista" data-v="biblio"><div class="eti">Biblioteca</div><h2>Señales de obra</h2><p class="bajada">Colores, medidas y retrorreflexión según el MDC Vol. 6, Sección 6.403.</p><div class="hoja-doc vidrio" id="biblioC"></div></section>
   <section class="vista" data-v="manual"><div class="eti">Consulta</div><h2>Tablas del Manual</h2><p class="bajada">Los mismos valores que usa el cálculo, con su página.</p><div class="hoja-doc vidrio" id="manualC"></div></section>
-  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 05-12-2026, 07:10 p. m.</span></p>
+  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 05-12-2026, 07:41 p. m.</span></p>
     <div class="hoja-doc vidrio"><div class="campos">
       <label class="campo">Empresa <input id="empresa" placeholder="Nombre de la empresa"></label>
       <label class="campo">Obra <input id="obra" placeholder="Nombre del contrato"></label>
@@ -1152,8 +1154,8 @@ function calcular(e) {
     const LtL = sinTrans ? 0 : Lt, LsL = sinTrans ? 0 : Ls, tI = u1 - LsL - LtL, sI = u1 - LsL;
     let sA = [], sS = [PT2], sO = null, extras = [], franja = 'pista', lado = 'der';
     if (t === 'unidirDer') {
-      sA = urb ? [TRAB, PTF] : [TRAB, pt1Primero, ITPd, vYY, PT1, { ...PTF, placa: 'A 1 PISTA' }];
-      if (!urb) { sS = [PT2, vXX]; info.push('Esquema 5.7.4.6: las advertencias se repiten en ambos costados de la calzada; a la salida va la ITP de incorporación. La tabla las lista una vez.'); }
+      sA = urb ? [TRAB, PTF] : [TRAB, pt1Primero, PTF, ITPd, vYY, PT1, { ...PTF, placa: 'A 1 PISTA' }];
+      if (!urb) { sS = [PT2, vXX]; info.push('Esquema 5.7.4.6: las advertencias se repiten en ambos costados de la calzada; la tabla las lista una vez. La ITP de incorporación va a la salida, a 30 m del fin de la obra [ubicación: criterio].'); }
       else extras = [[tI, 'inicio'], [sI, 'fin']];
     } else if (t === 'unidirIzq') {
       lado = 'izq'; sA = [TRAB, { ...PTFc, placa: 'UNA PISTA' }, { ...PTFc, placa: 'UNA PISTA' }]; extras = [[tI, 'inicio'], [sI, 'fin']];
@@ -1165,7 +1167,7 @@ function calcular(e) {
       franja = 'centro'; sA = [TRAB, NOAD, PTFc]; sO = [TRAB, NOAD, PTFc]; sS = [PT2, FNOAD]; extras = [[tI, 'inicio']];
       info.push('Centro de la calzada (5.7.5.1): Lt se calcula con el ancho total «a», aunque cada sentido se desplaza la mitad (resultado conservador). [criterio]');
     } else if (t === 'bermaParte') {
-      franja = 'parte'; sA = [TRAB, NOAD, pt1Primero, vYY, SIN]; sO = [TRAB, NOAD, vYY, SIN]; sS = [PT2, vXX, FNOAD];
+      franja = 'parte'; sA = [TRAB, NOAD, pt1Primero, vYY, SIN]; sO = [TRAB, NOAD, pt1Primero, vYY, SIN]; sS = [PT2, vXX, FNOAD];
       info.push('Berma y parte de pista (5.7.4.3): las pistas de ambos sentidos se desplazan y ninguna se cierra. El ancho libre de cada pista lo fija el proyecto. [VERIFICAR]');
     } else if (t === 'acera') {
       franja = 'acera';
@@ -1179,7 +1181,7 @@ function calcular(e) {
     } else if (t === 'intersec' || t === 'esquina') {
       sA = [TRAB, PTF]; extras = [[tI, 'inicio']];
       if (t === 'esquina') { sO = [TRAB, PTFc]; info.push('Trabajo en la esquina (5.7.3.13): cada acceso lleva trabajadores, angostamiento y paso obligado; el ancho libre mínimo es 5,5 m.'); }
-      else { extras.push([sI, 'fin']); info.push('Trabajo junto a la intersección (5.7.3.12): en la calle transversal va la señal de trabajadores con flecha hacia los trabajos. Ingresa el km del cruce en «Intersecciones» (Opciones avanzadas).'); }
+      else { extras.push([sI, 'fin']); info.push('Trabajo junto a la intersección (5.7.3.12): en la calle transversal va la señal de trabajadores con flecha hacia los trabajos. Ingresa el km del cruce en el paso 3.'); }
     } else if (t === 'aceraPaso') {
       franja = 'pasillo'; sA = [TRAB, PTF]; extras = [[tI, 'inicio'], [sI, 'fin']];
       info.push('Paso peatonal por la calzada (5.7.3.2): pasillo de 1 a 1,5 m segregado con barreras peatonales; el ancho «a» debe incluir el pasillo y As. [criterio]');
@@ -1194,6 +1196,8 @@ function calcular(e) {
     const finA = t === 'exterior' ? u1 : tI;
     if (sA.length) { ubicar(sA, finA, dirA, s, finA); salida(sS, u2, dirA, s); }
     extras.forEach(([u, q]) => senales.push({ x: s * u, dir: dirA, signo: s, ...PASOn, nom: `Paso obligado (${q} de la transición), detrás de los conos` }));
+    if (t === 'unidirDer' && !urb) senales.push({ x: s * (u2 + 30), dir: dirA, signo: s, cod: 'ITP (incorporación) [código VERIFICAR]', nom: 'Pistas que se vuelven a abrir (incorporación)', tipo: 'adv', placa: '', fte: 'esquema 5.7.4.6 [ubicación: criterio]' });
+    if (t === 'semaforoObra' && e.vehObra) senales.push({ x: s * (u1 + u2) / 2, dir: dirA, signo: s, cod: 'VEHÍCULO DE TRABAJO', nom: 'Vehículo de trabajo en el área (esquemas 5.7.3.9 y 5.7.3.10)', tipo: 'veh', placa: '', fte: 'Esq. 5.7.3.9 y 5.7.3.10, págs. 5-58 y 5-59' });
     if (t === 'pasoPeatonal') {
       [1, 2].forEach(i => senales.push({ x: s * u1, dir: 'calle transversal', signo: 0, cod: 'CRUCE PEATONAL NO HABILITADO (letrero)', nom: `Letrero con barrera peatonal en la acera ${i} del cruce`, tipo: 'reg', placa: '', fte: esq }));
       senales.push({ x: s * (u2 + D), dir: dirA, signo: s, ...PT2, fte: esq + ' (a D después de la obra)' });
@@ -1207,6 +1211,7 @@ function calcular(e) {
       info.push(`Ubicación de las señales del sentido opuesto: simetría del esquema (${esq}). [VERIFICAR]`);
     }
     const interN = (e.inter || []).filter(isFinite);
+    if (t === 'intersec' && !interN.length) av.push('Esquema 5.7.3.12: escribe el km del cruce en el paso 3 para dibujar la PT-1 con flecha en la calle transversal.');
     if (interN.length && senales.length) {
       const xs = senales.map(g => g.x), a0 = Math.min(...xs), b0 = Math.max(...xs);
       interN.forEach(kk => { if (kk >= a0 && kk <= b0) senales.push({ x: kk, dir: 'calle transversal', signo: 0, cod: 'PT-1 + placa flecha (calle transversal)', nom: `En cada acceso de la calle que cruza en km ${fmtKm(kk)}, con flecha hacia los trabajos`, tipo: 'trans', placa: 'FLECHA', fte: 'pág. 5-12; esq. 5.7.3.12, pág. 5-61' }); });
@@ -1499,7 +1504,7 @@ function agruparEspec(lista) {
 
 function leer() {
   const g = id => document.getElementById(id).value;
-  return { modo: g('modo'), clas: g('clas'), admin: g('admin'), lmod: Number(g('lmod')), reit: Number(g('reit')) || 0,
+  return { modo: g('modo'), clas: g('clas'), admin: g('admin'), vehObra: document.getElementById('vehObra').checked, lmod: Number(g('lmod')), reit: Number(g('reit')) || 0,
     ruta: g('ruta'), tipo: g('tipo'), calzada: g('calzada'), faja: g('faja'), sentido: Number(g('sentido')),
     r1: parseKm(g('r1')), r2: parseKm(g('r2')), w1: parseKm(g('w1')), w2: parseKm(g('w2')),
     xx: Number(g('xx')), yy: Number(g('yy')), a: Number(String(g('a')).replace(',', '.')),
@@ -2836,7 +2841,7 @@ function calcularCortes(e) {
   const casos = casosDe(), BASE = { trabajo: '', faja: 'berma', control: 'banderero', ctlUrb: 'pare' }, cortes = [];
   for (let i = 0; i < CORTES.length; i++) {
     const c = CORTES[i], caso = casos.find(k => k.id === c.caso) || casoActual() || casos[0];
-    const ei = { ...e, ...BASE, ...caso.f, w1: parseKm(c.w1), w2: parseKm(c.w2), sentido: Number(c.sentido) || 1, inter: [] };
+    const ei = { ...e, ...BASE, ...caso.f, w1: parseKm(c.w1), w2: parseKm(c.w2), sentido: Number(c.sentido) || 1, inter: e.inter };
     const r = calcular(ei);
     if (r.error) return { error: `Corte C${i + 1}: ${r.error}` };
     anotarEspec(r, ei);
@@ -3408,6 +3413,8 @@ function exportar(fn) {
 const generarConLamina = generar;
 generar = function () {
   generarConLamina(); organizarSalida(); asistente(); marcarVistas(); marcarCapas(); actualizarEstado();
+  const ids = val('modo') === 'cortes' ? CORTES.map(c => c.caso) : [(casoActual() || {}).id];   // campos que dependen del esquema
+  document.body.dataset.inter = ids.includes('intersec') ? '1' : ''; document.body.dataset.semobra = ids.includes('semaforoObra') ? '1' : '';
   if (ETAPA === 3) sugerirEsquemas();
   if (ETAPA === 4 && !document.getElementById('calcV').hidden) pintarCalculo();
   if (ETAPA === 5) pintarLado();
