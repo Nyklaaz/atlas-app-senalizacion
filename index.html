@@ -607,6 +607,22 @@
   #salida { transform: none !important; padding: 0 !important; } #salida [data-vista] { display: block !important; } #salida .tabs-c { display: none !important; }
   main.app { padding: 0; max-width: none; } .lupa { display: none !important; }
 }
+
+/* ---------- Correcciones de la auditoría (05-12-2026) ---------- */
+@media screen {
+  .tit-e5 { display: none; } body[data-e="5"] .tit-e5 { display: block; animation: sube .6s var(--suave) both; }
+  .tit-e5 h2 { font-size: 40px; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; margin: 8px 0 8px; } .tit-e5 h2::before { display: none; }
+  body[data-e="4"] #salida [data-vista="res"] { display: none !important; }
+  .aviso-campo { display: block; margin: 8px 0 0 !important; color: var(--aviso); font-size: 12px; } .aviso-campo:empty { display: none; }
+  @media (max-width: 1000px) { .tit-e5 h2 { font-size: 30px; } }
+}
+@media print {
+  body.sin-prev #salida .planta .sen[data-capa="prev"], body.sin-reg #salida .planta .sen[data-capa="reg"], body.sin-info #salida .planta .sen[data-capa="info"],
+  body.sin-conos #salida .planta circle.cono, body.sin-cotas #salida .planta g.cota { display: none !important; }
+}
+@media screen { .met .det { display: block; margin-top: 10px; font-size: 12px; line-height: 1.45; color: var(--acero2); } }
+@media screen { .error-calc { max-width: 900px; margin: 0 0 22px; padding: 14px 16px; border-radius: var(--r2); background: rgba(255, 77, 94, .1); border: 1px solid rgba(255, 77, 94, .35); color: #ffb3ba; font-size: 14px; } }
+@media screen and (max-width: 1000px) { body[data-e="5"] .pie-paso { position: static; } }
 </style>
 </head>
 <body>
@@ -634,7 +650,7 @@
       <div class="vitrina" id="vitrina" aria-hidden="true"></div>
     </div>
     <div class="estante">
-      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 05-12-2026, 06:59 p. m.</span></div>
+      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 05-12-2026, 07:10 p. m.</span></div>
       <div class="fila" id="recientes"></div>
       <div class="atajos">
         <button type="button" class="atajo vidrio" onclick="ir('biblio')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><b>Biblioteca de señales</b><span>Color, medida y retrorreflexión</span></button>
@@ -652,6 +668,7 @@
       <button type="button" data-e="1">Intervención</button><button type="button" data-e="2">La vía</button><button type="button" data-e="3">El corte</button>
       <button type="button" data-e="4">Cálculo</button><button type="button" data-e="5">Esquema</button><button type="button" data-e="6">Revisar y exportar</button>
     </div>
+    <div class="tit-e5"><div class="eti">Paso 5</div><h2>Esquema de señalización</h2><p class="bajada">Revisa la lámina: arrastra, acerca y oculta capas. Las distancias y posiciones son las calculadas.</p></div>
     <div class="cuerpo-e">
 
       <!-- Etapa 1: intervención -->
@@ -685,9 +702,10 @@
         <select id="via" class="oculto"><option value="simple">simple</option><option value="unidir">unidir</option><option value="doble">doble</option><option value="nodo">nodo</option></select>
         <div class="campo"><span class="lbl">Velocidad normal de la vía (km/h)</span><div class="chips" data-for="xx"></div><input id="xx" type="hidden" value="100"></div>
         <details class="mas"><summary><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 17H5" /> <path d="M19 7h-9" /> <circle cx="17" cy="17" r="3" /> <circle cx="7" cy="7" r="3" /> </svg></span> Más detalles de la vía <small>ancho, calzada y trazado de Google Earth</small></summary><div class="campos">
-          <label class="campo">Ancho de la pista o franja que se cierra (m) <input id="a" value="3,5"></label>
           <label class="campo">Tipo de calzada del cálculo <small>se ajusta solo al elegir el esquema</small>
             <select id="calzada"><option value="bi">Una calzada, doble sentido</option><option value="uni">Una calzada, un solo sentido</option><option value="doble">Doble calzada: obra en la mediana (5.7.5.2)</option><option value="doble2">Doble calzada: una pista en cada sentido (5.7.5.3)</option></select></label>
+          <label class="campo">Administración de la vía <small>define la fuente de D cuando los manuales difieren</small>
+            <select id="admin"><option value="municipal">Municipal o SERVIU (Cap. 5, CONASET)</option><option value="vialidad">Dirección de Vialidad, MOP (MDC Vol. 6)</option></select></label>
           <label class="campo">Trazado .kml <small>no se guarda</small><input id="kml" type="file" accept=".kml,application/vnd.google-earth.kml+xml"></label>
           <label class="campo">Línea del archivo <select id="kmlLinea"><option value="">Sin trazado</option></select></label>
           <label class="campo">km del primer punto <input id="kmlKm0" value="0,000"></label>
@@ -712,6 +730,7 @@
           <label class="campo solo-puntual">La faena va desde el km… hasta el km
             <span class="fila2"><input id="w1" value="0,200" aria-label="Faena desde km"><input id="w2" value="0,400" aria-label="Faena hasta km"></span></label>
           <label class="campo solo-general">Largo de cada faena (m) <input id="lmod" type="number" value="200" min="10" step="10"></label>
+          <label class="campo"><span id="aLbl">Ancho de la pista o franja que se cierra (m)</span> <input id="a" value="3,5" inputmode="decimal"><small id="aAviso" class="aviso-campo"></small></label>
         </div>
         <div class="solo-cortes">
           <label class="campo">Tramo de la ruta (km), el mismo del contrato
@@ -730,6 +749,7 @@
         </div>
         <div class="campo"><span class="lbl">Velocidad durante la obra (km/h)</span><div class="chips" data-for="yy"></div><input id="yy" type="hidden" value="60">
           <div class="error" id="errVel" role="alert"></div></div>
+        <div class="error-calc" id="errCalc" role="alert" hidden></div>
         <div class="campos">
           <label class="campo solo-flujoh">Vehículos por hora, sumando ambos sentidos <input id="flujoHora" type="number" min="0" placeholder="900"></label>
           <label class="campo solo-flujod">Vehículos por día, sumando ambos sentidos <input id="flujoDia" type="number" min="0" placeholder="600"></label>
@@ -771,10 +791,10 @@
         <div class="eti">Paso 6</div><h2>Revisar y exportar</h2>
         <p class="bajada">Antes de exportar, resuelve lo que la norma marca.</p>
         <div class="formatos">
-          <button type="button" class="formato vidrio" onclick="exportarWord()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><b id="btnWord">Word</b><span>Láminas y tablas, editable</span></button>
-          <button type="button" class="formato vidrio" onclick="guardarPdf()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><b>PDF</b><span>Para enviar o imprimir</span></button>
-          <button type="button" class="formato vidrio" onclick="kmlCinta()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><b>Google Earth</b><span>Señales con coordenadas</span></button>
-          <button type="button" class="formato vidrio" onclick="window.print()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg></span><b>Imprimir</b><span>Carta horizontal</span></button>
+          <button type="button" class="formato vidrio" onclick="exportar(exportarWord)"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><b id="btnWord">Word</b><span>Láminas y tablas, editable</span></button>
+          <button type="button" class="formato vidrio" onclick="exportar(guardarPdf)"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><b>PDF</b><span>Para enviar o imprimir</span></button>
+          <button type="button" class="formato vidrio" onclick="exportar(kmlCinta)"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><b>Google Earth</b><span>Señales con coordenadas</span></button>
+          <button type="button" class="formato vidrio" onclick="exportar(() => window.print())"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /> </svg></span><b>Imprimir</b><span>Carta horizontal</span></button>
           <button type="button" class="formato vidrio" onclick="guardarPlan()"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span><b>Guardar proyecto</b><span>Archivo para abrirlo después</span></button>
         </div>
       </div>
@@ -796,7 +816,7 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
   <!-- ===================== BIBLIOTECA, MANUAL Y AJUSTES ===================== -->
   <section class="vista" data-v="biblio"><div class="eti">Biblioteca</div><h2>Señales de obra</h2><p class="bajada">Colores, medidas y retrorreflexión según el MDC Vol. 6, Sección 6.403.</p><div class="hoja-doc vidrio" id="biblioC"></div></section>
   <section class="vista" data-v="manual"><div class="eti">Consulta</div><h2>Tablas del Manual</h2><p class="bajada">Los mismos valores que usa el cálculo, con su página.</p><div class="hoja-doc vidrio" id="manualC"></div></section>
-  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 05-12-2026, 06:59 p. m.</span></p>
+  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 05-12-2026, 07:10 p. m.</span></p>
     <div class="hoja-doc vidrio"><div class="campos">
       <label class="campo">Empresa <input id="empresa" placeholder="Nombre de la empresa"></label>
       <label class="campo">Obra <input id="obra" placeholder="Nombre del contrato"></label>
@@ -832,7 +852,8 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
 const NORMA = {
   // Tabla 5.2-3, pág. 5-12 (velocidad máxima ANTES de la zona; 40 = "menor o igual a 40")
   D_RURAL: {40:100, 50:150, 60:200, 70:270, 80:350, 90:400, 100:500, 110:550, 120:650},
-  D_URBANA: {40:30, 50:60, 60:150, 70:250, 80:350, 90:500, 100:500},   // 90 km/h: 500 m según Tabla 6.402.202.A del MDC Vol. 6 (el Cap. 5 dice 400 m)
+  D_URBANA: {40:30, 50:60, 60:150, 70:250, 80:350, 90:400, 100:500},   // Tabla 5.2-3 (Cap. 5). A 90 km/h el MDC Vol. 6 (Tabla 6.402.202.A) dice 500 m: ver D_URB90_VIALIDAD
+  D_URB90_VIALIDAD: 500,
   // Tabla 5.3-7 y 5.3-8, pág. 5-34 (velocidad máxima EN la zona)
   LS: {40:20, 50:30, 60:45, 70:70, 80:90, 90:110, 100:130},
   AS: {40:0.5, 50:1.2, 60:1.2, 70:1.2, 80:2.0, 90:2.0, 100:2.0},
@@ -893,18 +914,23 @@ function calcular(e) {
   if ([e.r1, e.r2, e.w1, e.w2, e.xx, e.yy, e.a].some(v => !isFinite(v))) return { error: 'Faltan datos o hay un número mal escrito.' };
   if (largo <= 0) return { error: 'El tramo de trabajo tiene largo cero.' };
   if (e.a <= 0) return { error: 'El ancho a debe ser mayor que cero.' };
-  if (e.yy > e.xx) av.push('YY es mayor que XX: revise las velocidades.');
+  if (e.yy > e.xx) return { error: `La velocidad en la obra (${e.yy} km/h) no puede ser mayor que la velocidad normal de la vía (${e.xx} km/h).` };
   if (urb && !bi && !sinCtl) return { error: 'Vía urbana de un solo sentido: elige «Cierro la pista derecha» o «Cierro la pista izquierda» (esquemas 5.7.3.6 y 5.7.3.14).' };
   if (!urb && e.faja === 'banderero' && !bi && !sinCtl) return { error: 'El esquema con banderero (5.7.4.10) es para calzada bidireccional.' };
   const R1 = Math.min(e.r1, e.r2), R2 = Math.max(e.r1, e.r2);
-  if (W1 < R1 || W2 > R2) av.push('El tramo de trabajo queda fuera del tramo de la ruta indicado.');
+  if (R1 < 0 || W1 < 0) return { error: 'Los km no pueden ser negativos.' };
+  if (W1 < R1 || W2 > R2) return { error: `La faena (km ${fmtKm(W1)} a ${fmtKm(W2)}) queda fuera del tramo del contrato (km ${fmtKm(R1)} a ${fmtKm(R2)}). Corrige los km.` + (Math.max(W2, R2) >= 1e6 ? ' ¿Escribiste metros? Los km se escriben con coma: 1,500 es el km 1,5.' : '') };
 
   // --- D: Tabla 5.2-3
   const tablaD = e.tipo === 'urbana' ? NORMA.D_URBANA : NORMA.D_RURAL;
   const rD = porVelocidad(tablaD, e.xx);
   if (rD.valor === null) return { error: `XX = ${e.xx} km/h no está en la Tabla 5.2-3 para vía ${e.tipo === 'urbana' ? 'urbana' : 'rural'} (pág. 5-12).` };
-  const D = rD.valor;
-  if (urb && rD.fila === 90) info.push('D urbana a 90 km/h: 500 m según la Tabla 6.402.202.A del MDC Vol. 6; la Tabla 5.2-3 del Cap. 5 dice 400 m. Se usa el valor mayor.');
+  let D = rD.valor, dFuente = 'Tabla 5.2-3, pág. 5-12';
+  let ltDet = null;   // detalle de Lt: fórmula, redondeo, tabla y valor elegido
+  if (urb && rD.fila === 90) {
+    if (e.admin === 'vialidad') { D = NORMA.D_URB90_VIALIDAD; dFuente = 'Tabla 6.402.202.A del MDC Vol. 6 (vía de Vialidad)'; }
+    av.push(`D urbana a 90 km/h: el Cap. 5 (Tabla 5.2-3) dice 400 m y el MDC Vol. 6 (Tabla 6.402.202.A) dice 500 m. Se usó ${D} m porque la vía está marcada como ${e.admin === 'vialidad' ? 'de Vialidad (MDC Vol. 6)' : 'municipal o SERVIU (Cap. 5)'}; cámbialo en «Más detalles de la vía» si corresponde. [VERIFICAR]`);
+  }
   if (rD.nota === 'superior') av.push(`XX = ${e.xx} km/h no es fila de la Tabla 5.2-3; se usó la fila ${rD.fila} km/h (más exigente).`);
   if (e.tipo === 'autopista') info.push('Urbana con características de autopista: D se toma de la columna rural (pág. 5-12).');
 
@@ -948,7 +974,7 @@ function calcular(e) {
     else { const n = Math.ceil(cMax / NORMA.CONO_MAX - 1e-9) + 1; conos.push({ tramo: 'Elementos de canalización opcionales entre el vehículo y el área (se trasladan)', largo: cMax, sep: cMax / (n - 1), n, fte: 'pág. 5-36 («es conveniente», no obligatorio); máx. 9 m, pág. 5-25' }); }
     const fueraV = sen.filter(g => g.tipo !== 'veh' && (g.x < R1 || g.x > R2));
     if (fueraV.length) av.push(`${fueraV.length} señal(es) quedan fuera del tramo de la ruta (km ${fmtKm(R1)} a ${fmtKm(R2)}).`);
-    return { D, rD, Ls: 0, As, Lt: 0, ltTxt: 'No aplica: faena móvil o de corta duración', ltFuente: esqM, senales: sen, conos, total: conos.reduce((a, c) => a + c.n, 0),
+    return { dFuente, ltDet, rLs, D, rD, Ls: 0, As, Lt: 0, ltTxt: 'No aplica: faena móvil o de corta duración', ltFuente: esqM, senales: sen, conos, total: conos.reduce((a, c) => a + c.n, 0),
       altura: e.yy <= 60 ? 70 : (e.yy <= 80 ? 80 : 100), lucesTxt: '', av, info, esq: esqM, movil: true, cMin, cMax, recorrido: len, trabajo: t,
       zona: { u1: s0 * (s0 > 0 ? W1 : W2), u2: s0 * (s0 > 0 ? W2 : W1), sIni: s0 * (s0 > 0 ? W1 : W2), tIni: s0 * (s0 > 0 ? W1 : W2), s: s0 }, R1, R2, W1, W2 };
   }
@@ -968,7 +994,7 @@ function calcular(e) {
     info.push('Mediana: sin transición ni área de seguridad longitudinal, porque la obra no ocupa pistas (esquema 5.7.5.2). El ancho «a» se usa como ancho del área de trabajo dentro de la mediana.');
     info.push('El esquema 5.7.5.2 no muestra PT-2 ni señales de salida.');
     info.push(`Ancho de seguridad entre la obra y las pistas: As = ${fmtNum(As)} m (Tabla 5.3-8, pág. 5-34). El esquema no lo acota en la mediana. [VERIFICAR]`);
-    return { D, rD, Ls: 0, As, Lt: 0, ltTxt: 'Sin transición: la obra no ocupa pistas (esquema 5.7.5.2)', ltFuente: esqM, senales, conos, total: n,
+    return { dFuente, ltDet, rLs, D, rD, Ls: 0, As, Lt: 0, ltTxt: 'Sin transición: la obra no ocupa pistas (esquema 5.7.5.2)', ltFuente: esqM, senales, conos, total: n,
       altura: e.yy <= 60 ? 70 : (e.yy <= 80 ? 80 : 100), lucesTxt: '', av, info, esq: esqM, med: true,
       zona: { u1: W1, u2: W2, sIni: W1, tIni: W1, s: 1 }, R1, R2, W1, W2 };
   }
@@ -986,8 +1012,8 @@ function calcular(e) {
     if (V > 60) { ltRaw = f1; ltTxt = `Lt = 0,6 · a · V = 0,6 · ${fmtNum(e.a)} · ${V} = ${fmtNum(f1)} m`; }
     else if (V < 60) { ltRaw = f2; ltTxt = `Lt = 0,8 · a · V²/150 = 0,8 · ${fmtNum(e.a)} · ${V}²/150 = ${fmtNum(f2)} m`; }
     else {
-      ltRaw = Math.max(f1, f2);
-      ltTxt = `V = 60 km/h: se usa el mayor entre 0,6·a·V = ${fmtNum(f1)} m y 0,8·a·V²/150 = ${fmtNum(f2)} m`;
+      ltRaw = f2;
+      ltTxt = `V = 60 km/h: el texto aplica 0,8·a·V²/150 = ${fmtNum(f2)} m (V ≤ 60); la Tabla 5.3-5 trae además una fila de 60 km/h`;
       av.push('En 60 km/h el texto (fórmula V ≤ 60) y la Tabla 5.3-5 (fila 60 con 0,6·a·V) no coinciden (inconsistencia del Manual en 60 km/h); se muestra el valor mayor y el diseño requiere validación. [VERIFICAR]');
     }
     const ltForm = Math.max(NORMA.LT_MIN, ceilTo(ltRaw, 5));
@@ -996,9 +1022,10 @@ function calcular(e) {
     const iA = NORMA.LT_A.findIndex(x => x >= e.a - 1e-9);
     const ltTab = (rT.valor && iA >= 0) ? rT.valor[iA] : null;
     Lt = Math.max(ltForm, ltTab || 0);
+    ltDet = { formula: ltRaw, redondeada: ltForm, tabla: ltTab, filaTabla: rT.fila, colA: iA >= 0 ? NORMA.LT_A[iA] : null, elegido: Lt, criterio: ltTab !== null && ltTab !== ltForm };
     ltTxt += ` → fórmula ${ltForm} m (múltiplo de 5 hacia arriba, mín. 10 m)`;
     if (ltTab !== null) {
-      ltTxt += `; tabla (V ${rT.fila}, a ${fmtNum(NORMA.LT_A[iA])} m) ${ltTab} m → se usa ${Lt} m (el mayor)`;
+      ltTxt += `; tabla (V ${rT.fila}, a ${fmtNum(NORMA.LT_A[iA])} m) ${ltTab} m → se usa ${Lt} m, el mayor [criterio, no exigencia del Manual]`;
       if (ltTab !== ltForm) av.push(`Lt: la fórmula da ${ltForm} m y la Tabla 5.3-${rT.fila > 50 ? 5 : 6} da ${ltTab} m. La norma dice que la tabla muestra los valores de la fórmula, pero no coinciden; se usa el mayor. [VERIFICAR]`);
     } else {
       av.push(`a = ${fmtNum(e.a)} m o V = ${V} km/h quedan fuera de las Tablas 5.3-5/5.3-6; se usa solo la fórmula. [VERIFICAR]`);
@@ -1111,7 +1138,7 @@ function calcular(e) {
     const fuera3 = senales.filter(g => g.x < R1 || g.x > R2);
     if (fuera3.length) av.push(`${fuera3.length} señal(es) quedan fuera del tramo de la ruta (km ${fmtKm(R1)} a ${fmtKm(R2)}).`);
     info.push('Las señales intermedias se reparten en forma pareja dentro de D, con separación ≥ 30 m. El capítulo no da cotas entre ellas (págs. 5-11 y 5-49). [criterio profesional]');
-    return { D, rD, Ls, As, Lt, ltTxt, ltFuente, senales, conos, total: conos.reduce((a, c) => a + c.n, 0), altura: e.yy <= 60 ? 70 : (e.yy <= 80 ? 80 : 100),
+    return { dFuente, ltDet, rLs, D, rD, Ls, As, Lt, ltTxt, ltFuente, senales, conos, total: conos.reduce((a, c) => a + c.n, 0), altura: e.yy <= 60 ? 70 : (e.yy <= 80 ? 80 : 100),
       lucesTxt: fila ? `${fila[2]} luces mínimas por transición (Tabla 5.3-1, pág. 5-24)` : '', av, info, esq: esqF, trabajo: t, fase3: true, ...extra,
       zona: { u1, u2, sIni: u1 - Ls, tIni: tI, s }, R1, R2, W1, W2 };
   }
@@ -1206,7 +1233,7 @@ function calcular(e) {
       conos.push({ tramo: 'Paralelo al eje: Ls + trabajo', largo: Lp, sep: Lp / nP, n: nP, fte: 'máx. 9 m con ancho constante, §5.3.1.6 pág. 5-25' });
       info.push('Cierre de salida de la canalización: el capítulo no lo cuantifica; no está incluido en el total. [VERIFICAR]');
     }
-    return { D, rD, Ls: LsL, As, Lt: LtL, ltTxt: sinTrans ? 'Sin transición: la obra no ocupa pistas' : ltTxt, ltFuente: sinTrans ? esq : ltFuente, senales, conos,
+    return { dFuente, ltDet, rLs, D, rD, Ls: LsL, As, Lt: LtL, ltTxt: sinTrans ? 'Sin transición: la obra no ocupa pistas' : ltTxt, ltFuente: sinTrans ? esq : ltFuente, senales, conos,
       total: conos.reduce((a, c) => a + c.n, 0), altura: e.yy <= 60 ? 70 : (e.yy <= 80 ? 80 : 100), lucesTxt: lucesN, av, info, esq, franja, lado, trabajo: t,
       zona: { u1, u2, sIni: sI, tIni: tI, s }, R1, R2, W1, W2 };
   }
@@ -1233,7 +1260,7 @@ function calcular(e) {
       conos.push({ tramo: `Paralelo sentido ${t}: Ls + trabajo`, largo: Lp, sep: Lp / nP, n: nP, fte: 'máx. 9 m con ancho constante, §5.3.1.6 pág. 5-25' });
     });
     info.push('Cierre de salida de la canalización: el capítulo no lo cuantifica; no está incluido en el total. [VERIFICAR]');
-    return { D, rD, Ls, As, Lt, ltTxt, ltFuente, senales, conos, total: conos.reduce((a, c) => a + c.n, 0),
+    return { dFuente, ltDet, rLs, D, rD, Ls, As, Lt, ltTxt, ltFuente, senales, conos, total: conos.reduce((a, c) => a + c.n, 0),
       altura: e.yy <= 60 ? 70 : (e.yy <= 80 ? 80 : 100), lucesTxt: fila ? `${fila[2]} luces mínimas por transición (Tabla 5.3-1, pág. 5-24)` : '',
       av, info, esq, doble2: true, zona: { u1: W1, u2: W2, sIni: W1 - Ls, tIni: tC, s: 1 }, R1, R2, W1, W2 };
   }
@@ -1376,7 +1403,7 @@ function calcular(e) {
   const altura = e.yy <= 60 ? 70 : (e.yy <= 80 ? 80 : 100);
   info.push('Cierre de salida de la canalización: el capítulo no lo cuantifica; no está incluido en el total. [VERIFICAR]');
 
-  return { D, rD, Ls, As, Lt, ltTxt, ltFuente, senales, conos, total, altura, lucesTxt, av, info, esq,
+  return { dFuente, ltDet, rLs, D, rD, Ls, As, Lt, ltTxt, ltFuente, senales, conos, total, altura, lucesTxt, av, info, esq,
     zona: { u1, u2, sIni, tIni, s }, R1, R2, W1, W2 };
 }
 
@@ -1472,7 +1499,7 @@ function agruparEspec(lista) {
 
 function leer() {
   const g = id => document.getElementById(id).value;
-  return { modo: g('modo'), clas: g('clas'), lmod: Number(g('lmod')), reit: Number(g('reit')) || 0,
+  return { modo: g('modo'), clas: g('clas'), admin: g('admin'), lmod: Number(g('lmod')), reit: Number(g('reit')) || 0,
     ruta: g('ruta'), tipo: g('tipo'), calzada: g('calzada'), faja: g('faja'), sentido: Number(g('sentido')),
     r1: parseKm(g('r1')), r2: parseKm(g('r2')), w1: parseKm(g('w1')), w2: parseKm(g('w2')),
     xx: Number(g('xx')), yy: Number(g('yy')), a: Number(String(g('a')).replace(',', '.')),
@@ -1708,7 +1735,7 @@ function generarBase() {
   }
   h += `<h2 class="${gen ? '' : 'salto'}">${gen ? `Módulo tipo de faena (${e.lmod} m)` : `Resumen – ${esc(e.ruta || 'Ruta sin nombre')} · ${e.tipo === 'rural' ? 'Rural' : 'Urbana'} · trabajo km ${fmtKm(r.W1)} a ${fmtKm(r.W2)} · ${fechaHoy}`}</h2>
   <table><tr><th>Parámetro</th><th>Valor</th><th>Cálculo</th><th>Fuente</th></tr>
-  <tr><td>D (PT-1 a inicio de transición)</td><td class="n">${r.D} m</td><td>XX = ${e.xx} km/h${r.rD.fila !== e.xx && e.xx > 40 ? ` → fila ${r.rD.fila}` : ''}, vía ${e.tipo === 'urbana' ? 'urbana' : 'rural'}</td><td class="fuente">Tabla 5.2-3, pág. 5-12</td></tr>
+  <tr><td>D (PT-1 a inicio de transición)</td><td class="n">${r.D} m</td><td>XX = ${e.xx} km/h${r.rD.fila !== e.xx && e.xx > 40 ? ` → fila ${r.rD.fila}` : ''}, vía ${e.tipo === 'urbana' ? 'urbana' : 'rural'}</td><td class="fuente">${r.dFuente || "Tabla 5.2-3, pág. 5-12"}</td></tr>
   <tr><td>Lt (longitud de transición)</td><td class="n">${fmtNum(r.Lt)} m</td><td>${esc(r.ltTxt)}</td><td class="fuente">${r.ltFuente}</td></tr>
   <tr><td>Ls (longitud de seguridad)</td><td class="n">${r.Ls} m</td><td>YY = ${e.yy} km/h</td><td class="fuente">Tabla 5.3-7, pág. 5-34</td></tr>
   <tr><td>As (ancho de seguridad)</td><td class="n">${fmtNum(r.As)} m</td><td>YY = ${e.yy} km/h</td><td class="fuente">Tabla 5.3-8, pág. 5-34</td></tr>
@@ -2281,7 +2308,7 @@ function armarDocx(e, r, img, pos) {
   }
   b.push(titulo(gen ? `Módulo tipo de faena (${fmtNum(r.W2 - r.W1, 0)} m)` : `Parámetros – trabajo km ${fmtKm(r.W1)} a ${fmtKm(r.W2)}`));
   b.push(wTabla(['Parámetro', 'Valor', 'Cálculo', 'Fuente'], r.movil ? [['C (vehículo de advertencia a área)', `${r.cMin} a ${r.cMax} m`, `XX = ${e.xx} km/h`, 'Tabla 5.3-9, pág. 5-35'], ['Recorrido de la faena', `${fmtNum(r.recorrido, 0)} m`, `km ${fmtKm(r.W1)} a ${fmtKm(r.W2)}`, r.esq]] : [
-    ['D (PT-1 a inicio de transición)', `${r.D} m`, `XX = ${e.xx} km/h, vía ${e.tipo === 'urbana' ? 'urbana' : 'rural'}`, 'Tabla 5.2-3, pág. 5-12'],
+    ['D (PT-1 a inicio de transición)', `${r.D} m`, `XX = ${e.xx} km/h, vía ${e.tipo === 'urbana' ? 'urbana' : 'rural'}`, r.dFuente || 'Tabla 5.2-3, pág. 5-12'],
     ['Lt (longitud de transición)', `${fmtNum(r.Lt)} m`, r.ltTxt, r.ltFuente],
     ['Ls (longitud de seguridad)', `${r.Ls} m`, `YY = ${e.yy} km/h`, 'Tabla 5.3-7, pág. 5-34'],
     ['As (ancho de seguridad)', `${fmtNum(r.As)} m`, `YY = ${e.yy} km/h`, 'Tabla 5.3-8, pág. 5-34']], [3200, 1300, 6500, 3600]));
@@ -2742,7 +2769,7 @@ document.querySelectorAll('.chips[data-for]').forEach(c => {
 document.querySelectorAll('#pista button').forEach(b => b.onclick = () => { const el = document.getElementById('sentido'); el.value = b.dataset.v; el.dispatchEvent(new Event('change', { bubbles: true })); });
 
 // Contrato guardado solo en este equipo (localStorage del navegador)
-const CLAVE_C = 'planSenalizacion.contrato', CAMPOS_C = ['ruta', 'r1', 'r2', 'tipo', 'clas', 'empresa', 'obra', 'rev', 'pagina'];
+const CLAVE_C = 'planSenalizacion.contrato', CAMPOS_C = ['ruta', 'r1', 'r2', 'tipo', 'clas', 'admin', 'empresa', 'obra', 'rev', 'pagina'];
 function guardarContrato() { try { const d = {}; CAMPOS_C.forEach(k => { d[k] = val(k); }); localStorage.setItem(CLAVE_C, JSON.stringify(d)); } catch (err) { /* navegador sin almacenamiento: se sigue sin guardar */ } }
 function cargarContrato() {
   try { const d = JSON.parse(localStorage.getItem(CLAVE_C) || 'null'); if (d) { CAMPOS_C.forEach(k => { if (d[k] != null) document.getElementById(k).value = d[k]; }); return true; } } catch (err) { }
@@ -3137,13 +3164,25 @@ const ORIGEN = { man: ['Manual', 'o-man'], for: ['Fórmula', 'o-for'], usu: ['T�
 const etq = (k, t) => `<span class="origen ${ORIGEN[k][1]}" title="${esc(t || '')}">${ORIGEN[k][0]}</span>`;
 function valoresDe(r, e) {
   const v = [];
-  if (r.movil) v.push(['Distancia C', `${r.cMin}–${r.cMax} m`, 'man', 'Tabla 5.3-9, pág. 5-35']);
+  // Origen honesto: valor de tabla exacto = Manual; fila superior o máximo entre fuentes = Criterio; fuera de tabla = Verificar
+  const filaExacta = (tabla, vel) => tabla[vel] !== undefined;
+  if (r.movil) v.push(['Distancia C', `${r.cMin}–${r.cMax} m`, filaExacta(NORMA.C, e.xx) || e.xx <= 50 ? 'man' : 'cri', 'Tabla 5.3-9, pág. 5-35' + (filaExacta(NORMA.C, e.xx) || e.xx <= 50 ? '' : ` · fila superior (${r.rD ? r.rD.fila : ''} km/h) [criterio]`)]);
   else {
-    v.push(['Distancia D', `${r.D} m`, 'man', 'Tabla 5.2-3, pág. 5-12' + (e.tipo === 'urbana' && r.rD && r.rD.fila === 90 ? ' y Tabla 6.402.202.A' : '')]);
-    v.push(['Transición Lt', r.Lt > 0 ? `${fmtNum(r.Lt)} m` : 'No aplica', r.Lt > 0 ? 'for' : 'man', r.ltTxt + ' · ' + r.ltFuente]);
-    v.push(['Seguridad Ls', r.Ls > 0 ? `${r.Ls} m` : 'No aplica', 'man', 'Tabla 5.3-7, pág. 5-34']);
-    v.push(['Ancho As', `${fmtNum(r.As)} m`, 'man', 'Tabla 5.3-8, pág. 5-34']);
+    const dTabla = e.tipo === 'urbana' ? NORMA.D_URBANA : NORMA.D_RURAL, dExacta = filaExacta(dTabla, e.xx) || e.xx <= 40;
+    const urb90 = e.tipo === 'urbana' && r.rD && r.rD.fila === 90;
+    v.push(['Distancia D', `${r.D} m`, urb90 ? 'ver' : dExacta ? 'man' : 'cri', (r.dFuente || 'Tabla 5.2-3, pág. 5-12') + (dExacta ? '' : ` · ${e.xx} km/h no es fila de la tabla: se usó la fila superior (${r.rD.fila} km/h) [criterio]`) + (urb90 ? ' · el Cap. 5 y el MDC Vol. 6 difieren a 90 km/h' : '')]);
+    const d = r.ltDet;
+    if (r.Lt > 0 && d) {
+      const det = `Fórmula ${fmtNum(d.formula)} m → redondeada a 5 m: ${d.redondeada} m · Tabla 5.3-${d.filaTabla > 50 ? 5 : 6} (V ${d.filaTabla}, a ${fmtNum(d.colA)} m): ${d.tabla === null ? 'sin valor' : d.tabla + ' m'} · se usa ${fmtNum(d.elegido)} m${d.criterio ? ', el mayor [criterio, el Manual no lo indica]' : ''}`;
+      v.push(['Transición Lt', `${fmtNum(r.Lt)} m`, d.criterio ? 'cri' : d.tabla === null ? 'ver' : 'for', det]);
+    } else v.push(['Transición Lt', r.Lt > 0 ? `${fmtNum(r.Lt)} m` : 'No aplica', r.Lt > 0 ? 'for' : 'man', r.ltTxt + ' · ' + r.ltFuente]);
+    const lsK = e.yy < 40 ? 'ver' : filaExacta(NORMA.LS, e.yy) ? 'man' : 'cri';
+    const lsT = e.yy < 40 ? ' · bajo 40 km/h el Manual no da valor: fila de 40 solo como referencia' : lsK === 'cri' ? ` · ${e.yy} km/h no es fila: se usó la superior [criterio]` : '';
+    v.push(['Seguridad Ls', r.Ls > 0 ? `${r.Ls} m` : 'No aplica', r.Ls > 0 ? lsK : 'man', 'Tabla 5.3-7, pág. 5-34' + lsT]);
+    v.push(['Ancho As', `${fmtNum(r.As)} m`, lsK, 'Tabla 5.3-8, pág. 5-34' + lsT]);
   }
+  const aDefecto = !document.getElementById('a').dataset.tocado && /^3[,.]5$/.test(String(document.getElementById('a').value).trim());
+  v.push(['Ancho cerrado a', `${fmtNum(e.a)} m`, aDefecto ? 'ver' : 'usu', aDefecto ? 'Valor por defecto (ancho de una pista): confírmalo en el paso 3' : 'Ingresado en el paso 3']);
   v.push(['Largo de la faena', `${fmtNum(r.W2 - r.W1, 0)} m`, 'usu', 'Ingresado en el paso 3']);
   v.push(['Velocidades', `${e.xx} → ${e.yy} km/h`, 'usu', 'Ingresadas en los pasos 2 y 3']);
   v.push(['Conos', `${r.total}`, 'for', 'Tabla 5.3-1 y separación máxima de 9 m']);
@@ -3157,7 +3196,7 @@ function pintarCalculo() {
   if (!r || !document.querySelector('#salida .lamina')) { box.innerHTML = '<div class="vacio"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg></span><b>Faltan datos</b><span>Completa los pasos anteriores para calcular.</span></div>'; return; }
   const una = (rr, ee, tit) => {
     const v = valoresDe(rr, ee), top = v.slice(0, 4);
-    return `${tit ? `<h3 class="tit-c">${tit}</h3>` : ''}<div class="metricas">${top.map(([n, x, k, f]) => `<div class="met vidrio"><span>${n}</span><b>${x}</b>${etq(k, f)}</div>`).join('')}</div>
+    return `${tit ? `<h3 class="tit-c">${tit}</h3>` : ''}<div class="metricas">${top.map(([n, x, k, f]) => `<div class="met vidrio"><span>${n}</span><b>${x}</b>${etq(k, f)}<small class="det">${esc(f)}</small></div>`).join('')}</div>
       <div class="valores vidrio">${v.slice(4).map(([n, x, k, f]) => `<div class="val"><span>${n}</span><b>${x}</b>${etq(k, f)}<small>${esc(f)}</small></div>`).join('')}</div>`;
   };
   let h = r.cortes ? r.cortes.map(k => una(k.r, k.e, `C${k.n} · km ${fmtKm(k.r.W1)}–${fmtKm(k.r.W2)} · ${esc(k.caso.t)}`)).join('') : una(r, e, '');
@@ -3316,11 +3355,53 @@ document.querySelectorAll('.dock [data-ir]').forEach(b => b.onclick = () => {
 function actualizarEstado() {
   const r = ULTIMO, chip = document.getElementById('chipEst'), hay = !!document.querySelector('#salida .lamina');
   document.getElementById('mCtr').textContent = document.getElementById('cRes').textContent;
-  if (!r || !hay) { chip.className = 'estado vidrio err'; chip.innerHTML = '<span class="punto"></span>Faltan datos'; return; }
+  const err = document.getElementById('errCalc'), li = !hay && document.querySelector('#salida .avisos li');
+  err.hidden = !li; err.textContent = li ? li.textContent : '';
+  if (!r || !hay) { chip.className = 'estado vidrio err'; chip.innerHTML = '<span class="punto"></span>Revisa los datos'; return; }
   const cruces = r.rev ? r.rev.filter(t => !t.ok).length : 0, nav = (r.avKml || []).length + (r.av || []).length;
   chip.className = 'estado vidrio ' + (cruces ? 'err' : nav ? 'adv' : 'ok');
   chip.innerHTML = `<span class="punto"></span>${cruces ? cruces + (cruces === 1 ? ' cruce entre cortes' : ' cruces entre cortes') : nav ? nav + (nav === 1 ? ' aviso' : ' avisos') : 'Sin avisos'}`;
   document.getElementById('pieCtx').textContent = `${val('ruta') || 'Sin nombre'} · ${{ rural: 'rural', urbana: 'urbana', autopista: 'autopista urbana' }[val('tipo')]} · ${val('xx')} → ${val('yy')} km/h`;
+}
+
+// ---------- Ancho cerrado: etiqueta según el esquema y aviso si sigue el valor por defecto ----------
+const inA = document.getElementById('a');
+inA.addEventListener('input', () => { inA.dataset.tocado = '1'; });
+function revisarAncho() {
+  const c = casoActual(), berma = c && /^berma/.test(c.id) && c.id !== 'bermaPista' && c.id !== 'bermaParte';
+  document.getElementById('aLbl').textContent = berma ? 'Ancho de la berma que se cierra (m)' : 'Ancho de la pista o franja que se cierra (m)';
+  const defecto = !inA.dataset.tocado && /^3[,.]5$/.test(inA.value.trim());
+  document.getElementById('aAviso').textContent = defecto ? (berma ? 'Es el ancho de una pista: escribe el ancho real de la berma; cambia Lt y los conos.' : 'Valor por defecto: confirma el ancho real.') : '';
+}
+
+// ---------- Proyecto en curso: se guarda solo, para no perderlo si la app se cierra ----------
+const CLAVE_A = 'planSenalizacion.actual';
+let tAct = null;
+function guardarActual() {
+  clearTimeout(tAct);
+  tAct = setTimeout(() => { try { localStorage.setItem(CLAVE_A, JSON.stringify({ ...datosPlan(), id: PLAN_ID, tocado: !!inA.dataset.tocado })); } catch (err) { } }, 600);
+}
+function recuperarActual() {
+  try {
+    const d = JSON.parse(localStorage.getItem(CLAVE_A) || 'null'); if (!d || d.app !== 'Atlas' || !d.campos) return false;
+    Object.entries(d.campos).forEach(([id, v]) => { const el = document.getElementById(id); if (!el || el.type === 'file') return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
+    if (Array.isArray(d.cortes) && d.cortes.length) { CORTES = d.cortes; firmaC = ''; }
+    if (d.tocado) inA.dataset.tocado = '1';
+    PLAN_ID = d.id || null; return true;
+  } catch (err) { return false; }
+}
+
+// ---------- Antes de exportar: debe haber esquema, y si hay cruces o errores se pide confirmación ----------
+function exportar(fn) {
+  if (!ULTIMO || !document.querySelector('#salida .lamina')) { aviso('Primero completa los datos: no hay un esquema para exportar.', 5000); irEtapa(3); return; }
+  const cruces = ULTIMO.rev ? ULTIMO.rev.filter(t => !t.ok).length : 0;
+  const nv = (ULTIMO.senales || []).filter(sg => /VERIFICAR/.test(sg.cod) || (sg.__esp && sg.__esp.ver)).length;
+  if (cruces && !confirm(`Hay ${cruces} cruce(s) de señales entre cortes sin resolver. ¿Exportar igual?`)) return;
+  if (!cruces && nv && !sessionStorage.getItem('atlasAvisoVerif')) {
+    if (!confirm(`El esquema tiene ${nv} señal(es) con datos por verificar (códigos o medidas). Quedan marcadas en las tablas. ¿Exportar igual?`)) return;
+    try { sessionStorage.setItem('atlasAvisoVerif', '1'); } catch (err) { }
+  }
+  fn();
 }
 
 // ---------- Arranque ----------
@@ -3330,8 +3411,9 @@ generar = function () {
   if (ETAPA === 3) sugerirEsquemas();
   if (ETAPA === 4 && !document.getElementById('calcV').hidden) pintarCalculo();
   if (ETAPA === 5) pintarLado();
-  aplicarVisor(); guardarReciente();
+  revisarAncho(); aplicarVisor(); guardarReciente(); guardarActual();
 };
+recuperarActual();
 pintarInterv();
 generar();
 irEtapa(1);

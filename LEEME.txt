@@ -5,7 +5,7 @@ EN EL COMPUTADOR (Windows)
 1. Descomprime el archivo .zip (clic derecho > «Extraer todo»).
 2. Abre la carpeta y haz doble clic en «Instalar.cmd».
 3. En el escritorio aparece «Atlas - APP Señalización». Funciona sin internet.
-Para actualizar: repite los pasos con el .zip nuevo.
+El acceso directo abre la versión publicada: se actualiza sola. Ábrelo una vez con internet; después funciona sin conexión.
 
 EN EL CELULAR
 Abre el link que te enviaron y elige «Agregar a la pantalla de inicio» (Android: menú ⋮; iPhone: botón Compartir).
