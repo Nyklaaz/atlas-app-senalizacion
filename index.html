@@ -624,6 +624,83 @@
 @media screen { .error-calc { max-width: 900px; margin: 0 0 22px; padding: 14px 16px; border-radius: var(--r2); background: rgba(255, 77, 94, .1); border: 1px solid rgba(255, 77, 94, .35); color: #ffb3ba; font-size: 14px; } }
 @media screen and (max-width: 1000px) { body[data-e="5"] .pie-paso { position: static; } }
 @media screen { body:not([data-inter="1"]) .solo-inter, body[data-modo="general"] .solo-inter, body:not([data-semobra="1"]) .solo-semobra { display: none !important; } .solo-semobra { margin: 0 0 22px; } }
+
+/* ===================================================================================
+   Registro en terreno: señalización pedida por la inspección (fuera del Cap. 5).
+   Vista propia, fuera del formulario del cálculo. No cambia estilos existentes.
+   =================================================================================== */
+@media screen {
+  .app-t { min-height: 100vh; padding: 96px 32px 150px; max-width: 1320px; margin: 0 auto; }
+  body:not([data-v="terreno"]) .app-t { display: none; }
+  body[data-v="terreno"] #f { display: none; }
+  .t-hoja { display: none; }
+  .t-col { display: grid; gap: 18px; max-width: 1080px; }
+  .t-bloque h3 small { color: var(--acero2); font-size: 12px; font-weight: 400; margin-left: 8px; }
+  .t-bloque .campos { max-width: none; }
+  textarea { width: 100%; margin-top: 10px; padding: 12px 14px; border-radius: var(--r1); background: rgba(255, 255, 255, .04); border: 1px solid var(--filo); color: var(--blanco); font: 16px/1.4 var(--f); resize: vertical; box-sizing: border-box; }
+  textarea:focus { outline: none; border-color: rgba(63, 208, 230, .6); background-color: rgba(63, 208, 230, .06); box-shadow: 0 0 0 4px rgba(63, 208, 230, .12); }
+  .t-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .t-foto:empty { display: none; } .t-foto { margin-top: 14px; display: flex; gap: 12px; align-items: flex-start; }
+  .t-foto img { max-width: 260px; max-height: 180px; border-radius: var(--r1); border: 1px solid var(--filo); }
+  .t-paleta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .t-paleta .b { height: 40px; padding: 0 12px; gap: 6px; font-size: 14px; } .t-paleta .b .ic { width: 16px; height: 16px; }
+  .t-otra { display: inline-flex; gap: 8px; align-items: center; flex: 1 1 280px; } .t-otra select { height: 40px; font-size: 14px; }
+  .t-planta { border-radius: var(--r2); overflow: hidden; background: #fff; touch-action: none; }
+  .t-planta svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+  .t-planta .t-it { cursor: grab; } .t-planta .t-it:active { cursor: grabbing; }
+  .t-planta .t-it.sel > .t-hit { stroke: var(--electrico); stroke-width: 2; stroke-dasharray: 4 3; }
+  .t-dim { margin-top: 16px; margin-bottom: 0; }
+  .t-tabla table td { padding: 6px 6px; vertical-align: middle; } .t-tabla table td:first-child { color: var(--blanco); }
+  .t-tabla input, .t-tabla select { height: 40px; font-size: 14px; padding: 0 10px; }
+  .t-tabla select { background-position: calc(100% - 16px) 17px, calc(100% - 11px) 17px; padding-right: 26px; }
+  .t-tabla .n input { width: 76px; text-align: right; }
+  .t-tabla select[data-k="pos"] { min-width: 180px; } .t-tabla select[data-k="lado"] { min-width: 120px; }
+  .t-tabla .x { width: 40px; height: 40px; padding: 0; border-radius: var(--r1); border: 1px solid var(--filo); background: transparent; color: var(--acero); cursor: pointer; display: grid; place-items: center; }
+  .t-tabla .x:hover { color: var(--peligro); border-color: rgba(255, 77, 94, .5); } .t-tabla .x .ic { width: 16px; height: 16px; }
+  .t-tabla .t-ico { width: 34px; height: 34px; flex: none; background: #eef1f5; border-radius: 8px; padding: 2px; }
+  .t-tabla .t-el { display: flex; gap: 10px; align-items: center; min-width: 220px; }
+  .t-vacio { color: var(--acero); font-size: 14px; }
+  .t-ok { color: #7fe0a8; } .t-mal { color: #ff8a95; } .t-adv { color: var(--aviso); }
+  .t-sello { margin: 0 0 18px; padding: 14px 16px; border-radius: var(--r2); border: 1px dashed var(--filo2); color: var(--acero); font-size: 14px; }
+  .t-sello b { color: var(--blanco); font-weight: 500; }
+  .t-formatos { grid-template-columns: repeat(4, 1fr); margin-bottom: 8px; }
+  .t-lista { display: grid; gap: 8px; } .t-lista:empty::before { content: "Aún no hay registros guardados."; color: var(--acero); font-size: 14px; }
+  .t-reg { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r2); background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .06); }
+  .t-reg > button:first-child { flex: 1; text-align: left; background: none; border: 0; color: var(--blanco); font: inherit; cursor: pointer; padding: 0; }
+  .t-reg span { display: block; color: var(--acero); font-size: 13px; }
+  .t-reg .x { width: 36px; height: 36px; border-radius: var(--r1); border: 1px solid var(--filo); background: transparent; color: var(--acero); cursor: pointer; display: grid; place-items: center; }
+  .t-reg .x .ic { width: 16px; height: 16px; } .t-reg .x:hover { color: var(--peligro); }
+  @media (max-width: 1000px) {
+    .app-t { padding: 84px 16px 140px; }
+    .t-formatos { grid-template-columns: 1fr 1fr; }
+    .t-col .campos { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 400px) { .dock button { width: 40px; } }
+}
+
+/* Hoja imprimible del registro (PDF) */
+.t-hoja { font-family: Arial, Helvetica, sans-serif; }
+.t-hoja .t-mem { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+.t-hoja .t-mem td { border: 1.5px solid #111; padding: 6px 8px; vertical-align: middle; }
+.t-hoja .t-mem .t-mt { text-align: center; } .t-hoja .t-mem .t-mt b { font-size: 17px; display: block; }
+.t-hoja .t-mem img { max-width: 140px; max-height: 60px; }
+.t-hoja .t-barra { background: #111; color: #fff; font-weight: bold; font-size: 11px; padding: 4px 8px; margin: 6px 0; }
+.t-hoja .t-sel { background: #fff2cc; border: 1px solid #b38f00; color: #111; font-size: 11px; padding: 5px 8px; margin: 6px 0; }
+.t-hoja svg { width: 100%; height: auto; display: block; }
+.t-hoja table.t-dat { width: 100%; border-collapse: collapse; font-size: 10.5px; margin: 6px 0; }
+.t-hoja table.t-dat th, .t-hoja table.t-dat td { border: 1px solid #999; padding: 3px 6px; text-align: left; color: #111; }
+.t-hoja table.t-dat th { background: #e8e8e8; }
+.t-hoja .t-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.t-hoja .t-fot { max-width: 48%; max-height: 260px; margin-top: 6px; }
+.t-hoja p { font-size: 9.5px; color: #444; margin: 4px 0; }
+@media print {
+  body.imp-terreno #f { display: none !important; }
+  body.imp-terreno .app-t { display: block !important; padding: 0; max-width: none; }
+  body.imp-terreno .vista[data-v="terreno"] { display: block !important; }
+  body.imp-terreno .vista[data-v="terreno"] > .no-print { display: none !important; }
+  body.imp-terreno .t-hoja { display: block !important; border-radius: 0; margin: 0; }
+  body:not(.imp-terreno) .app-t { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -651,7 +728,7 @@
       <div class="vitrina" id="vitrina" aria-hidden="true"></div>
     </div>
     <div class="estante">
-      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 05-12-2026, 07:41 p. m.</span></div>
+      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 09-12-2026, 03:23 p. m.</span></div>
       <div class="fila" id="recientes"></div>
       <div class="atajos">
         <button type="button" class="atajo vidrio" onclick="ir('biblio')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><b>Biblioteca de señales</b><span>Color, medida y retrorreflexión</span></button>
@@ -818,7 +895,7 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
   <!-- ===================== BIBLIOTECA, MANUAL Y AJUSTES ===================== -->
   <section class="vista" data-v="biblio"><div class="eti">Biblioteca</div><h2>Señales de obra</h2><p class="bajada">Colores, medidas y retrorreflexión según el MDC Vol. 6, Sección 6.403.</p><div class="hoja-doc vidrio" id="biblioC"></div></section>
   <section class="vista" data-v="manual"><div class="eti">Consulta</div><h2>Tablas del Manual</h2><p class="bajada">Los mismos valores que usa el cálculo, con su página.</p><div class="hoja-doc vidrio" id="manualC"></div></section>
-  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 05-12-2026, 07:41 p. m.</span></p>
+  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 09-12-2026, 03:23 p. m.</span></p>
     <div class="hoja-doc vidrio"><div class="campos">
       <label class="campo">Empresa <input id="empresa" placeholder="Nombre de la empresa"></label>
       <label class="campo">Obra <input id="obra" placeholder="Nombre del contrato"></label>
@@ -833,6 +910,88 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
 </main>
 <span id="res1" hidden></span><span id="res2" hidden></span><span id="res3" hidden></span><span id="res4" hidden></span>
 </form>
+
+<!-- ===================== REGISTRO EN TERRENO (fuera del formulario del cálculo: no lo toca) ===================== -->
+<div class="app-t">
+  <section class="vista" data-v="terreno">
+    <div class="no-print">
+      <div class="eti">Registro en terreno</div><h2>Señalización pedida por la inspección</h2>
+      <p class="bajada">Registra lo que el inspector pidió instalar aunque no siga un esquema del Capítulo 5. Queda constancia de quién lo pidió, cuándo y qué se instaló.</p>
+      <div class="t-col">
+        <div class="hoja-doc vidrio t-bloque">
+          <h3>1 · Instrucción recibida</h3>
+          <div class="campos">
+            <label class="campo">Inspector <input data-t="inspector" placeholder="Nombre y apellido"></label>
+            <label class="campo">Cargo <input data-t="cargo" placeholder="Inspector fiscal, ITO…"></label>
+            <label class="campo">Institución <select data-t="inst"><option>Dirección de Vialidad (MOP)</option><option>SEREMI de Transportes</option><option>Municipalidad</option><option>SERVIU</option><option>Mandante / ITO</option><option>Carabineros</option><option>Otra</option></select></label>
+            <label class="campo">Lugar <small>ruta, km o calle</small><input data-t="lugar" placeholder="Ruta 68, km 24,300"></label>
+            <label class="campo">Fecha <input data-t="fecha" type="date"></label>
+            <label class="campo">Hora <input data-t="hora" type="time"></label>
+            <label class="campo ancho">Lo que pidió <small>en sus palabras</small><textarea data-t="pedido" rows="2" placeholder="Un «hombres trabajando» y dos conos"></textarea></label>
+            <label class="campo ancho">Observaciones <small>opcional</small><textarea data-t="obs" rows="2" placeholder="Motivo, duración de la faena, condiciones del lugar…"></textarea></label>
+          </div>
+          <div class="acciones t-acc">
+            <button type="button" class="b" id="tFotoB"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /> </svg></span><span>Agregar foto</span></button>
+            <button type="button" class="b" id="tGps"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>Usar GPS</span></button>
+            <input type="file" id="tFoto" accept="image/*" hidden>
+          </div>
+          <div class="t-foto" id="tFotoV"></div>
+        </div>
+
+        <div class="hoja-doc vidrio t-bloque">
+          <h3>2 · Planta libre <small>arrastra cada elemento; el tránsito va de izquierda a derecha</small></h3>
+          <div class="t-paleta">
+            <button type="button" class="b fant" data-add="PT-1"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>PT-1</span></button>
+            <button type="button" class="b fant" data-add="CONO"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Cono</span></button>
+            <button type="button" class="b fant" data-add="BARRERA"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Barrera</span></button>
+            <button type="button" class="b fant" data-add="BANDERERO"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Banderero</span></button>
+            <span class="t-otra"><select id="tCat" aria-label="Otro elemento"></select><button type="button" class="b" id="tAdd"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Agregar</span></button></span>
+          </div>
+          <div class="t-planta" id="tPlanta"></div>
+          <div class="campos t-dim">
+            <label class="campo">Largo del trabajo (m) <input data-t="largo" type="number" min="1" step="1" value="20"></label>
+          </div>
+        </div>
+
+        <div class="hoja-doc vidrio t-bloque">
+          <h3>3 · Elementos instalados</h3>
+          <div class="t-tabla" id="tTabla"></div>
+        </div>
+
+        <div class="hoja-doc vidrio t-bloque">
+          <h3>4 · Comparación con el Capítulo 5 <small>opcional</small></h3>
+          <label class="campo check"><input type="checkbox" data-t="comp"> Comparar lo instalado con un esquema del Manual</label>
+          <div id="tCompC" hidden>
+            <div class="campos">
+              <label class="campo">Entorno <select data-t="cTipo"><option value="rural">Rural</option><option value="urbana">Urbana</option><option value="autopista">Autopista urbana</option></select></label>
+              <label class="campo">Tipo de calzada <select data-t="cVia"><option value="simple">Una calzada, una pista por sentido</option><option value="unidir">Una calzada de un solo sentido</option><option value="doble">Doble calzada con mediana</option><option value="nodo">Intersección o semáforo (urbana)</option></select></label>
+              <label class="campo ancho">Esquema de referencia <select data-t="cCaso"></select></label>
+              <label class="campo">Velocidad normal de la vía (km/h) <select data-t="cXx"></select></label>
+              <label class="campo">Velocidad durante la obra (km/h) <select data-t="cYy"></select></label>
+              <label class="campo">Ancho cerrado (m) <input data-t="cA" value="3,5" inputmode="decimal"></label>
+            </div>
+            <div id="tComp"></div>
+          </div>
+        </div>
+
+        <div class="hoja-doc vidrio t-bloque">
+          <h3>5 · Exportar y guardar</h3>
+          <div class="t-sello" id="tSello"></div>
+          <div class="formatos t-formatos">
+            <button type="button" class="formato vidrio" id="tWord"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><b>Word</b><span>Registro editable</span></button>
+            <button type="button" class="formato vidrio" id="tPdf"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><b>PDF</b><span>Para enviar o imprimir</span></button>
+            <button type="button" class="formato vidrio" id="tGuardar"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /> </svg></span><b>Guardar</b><span>En este equipo</span></button>
+            <button type="button" class="formato vidrio" id="tNuevo"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><b>Nuevo registro</b><span>Empieza en blanco</span></button>
+          </div>
+          <h3>Registros guardados</h3>
+          <div class="t-lista" id="tLista"></div>
+        </div>
+      </div>
+    </div>
+    <div class="lamina t-hoja" id="tHoja"></div>
+  </section>
+</div>
+
 <input type="file" id="abrirPlan" accept=".json,application/json" hidden>
 
 <nav class="dock vidrio no-print" aria-label="Navegación">
@@ -840,6 +999,7 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
   <button type="button" data-ir="nuevo" aria-label="Nuevo corte"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span class="tt">Nuevo corte</span></button>
   <button type="button" data-ir="esquema" aria-label="Esquema"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><span class="tt">Esquema</span></button>
   <button type="button" data-ir="exportar" aria-label="Revisar y exportar"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v13" /> <path d="m16 6-4-4-4 4" /> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /> </svg></span><span class="tt">Revisar y exportar</span></button>
+  <button type="button" data-ir="terreno" aria-label="Registro en terreno"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="m9 14 2 2 4-4" /> </svg></span><span class="tt">Registro en terreno</span></button>
   <span class="sep"></span>
   <button type="button" data-ir="biblio" aria-label="Biblioteca de señales"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><span class="tt">Biblioteca</span></button>
   <button type="button" data-ir="manual" aria-label="Manual"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> </svg></span><span class="tt">Manual</span></button>
@@ -3425,6 +3585,384 @@ pintarInterv();
 generar();
 irEtapa(1);
 ir('inicio');
+
+// ===================================================================================
+// Registro en terreno: señalización que pide la inspección aunque no siga un esquema
+// del Cap. 5. Queda constancia de quién la pidió y qué se instaló. Usa el motor de
+// cálculo solo para la comparación opcional; no lo modifica ni toca el formulario #f.
+// ===================================================================================
+const T_CAT = [
+  ['PT-1', 'PT-1 Trabajadores'], ['PT-2 + placa FIN TRABAJOS', 'PT-2 Fin de trabajos'], ['PT-3', 'PT-3 Banderero adelante'],
+  ['PTF-1b', 'PTF-1b'], ['PTF-1c', 'PTF-1c'],
+  ...[30, 40, 50, 60, 70, 80].map(v => [`VELOCIDAD MÁXIMA ${v}`, `Velocidad máxima ${v}`]),
+  ['RPO-3 NO ADELANTAR', 'RPO-3 No adelantar'], ['RR-9 FIN PROHIBICIÓN O RESTRICCIÓN', 'RR-9 Fin de restricción'],
+  ['RO-6a PASO OBLIGADO DERECHA', 'RO-6a Paso obligado derecha'], ['RO-6b PASO OBLIGADO IZQUIERDA', 'RO-6b Paso obligado izquierda'],
+  ['RO-4 PREFERENCIA AL SENTIDO CONTRARIO', 'RO-4 Preferencia al sentido contrario'], ['PO-11 PROXIMIDAD DE SEMÁFORO', 'PO-11 Proximidad de semáforo'],
+  ['DESVÍO (ITD-2)', 'Desvío (ITD-2)'], ['FLECHA LUMINOSA', 'Flecha luminosa'], ['DELINEADORES DIRECCIONALES + FLECHA', 'Delineadores direccionales'],
+  ['CONO', 'Cono'], ['BARRERA', 'Barrera'], ['BANDERERO', 'Banderero'], ['SEMÁFORO', 'Semáforo'], ['VEHÍCULO DE TRABAJO', 'Vehículo de trabajo'],
+  ['OTRA', 'Otra (escribir)']];
+const T_NOM = Object.fromEntries(T_CAT);
+const T_LADO = { der: 'Costado derecho', izq: 'Costado izquierdo', calzada: 'En la calzada' };
+const T_POS = { antes: 'antes del trabajo', en: 'dentro del trabajo', despues: 'después del trabajo' };
+const CLAVE_TA = 'planSenalizacion.terreno.actual', CLAVE_TL = 'planSenalizacion.terreno.lista';
+
+const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const horaAhora = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const regNuevo = () => ({ id: 't' + Date.now(), inspector: '', cargo: '', inst: 'Dirección de Vialidad (MOP)', lugar: '', fecha: hoyISO(), hora: horaAhora(), pedido: '', obs: '',
+  largo: 20, foto: '', gps: null, items: [], comp: false, cTipo: 'rural', cVia: 'simple', cCaso: '', cXx: '60', cYy: '40', cA: '3,5' });
+let REG = (() => { try { const d = JSON.parse(localStorage.getItem(CLAVE_TA) || 'null'); if (d && d.id) return { ...regNuevo(), ...d }; } catch (err) { } return regNuevo(); })();
+
+const tBox = document.querySelector('.vista[data-v="terreno"]');
+const tQ = s => tBox.querySelector(s);
+const fechaTxt = r => (r.fecha ? r.fecha.split('-').reverse().join('-') : '—') + (r.hora ? ' ' + r.hora : '');
+const largoT = () => Math.max(1, Number(REG.largo) || 1);
+
+// ---------- Guardado (solo en este equipo) ----------
+let tGuardaT = null;
+function tGuardarActual() { clearTimeout(tGuardaT); tGuardaT = setTimeout(() => { try { localStorage.setItem(CLAVE_TA, JSON.stringify(REG)); } catch (err) { } }, 400); }
+const tLeerLista = () => { try { return JSON.parse(localStorage.getItem(CLAVE_TL) || '[]'); } catch (err) { return []; } };
+const tTieneDatos = r => !!(r.inspector || r.pedido || r.items.length);
+function tGuardarEnLista(silencio) {
+  if (!tTieneDatos(REG)) { if (!silencio) aviso('El registro está vacío: completa la instrucción o agrega elementos.', 4000); return false; }
+  const lista = tLeerLista().filter(x => x.id !== REG.id); lista.unshift({ ...REG, guardado: Date.now() });
+  try { localStorage.setItem(CLAVE_TL, JSON.stringify(lista.slice(0, 30))); }
+  catch (err) {   // sin espacio: se guarda sin la foto
+    try { lista[0] = { ...lista[0], foto: '' }; localStorage.setItem(CLAVE_TL, JSON.stringify(lista.slice(0, 30))); if (!silencio) aviso('Guardado sin la foto: no hay espacio en el equipo.', 5000); }
+    catch (err2) { if (!silencio) aviso('No se pudo guardar: no hay espacio en el equipo.', 5000); return false; }
+  }
+  tPintarLista(); return true;
+}
+function tPintarLista() {
+  const lista = tLeerLista();
+  tQ('#tLista').innerHTML = lista.map((x, i) => `<div class="t-reg"><button type="button" data-abrir="${i}"><b>${esc(x.lugar || 'Sin lugar')} · ${esc(fechaTxt(x))}</b><span>${esc(x.inspector || 'Sin inspector')} · ${esc(x.inst || '')} · ${x.items.length} elemento(s)</span></button><button type="button" class="x" data-borrar="${i}" aria-label="Borrar registro"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /> </svg></span></button></div>`).join('');
+}
+
+// ---------- Campos de la ficha ----------
+function tCasos() { return (CAT[REG.cVia] || CAT.simple)[REG.cTipo === 'urbana' ? 'urbana' : 'rural'] || CAT.simple.rural; }
+function tLlenarCampos() {
+  const vels = [30, 40, 50, 60, 70, 80, 90, 100, 110, 120].map(v => `<option value="${v}">${v}</option>`).join('');
+  tQ('[data-t="cXx"]').innerHTML = vels; tQ('[data-t="cYy"]').innerHTML = vels;
+  tLlenarCasos();
+  tBox.querySelectorAll('[data-t]').forEach(el => { const v = REG[el.dataset.t]; if (el.type === 'checkbox') el.checked = !!v; else el.value = v == null ? '' : v; });
+  tQ('#tCompC').hidden = !REG.comp;
+  tQ('#tCat').innerHTML = T_CAT.map(([c, n]) => `<option value="${esc(c)}">${esc(n)}</option>`).join('');
+  tPintarFoto();
+}
+function tLlenarCasos() {
+  const casos = tCasos();
+  if (!casos.some(c => c.id === REG.cCaso)) REG.cCaso = casos[0].id;
+  tQ('[data-t="cCaso"]').innerHTML = casos.map(c => `<option value="${c.id}">${esc(c.t)} (${esc(c.n)})</option>`).join('');
+  tQ('[data-t="cCaso"]').value = REG.cCaso;
+}
+const tCampo = ev => {
+  const el = ev.target.closest('[data-t]'); if (!el) return;
+  const k = el.dataset.t; REG[k] = el.type === 'checkbox' ? el.checked : el.value;
+  if (k === 'cTipo' || k === 'cVia') tLlenarCasos();
+  if (k === 'comp') tQ('#tCompC').hidden = !REG.comp;
+  if (k === 'largo') tPintarPlanta();
+  tPintarComp(); tPintarSello(); tGuardarActual();
+};
+tBox.addEventListener('input', tCampo); tBox.addEventListener('change', tCampo);
+
+// ---------- Foto y GPS ----------
+tQ('#tFotoB').onclick = () => tQ('#tFoto').click();
+tQ('#tFoto').addEventListener('change', ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {   // se reduce a 1200 px para que quepa en el equipo
+    const im = new Image();
+    im.onload = () => {
+      const W = Math.min(1200, im.naturalWidth), H = Math.round(W * im.naturalHeight / im.naturalWidth), c = document.createElement('canvas');
+      c.width = W; c.height = H; c.getContext('2d').drawImage(im, 0, 0, W, H);
+      REG.foto = c.toDataURL('image/jpeg', .78); tPintarFoto(); tGuardarActual();
+    };
+    im.onerror = () => aviso('No se pudo leer la foto.', 4000);
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(f); ev.target.value = '';
+});
+function tPintarFoto() {
+  tQ('#tFotoV').innerHTML = (REG.foto ? `<img src="${REG.foto}" alt="Foto del lugar"><button type="button" class="b fant" id="tFotoX"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /> </svg></span><span>Quitar foto</span></button>` : '')
+    + (REG.gps ? `<span class="fuente">GPS: ${REG.gps[0].toFixed(6)}, ${REG.gps[1].toFixed(6)}</span>` : '');
+  const x = tQ('#tFotoX'); if (x) x.onclick = () => { REG.foto = ''; tPintarFoto(); tGuardarActual(); };
+}
+tQ('#tGps').onclick = () => {
+  if (!navigator.geolocation) { aviso('Este equipo no da la ubicación.', 4000); return; }
+  aviso('Buscando la ubicación…', 3000);
+  navigator.geolocation.getCurrentPosition(p => { REG.gps = [p.coords.latitude, p.coords.longitude]; tPintarFoto(); tPintarSello(); tGuardarActual(); aviso('Ubicación agregada.', 3000); },
+    () => aviso('No se pudo obtener la ubicación (permiso denegado o sin señal).', 5000), { enableHighAccuracy: true, timeout: 15000 });
+};
+
+// ---------- Elementos ----------
+function tAgregar(cod) {
+  const cono = cod === 'CONO' || cod === 'BARRERA', lado = cono ? 'calzada' : 'der';
+  let dist = cono ? 5 : 30;   // posición inicial libre: no encima de otro elemento del mismo lado
+  while (REG.items.some(it => it.lado === lado && it.pos === 'antes' && Math.abs((Number(it.dist) || 0) - dist) < (cono ? 8 : 15))) dist += cono ? 10 : 20;
+  REG.items.push({ cod, txt: '', cant: cod === 'CONO' ? 2 : 1, sep: cod === 'CONO' ? 5 : 0, pos: 'antes', dist, lado });
+  T_SEL = REG.items.length - 1; tPintarTodo(); tGuardarActual();
+}
+tBox.querySelectorAll('[data-add]').forEach(b => b.onclick = () => tAgregar(b.dataset.add));
+tQ('#tAdd').onclick = () => tAgregar(tQ('#tCat').value);
+
+const tNombre = it => it.cod === 'OTRA' ? (it.txt || 'Otra señal') : T_NOM[it.cod] || it.cod;
+const tCorto = it => it.cod === 'OTRA' ? (it.txt || 'OTRA').slice(0, 14) : it.cod === 'CONO' ? 'CONO' : corto({ cod: it.cod });
+const tPosTxt = it => `${fmtNum(Number(it.dist) || 0, 1)} m ${T_POS[it.pos]}`;
+// Posición en metros respecto del inicio del trabajo (negativa = antes)
+const tU = it => { const d = Number(it.dist) || 0; return it.pos === 'antes' ? -d : it.pos === 'en' ? d : largoT() + d; };
+
+function tSim(it, x, y, s) {
+  if (it.cod === 'CONO') return `<g transform="translate(${x},${y}) scale(${s})"><path d="M0 -11 L7 9 L-7 9 Z" fill="${COL.naranjo}" stroke="${COL.negro}" stroke-width=".8"/><path d="M-3.2 -1 L3.2 -1 L4.4 2.5 L-4.4 2.5 Z" fill="#fff"/><rect x="-9" y="9" width="18" height="2.5" fill="${COL.negro}"/></g>`;
+  if (it.cod === 'OTRA') return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-16" y="-11" width="32" height="22" rx="2" fill="#fff" stroke="${COL.negro}" stroke-width="1.2"/><text y="3" font-size="6" text-anchor="middle" font-family="Arial" font-weight="bold">${esc((it.txt || 'OTRA').slice(0, 9).toUpperCase())}</text></g>`;
+  return simbolo({ cod: it.cod }, x, y, s);
+}
+
+// ---------- Planta libre (dibujo técnico sobre fondo blanco) ----------
+let T_SEL = -1, T_ESC = null;
+const T_Y = { izq: 72, calzada: 182, der: 250 }, T_H = 340;
+function tEscala() {
+  const us = []; REG.items.forEach(it => { const u = tU(it); us.push(u); if (it.cant > 1 && it.sep > 0) us.push(u + (it.cant - 1) * it.sep); });
+  const L = largoT(), a = Math.min(-20, ...us) - 12, b = Math.max(L + 15, ...us) + 12;
+  return { a, b };
+}
+function tPintarPlanta() {
+  const box = tQ('#tPlanta'), W = Math.max(560, Math.min(1100, box.clientWidth || 1000)), L = largoT();
+  const sc = T_ESC || tEscala(), m0 = 40, m1 = W - 40, px = u => m0 + (u - sc.a) / (sc.b - sc.a) * (m1 - m0);
+  const s = W < 760 ? 1.25 : 1.4, fs = W < 760 ? 12 : 12.5;
+  let h = `<svg viewBox="0 0 ${W} ${T_H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Planta de la señalización instalada">`
+    + `<rect width="${W}" height="${T_H}" fill="#fff"/>`
+    + `<rect x="0" y="110" width="${W}" height="8" fill="${COL.berma}"/><rect x="0" y="118" width="${W}" height="84" fill="${COL.calzada}"/><rect x="0" y="202" width="${W}" height="8" fill="${COL.berma}"/>`
+    + `<line x1="0" y1="160" x2="${W}" y2="160" stroke="#fff" stroke-width="2" stroke-dasharray="16 12"/>`
+    + `<line x1="0" y1="118" x2="${W}" y2="118" stroke="#fff" stroke-width="1.5"/><line x1="0" y1="202" x2="${W}" y2="202" stroke="#fff" stroke-width="1.5"/>`
+    + `<text x="12" y="145" font-size="12" fill="#fff">← sentido contrario</text><text x="12" y="190" font-size="12" fill="#fff">sentido del tránsito →</text>`;
+  const x0 = px(0), x1 = px(L);
+  h += `<defs><pattern id="tRay" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fbe3e3"/><line x1="0" y1="0" x2="0" y2="8" stroke="${COL.rojo}" stroke-width="2"/></pattern></defs>`
+    + `<rect x="${x0}" y="164" width="${Math.max(6, x1 - x0)}" height="34" fill="url(#tRay)" stroke="${COL.rojo}" stroke-width="1.5"/>`
+    + `<text x="${(x0 + x1) / 2}" y="${x1 - x0 < 120 ? 104 : 194}" font-size="11" text-anchor="middle" fill="${COL.rojo}" font-weight="bold" paint-order="stroke" stroke="#fff" stroke-width="3">TRABAJO · ${fmtNum(L, 1)} m</text>`;
+  const ocupado = { izq: [], calzada: [], der: [] };   // etiquetas ya puestas, para escalonar las que quedan cerca
+  REG.items.forEach((it, i) => {
+    const u = tU(it), y = T_Y[it.lado] || T_Y.der, n = Math.max(1, Number(it.cant) || 1), sep = Number(it.sep) || 0, xs = [];
+    if (n > 1 && sep > 0) for (let k = 0; k < n; k++) xs.push(px(u + k * sep)); else xs.push(px(u));
+    const occ = ocupado[it.lado] || ocupado.der, maxN = it.lado === 'izq' ? 0 : 1;
+    let nv = 0; while (nv < maxN && occ.some(o => o.n === nv && Math.abs(o.x - xs[0]) < 80)) nv++;
+    occ.push({ x: xs[0], n: nv });
+    const paso = 30 * nv, ly = it.lado === 'izq' ? y - 30 - paso : it.lado === 'calzada' ? 226 + paso : y + 34 + paso, ly2 = it.lado === 'izq' ? ly - 14 : ly + 14;
+    const cota = it.lado === 'calzada' ? '' : `<line x1="${xs[0]}" y1="${it.lado === 'izq' ? y + 16 : y - 16}" x2="${xs[0]}" y2="${it.lado === 'izq' ? 118 : 202}" stroke="#111" stroke-width="1"/>`;
+    h += `<g class="t-it${i === T_SEL ? ' sel' : ''}" data-i="${i}"><rect class="t-hit" x="${Math.min(...xs) - 22}" y="${y - 22}" width="${Math.max(...xs) - Math.min(...xs) + 44}" height="44" fill="transparent" stroke="none" rx="6"/>${cota}`
+      + xs.map(x => tSim(it, x, y, s)).join('')
+      + `<text x="${xs[0]}" y="${ly}" font-size="${fs}" text-anchor="middle" font-weight="bold" fill="#111">${esc(tCorto(it))}${n > 1 ? ' ×' + n : ''}</text>`
+      + `<text x="${xs[0]}" y="${ly2}" font-size="${fs - 1}" text-anchor="middle" fill="#0b3d91">${it.pos === 'antes' ? fmtNum(Number(it.dist) || 0, 1) + ' m antes' : it.pos === 'en' ? 'en trabajo' : fmtNum(Number(it.dist) || 0, 1) + ' m después'}</text></g>`;
+  });
+  h += '</svg>';
+  box.innerHTML = h;
+}
+// Arrastrar: cambia la distancia (eje del camino) y el lado (arriba, calzada o abajo)
+(() => {
+  const box = tQ('#tPlanta'); let i = -1, id = null;
+  const aU = ev => {
+    const svg = box.querySelector('svg'), r = svg.getBoundingClientRect(), W = svg.viewBox.baseVal.width, sc = T_ESC;
+    const x = (ev.clientX - r.left) * W / r.width, y = (ev.clientY - r.top) * T_H / r.height;
+    return { u: sc.a + (x - 40) / (W - 80) * (sc.b - sc.a), y };
+  };
+  box.addEventListener('pointerdown', ev => {
+    const g = ev.target.closest('.t-it'); if (!g) return;
+    i = +g.dataset.i; id = ev.pointerId; T_SEL = i; T_ESC = tEscala(); box.setPointerCapture(id); ev.preventDefault();
+    tPintarPlanta(); tMarcarFila();
+  });
+  box.addEventListener('pointermove', ev => {
+    if (i < 0 || ev.pointerId !== id) return;
+    const it = REG.items[i], { u, y } = aU(ev), L = largoT(), uu = Math.round(u);
+    if (uu < 0) { it.pos = 'antes'; it.dist = -uu; } else if (uu <= L) { it.pos = 'en'; it.dist = uu; } else { it.pos = 'despues'; it.dist = uu - L; }
+    it.lado = y < 118 ? 'izq' : y > 210 ? 'der' : 'calzada';
+    tPintarPlanta();
+  });
+  const fin = ev => { if (i < 0 || ev.pointerId !== id) return; i = -1; T_ESC = null; tPintarTodo(); tGuardarActual(); };
+  box.addEventListener('pointerup', fin); box.addEventListener('pointercancel', fin);
+})();
+window.addEventListener('resize', () => { if (VISTA === 'terreno') tPintarPlanta(); });
+
+// ---------- Tabla de elementos ----------
+function tPintarTabla() {
+  const box = tQ('#tTabla');
+  if (!REG.items.length) { box.innerHTML = '<p class="t-vacio">Agrega elementos con los botones de la planta. Después los arrastras o ajustas aquí.</p>'; return; }
+  const opc = sel => T_CAT.map(([c, n]) => `<option value="${esc(c)}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+  const sel = (k, o, v) => `<select data-k="${k}">${Object.entries(o).map(([a, b]) => `<option value="${a}"${a === v ? ' selected' : ''}>${b}</option>`).join('')}</select>`;
+  box.innerHTML = `<table><tr><th>Elemento</th><th>Cant.</th><th>Cada (m)</th><th>Posición</th><th>Distancia (m)</th><th>Lado</th><th></th></tr>`
+    + REG.items.map((it, i) => `<tr data-fila="${i}"><td><div class="t-el"><svg class="t-ico" viewBox="-20 -20 40 40" aria-hidden="true">${tSim(it, 0, 0, 1)}</svg><div style="flex:1"><select data-k="cod" aria-label="Elemento">${opc(it.cod)}</select>${it.cod === 'OTRA' ? `<input data-k="txt" value="${esc(it.txt)}" placeholder="Nombre de la señal" style="margin-top:6px">` : ''}</div></div></td>`
+      + `<td class="n"><input data-k="cant" type="number" min="1" step="1" value="${it.cant}" aria-label="Cantidad"></td>`
+      + `<td class="n"><input data-k="sep" type="number" min="0" step="0.5" value="${it.sep}" aria-label="Separación entre elementos" ${it.cant > 1 ? '' : 'disabled'}></td>`
+      + `<td>${sel('pos', { antes: 'Antes del trabajo', en: 'Dentro del trabajo', despues: 'Después del trabajo' }, it.pos)}</td>`
+      + `<td class="n"><input data-k="dist" type="number" min="0" step="1" value="${it.dist}" aria-label="Distancia"></td>`
+      + `<td>${sel('lado', { der: 'Derecho', izq: 'Izquierdo', calzada: 'Calzada' }, it.lado)}</td>`
+      + `<td><button type="button" class="x" data-quitar="${i}" aria-label="Quitar elemento"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /> </svg></span></button></td></tr>`).join('') + '</table>';
+  tMarcarFila();
+}
+function tMarcarFila() { tBox.querySelectorAll('#tTabla tr[data-fila]').forEach(tr => { tr.style.background = +tr.dataset.fila === T_SEL ? 'rgba(63, 208, 230, .08)' : ''; }); }
+const tFila = ev => {
+  const el = ev.target.closest('[data-k]'), tr = ev.target.closest('tr[data-fila]'); if (!el || !tr) return;
+  ev.stopPropagation();
+  const it = REG.items[+tr.dataset.fila], k = el.dataset.k;
+  it[k] = ['cant', 'sep', 'dist'].includes(k) ? Math.max(k === 'cant' ? 1 : 0, Number(el.value) || 0) : el.value;
+  T_SEL = +tr.dataset.fila;
+  if ((k === 'cod' || k === 'cant') && ev.type === 'change') tPintarTabla();
+  tPintarPlanta(); tPintarComp(); tGuardarActual();
+};
+tQ('#tTabla').addEventListener('input', tFila); tQ('#tTabla').addEventListener('change', tFila);
+tQ('#tTabla').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-quitar]'); if (!b) return;
+  REG.items.splice(+b.dataset.quitar, 1); T_SEL = -1; tPintarTodo(); tGuardarActual();
+});
+
+// ---------- Comparación con el Cap. 5 (usa el motor de cálculo sin cambiarlo) ----------
+const tFam = cod => cod.startsWith('VELOCIDAD') ? 'Velocidad máxima' : /^PT-1/.test(cod) ? 'PT-1' : /^RO-6/.test(cod) ? 'RO-6a/b Paso obligado' : corto({ cod });
+function tCalcComp() {
+  const caso = tCasos().find(c => c.id === REG.cCaso); if (!caso) return { error: 'Elige un esquema de referencia.' };
+  const a = Number(String(REG.cA).replace(',', '.')), L = largoT(), K0 = 100000;   // trabajo en km 100 para que nada quede en km negativo
+  const e = { ...leer(), modo: 'puntual', tipo: REG.cTipo, via: REG.cVia, xx: Number(REG.cXx), yy: Number(REG.cYy), a, w1: K0, w2: K0 + L, r1: 0, r2: 2 * K0, inter: [], sentido: 1,
+    escalon: 0, paso: false, opuesto: false, velUrb: false, faja: 'berma', control: 'banderero', ctlUrb: 'pare', trabajo: '', ...caso.f };
+  const r = calcular(e); if (!r.error) { r.__caso = caso; r.__k0 = K0; } return r;
+}
+function tComparacion() {
+  if (!REG.comp) return null;
+  const r = tCalcComp(); if (r.error) return { error: r.error };
+  const cap = {}, ins = {};
+  r.senales.forEach(sg => { const f = tFam(sg.cod); cap[f] = (cap[f] || 0) + 1; });
+  REG.items.forEach(it => { if (it.cod === 'CONO') return; const f = it.cod === 'OTRA' ? (it.txt || 'Otra señal') : tFam(it.cod); ins[f] = (ins[f] || 0) + (Number(it.cant) || 1); });
+  const filas = [...new Set([...Object.keys(cap), ...Object.keys(ins)])].map(f => {
+    const c = cap[f] || 0, n = ins[f] || 0;
+    return [f, n, c, n === c ? ['Igual', 'ok'] : !c ? ['No está en el esquema', 'adv'] : n < c ? [`Faltan ${c - n}`, 'mal'] : [`${n - c} más que el esquema`, 'adv']];
+  });
+  const conos = REG.items.filter(it => it.cod === 'CONO').reduce((s, it) => s + (Number(it.cant) || 1), 0);
+  filas.push(['Conos', conos, r.total, conos >= r.total ? ['Igual o más', 'ok'] : [`Faltan ${r.total - conos}`, 'mal']]);
+  // Primera señal antes del trabajo, en el sentido afectado
+  const capPrim = Math.max(0, ...r.senales.filter(sg => sg.dir === 'km creciente' && sg.x < r.__k0).map(sg => r.__k0 - sg.x));
+  const insPrim = Math.max(0, ...REG.items.filter(it => it.pos === 'antes' && it.cod !== 'CONO' && it.lado !== 'calzada').map(it => Number(it.dist) || 0));
+  filas.push(['Primera señal antes del trabajo', `${fmtNum(insPrim, 0)} m`, `${fmtNum(capPrim, 0)} m`, insPrim >= capPrim ? ['Igual o mayor', 'ok'] : [`${fmtNum(capPrim - insPrim, 0)} m más cerca`, 'mal']]);
+  return { r, filas };
+}
+function tPintarComp() {
+  const box = tQ('#tComp'); if (!REG.comp) { box.innerHTML = ''; return; }
+  const c = tComparacion();
+  if (c.error) { box.innerHTML = `<div class="error-calc">${esc(c.error)}</div>`; return; }
+  box.innerHTML = `<table><tr><th>Elemento</th><th>Instalado</th><th>Cap. 5 (${esc(c.r.__caso.n)})</th><th>Estado</th></tr>`
+    + c.filas.map(([f, n, k, [t, cl]]) => `<tr><td>${esc(f)}</td><td class="n">${n}</td><td class="n">${k}</td><td class="t-${cl}">${esc(t)}</td></tr>`).join('') + '</table>'
+    + `<p class="fuente">Cap. 5: D = ${c.r.D} m, Lt = ${fmtNum(c.r.Lt)} m, Ls = ${c.r.Ls} m (calculado por Atlas con los datos de arriba y un trabajo de ${fmtNum(largoT(), 0)} m). La comparación cuenta señales por código, en ambos sentidos [criterio]; no revisa la ubicación de cada una.</p>`;
+}
+
+// ---------- Sello ----------
+const tSelloTxt = () => `Señalización instalada por instrucción de ${REG.inspector || '[inspector]'}${REG.cargo ? ', ' + REG.cargo : ''} (${REG.inst || '—'}), el ${fechaTxt(REG)}. No corresponde a un esquema del Capítulo 5 del Manual de Señalización de Tránsito.`;
+function tPintarSello() { tQ('#tSello').innerHTML = `<b>Sello de la lámina:</b> «${esc(tSelloTxt())}»`; }
+
+function tPintarTodo() { tPintarPlanta(); tPintarTabla(); tPintarComp(); tPintarSello(); }
+
+// ---------- Exportar: Word ----------
+async function tWord() {
+  if (!tTieneDatos(REG)) { aviso('El registro está vacío: completa la instrucción o agrega elementos.', 4000); return; }
+  const t = document.getElementById('toast'); t.innerHTML = '<span class="anillo"></span>Generando el Word…'; t.classList.add('on');
+  try {
+    T_SEL = -1; tPintarPlanta();
+    const svg = tQ('#tPlanta svg'), vb = svg.viewBox.baseVal, W = 2400, H = Math.round(W * vb.height / vb.width), u = svgUrl(svg, W, H);
+    let planta; try { planta = await aPng(u, W, H); } finally { URL.revokeObjectURL(u); }
+    let logo = null; if (IMG.logo) { try { logo = await aPng(IMG.logo, 600); } catch (err) { logo = null; } }
+    let foto = null; if (REG.foto) { try { foto = await aPng(REG.foto, 1200); } catch (err) { foto = null; } }
+    const bytes = tArmarDocx(planta, logo, foto);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+    a.download = `Registro_terreno_${(REG.lugar || 'lugar').replace(/[^\w-]+/g, '_')}_${REG.fecha || hoyISO()}.docx`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    tGuardarEnLista(true);
+    aviso('Word generado: revisa la carpeta de descargas.', 5000);
+  } catch (err) { aviso('No se pudo generar el Word: ' + err.message); }
+}
+function tArmarDocx(planta, logo, foto) {
+  const enc = new TextEncoder(), EMU = 914400, b = [], ancho = Math.round(9.9 * EMU);
+  const e = { ...leer(), fecha: fechaTxt(REG) };
+  b.push(wMembrete(e, { logo: logo && logo.bytes, logoProp: logo && logo.prop }, '1 de 1').replace('Esquema de Señalización', 'Registro de señalización en terreno'));
+  b.push(wPar(wRun(`REGISTRO EN TERRENO · ${(REG.lugar || 'LUGAR SIN INDICAR').toUpperCase()} · ${fechaTxt(REG)} · INSTRUCCIÓN DE LA INSPECCIÓN`, { b: true, color: 'FFFFFF', sz: 17 }), { fondo: '111111', antes: 80 }));
+  b.push(wPar(wRun(tSelloTxt(), { b: true, sz: 17 }), { fondo: 'FFF2CC' }));
+  b.push(wImagen('rIdPlanta', 1, ancho, Math.round(ancho * planta.prop), 'planta.png'));
+  b.push(wPar(wRun('Esquema sin escala; distancias en metros medidas desde el inicio o el fin del trabajo, en el sentido del tránsito afectado.', { sz: 15, color: '444444' })));
+  b.push(wTabla(['Instrucción recibida', ''], [['Inspector', REG.inspector || '—'], ['Cargo', REG.cargo || '—'], ['Institución', REG.inst || '—'], ['Fecha y hora', fechaTxt(REG)], ['Lugar', REG.lugar || '—'],
+    ...(REG.gps ? [['Coordenadas (WGS84)', `${REG.gps[0].toFixed(6)}, ${REG.gps[1].toFixed(6)}`]] : []), ['Lo que pidió', REG.pedido || '—'], ['Observaciones', REG.obs || '—'], ['Largo del trabajo', `${fmtNum(largoT(), 1)} m`]], [3600, 11000]));
+  b.push(wTabla(['Elemento instalado', 'Cant.', 'Posición', 'Lado'], REG.items.map(it => [tNombre(it), String(it.cant) + (it.cant > 1 && it.sep > 0 ? ` (cada ${fmtNum(Number(it.sep), 1)} m)` : ''), tPosTxt(it), T_LADO[it.lado]]), [6000, 2200, 3800, 2600]));
+  const c = tComparacion();
+  if (c && !c.error) {
+    b.push(wPar(wRun(`Comparación con el Capítulo 5 · esquema ${c.r.__caso.n} (${c.r.__caso.t})`, { b: true, sz: 20 }), { antes: 120 }));
+    b.push(wTabla(['Elemento', 'Instalado', 'Cap. 5', 'Estado'], c.filas.map(([f, n, k, [t]]) => [f, String(n), String(k), t]), [5600, 2400, 2400, 4200]));
+    b.push(wPar(wRun(`Cap. 5: D = ${c.r.D} m, Lt = ${fmtNum(c.r.Lt)} m, Ls = ${c.r.Ls} m, calculado con XX = ${REG.cXx} km/h, YY = ${REG.cYy} km/h y a = ${REG.cA} m. Cuenta señales por código en ambos sentidos [criterio]; no revisa la ubicación de cada una.`, { sz: 15, color: '444444' })));
+  }
+  if (foto) { b.push(wPar(wRun('Foto del lugar', { b: true, sz: 20 }), { antes: 120 })); const fw = Math.round(5.5 * EMU); b.push(wImagen('rIdFoto', 3, fw, Math.round(fw * foto.prop), 'foto.png')); }
+  b.push(wPar(wRun('Registro de una instrucción de la inspección en terreno. Atlas no valida esta configuración contra la norma; la comparación con el Capítulo 5 es referencial.', { sz: 15, color: '444444' }), { antes: 160 }));
+  const doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
+    + `<w:body>${b.join('')}<w:sectPr><w:pgSz w:w="15840" w:h="12240" w:orient="landscape"/><w:pgMar w:top="567" w:right="567" w:bottom="567" w:left="567" w:header="284" w:footer="284" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const estilos = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="18"/><w:lang w:val="es-CL"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>';
+  const rel = (id, t) => `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${t}"/>`;
+  const relsDoc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    + '<Relationship Id="rIdEstilos" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+    + rel('rIdPlanta', 'planta.png') + (logo ? rel('rIdLogo', 'logo.png') : '') + (foto ? rel('rIdFoto', 'foto.png') : '') + '</Relationships>';
+  const tipos = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+    + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>'
+    + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+    + '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const relsRaiz = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const arch = [
+    { nombre: '[Content_Types].xml', datos: enc.encode(tipos) }, { nombre: '_rels/.rels', datos: enc.encode(relsRaiz) },
+    { nombre: 'word/document.xml', datos: enc.encode(doc) }, { nombre: 'word/styles.xml', datos: enc.encode(estilos) },
+    { nombre: 'word/_rels/document.xml.rels', datos: enc.encode(relsDoc) }, { nombre: 'word/media/planta.png', datos: planta.bytes }];
+  if (logo) arch.push({ nombre: 'word/media/logo.png', datos: logo.bytes });
+  if (foto) arch.push({ nombre: 'word/media/foto.png', datos: foto.bytes });
+  return zipear(arch);
+}
+
+// ---------- Exportar: PDF (hoja imprimible) ----------
+function tHojaHtml() {
+  const e = leer(); T_SEL = -1; tPintarPlanta();
+  const fila = (a, b) => `<tr><th style="width:26%">${esc(a)}</th><td>${esc(b)}</td></tr>`;
+  const c = tComparacion();
+  return `<table class="t-mem"><tr><td style="width:18%">${IMG.logo ? `<img src="${IMG.logo}" alt="">` : esc(e.empresa || '')}</td><td class="t-mt"><b>Registro de señalización en terreno</b>Obra: ${esc(e.obra || '—')}</td><td style="width:18%;font-size:11px"><b>Revisión:</b> ${esc(e.rev || '')}<br><b>Fecha:</b> ${esc(fechaTxt(REG))}<br><b>Página:</b> 1 de 1</td></tr></table>`
+    + `<div class="t-barra">REGISTRO EN TERRENO · ${esc((REG.lugar || 'LUGAR SIN INDICAR').toUpperCase())} · ${esc(fechaTxt(REG))} · INSTRUCCIÓN DE LA INSPECCIÓN</div>`
+    + `<div class="t-sel"><b>${esc(tSelloTxt())}</b></div>`
+    + tQ('#tPlanta').innerHTML
+    + `<p>Esquema sin escala; distancias en metros medidas desde el inicio o el fin del trabajo, en el sentido del tránsito afectado.</p>`
+    + `<div class="t-dos"><table class="t-dat">${fila('Inspector', REG.inspector || '—')}${fila('Cargo', REG.cargo || '—')}${fila('Institución', REG.inst || '—')}${fila('Fecha y hora', fechaTxt(REG))}${fila('Lugar', REG.lugar || '—')}${REG.gps ? fila('Coordenadas', `${REG.gps[0].toFixed(6)}, ${REG.gps[1].toFixed(6)}`) : ''}${fila('Lo que pidió', REG.pedido || '—')}${fila('Observaciones', REG.obs || '—')}${fila('Largo del trabajo', fmtNum(largoT(), 1) + ' m')}</table>`
+    + `<table class="t-dat"><tr><th>Elemento instalado</th><th>Cant.</th><th>Posición</th><th>Lado</th></tr>${REG.items.map(it => `<tr><td>${esc(tNombre(it))}</td><td>${it.cant}${it.cant > 1 && it.sep > 0 ? ` (cada ${fmtNum(Number(it.sep), 1)} m)` : ''}</td><td>${esc(tPosTxt(it))}</td><td>${T_LADO[it.lado]}</td></tr>`).join('')}</table></div>`
+    + (c && !c.error ? `<table class="t-dat"><tr><th>Elemento</th><th>Instalado</th><th>Cap. 5 (${esc(c.r.__caso.n)})</th><th>Estado</th></tr>${c.filas.map(([f, n, k, [t]]) => `<tr><td>${esc(f)}</td><td>${n}</td><td>${k}</td><td>${esc(t)}</td></tr>`).join('')}</table><p>Comparación referencial: D = ${c.r.D} m, Lt = ${fmtNum(c.r.Lt)} m, Ls = ${c.r.Ls} m (XX = ${REG.cXx}, YY = ${REG.cYy} km/h). Cuenta señales por código en ambos sentidos [criterio].</p>` : '')
+    + (REG.foto ? `<img class="t-fot" src="${REG.foto}" alt="Foto del lugar">` : '')
+    + `<p>Registro de una instrucción de la inspección en terreno. Atlas no valida esta configuración contra la norma; la comparación con el Capítulo 5 es referencial.</p>`;
+}
+function tPdf() {
+  if (!tTieneDatos(REG)) { aviso('El registro está vacío: completa la instrucción o agrega elementos.', 4000); return; }
+  tQ('#tHoja').innerHTML = tHojaHtml(); tGuardarEnLista(true);
+  document.body.classList.add('imp-terreno');
+  aviso('En la ventana que se abre elige: Destino «Guardar como PDF», Diseño horizontal, Papel carta, y en «Más opciones» activa «Gráficos de fondo».', 12000);
+  setTimeout(() => window.print(), 900);
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('imp-terreno'));
+tQ('#tWord').onclick = tWord;
+tQ('#tPdf').onclick = tPdf;
+tQ('#tGuardar').onclick = () => { if (tGuardarEnLista()) aviso('Registro guardado en este equipo.', 3000); };
+tQ('#tNuevo').onclick = () => {
+  if (tTieneDatos(REG) && !confirm('¿Empezar un registro nuevo? El actual queda guardado en «Registros guardados».')) return;
+  tGuardarEnLista(true); REG = regNuevo(); T_SEL = -1; tLlenarCampos(); tPintarTodo(); tGuardarActual(); window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+tQ('#tLista').addEventListener('click', ev => {
+  const ab = ev.target.closest('[data-abrir]'), bo = ev.target.closest('[data-borrar]'), lista = tLeerLista();
+  if (ab) {
+    const x = lista[+ab.dataset.abrir]; if (!x) return;
+    if (x.id !== REG.id) tGuardarEnLista(true);
+    REG = { ...regNuevo(), ...x }; delete REG.guardado; T_SEL = -1; tLlenarCampos(); tPintarTodo(); tGuardarActual(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    aviso('Registro abierto.', 2500);
+  }
+  if (bo) {
+    const x = lista[+bo.dataset.borrar]; if (!x || !confirm(`¿Borrar el registro de ${x.lugar || 'sin lugar'} (${fechaTxt(x)}) de este equipo?`)) return;
+    lista.splice(+bo.dataset.borrar, 1); try { localStorage.setItem(CLAVE_TL, JSON.stringify(lista)); } catch (err) { } tPintarLista();
+  }
+});
+
+// ---------- Entrada a la vista desde el dock ----------
+const irSinTerreno = ir;
+ir = function (v) { irSinTerreno(v); if (v === 'terreno') { tPintarTodo(); tPintarLista(); } };
+tLlenarCampos();
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');</script>
 </body>
