@@ -701,6 +701,54 @@
   body.imp-terreno .t-hoja { display: block !important; border-radius: 0; margin: 0; }
   body:not(.imp-terreno) .app-t { display: none !important; }
 }
+
+/* ===================================================================================
+   Recorrido: verificación en terreno de la señalización del plan (dentro de Registro en terreno)
+   =================================================================================== */
+@media screen {
+  .r-modos { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; margin-bottom: 20px; }
+  .r-modos button { height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent; color: var(--acero); font: 500 14px var(--f); cursor: pointer; }
+  .r-modos button.on { color: var(--blanco); background: rgba(63, 208, 230, .16); }
+  .vista[data-v="terreno"]:not(.en-rec) > #recorrido, .vista.en-rec > .no-print:not(.r-modos):not(#recorrido) { display: none; }
+  .vista.en-rec.en-ruta > .r-modos { display: none; }   /* en ruta, solo la guía: se sale con Pausar o Terminar */
+  .r-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 640px; } .r-celu { max-width: 480px; }
+  #recorrido h2 { font-size: 30px; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; margin: 8px 0; color: var(--blanco); display: block; } #recorrido h2::before { display: none; }
+  .r-caja { padding: 18px; } .r-caja h3 { margin-top: 0; } .r-caja .campos.r-campos { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 14px 0 0; }
+  .ancho { width: 100%; } .r-gr { color: var(--acero); font-size: 14px; margin: 0; } .r-caja .r-gr { margin: 10px 0; }
+  .r-av { color: var(--aviso); font-size: 14px; margin: 8px 0; } #recorrido .b:disabled { opacity: .4; cursor: default; transform: none; box-shadow: none; }
+  .r-ico { width: 44px; height: 44px; flex: none; background: #eef1f5; border-radius: 10px; padding: 3px; box-sizing: border-box; } .r-ico.gr { width: 92px; height: 92px; border-radius: 18px; padding: 6px; }
+  .r-ln { display: flex; gap: 12px; align-items: center; padding: 9px 0; } .r-ln + .r-ln { border-top: 1px solid rgba(255, 255, 255, .06); } .r-ln > div { flex: 1; min-width: 0; }
+  .r-ln b { display: block; font-weight: 500; font-size: 15px; } .r-ln small { color: var(--acero); font-size: 13px; } .r-ln > .ic { color: var(--cian); }
+  .r-sin { margin-top: 12px; } .r-sin summary { cursor: pointer; color: var(--acero); font-size: 14px; padding: 10px 0; }
+  .r-pto { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 12px; } .r-pto .campo { flex: 1; min-width: 0; } .r-pto .b { flex: none; padding: 0 12px; font-size: 14px; }
+  .r-top, .r-meta, .r-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .r-cab { justify-content: flex-start; } #recorrido .r-cab h2 { font-size: 24px; margin: 0; }
+  .r-gps { font-size: 13px; color: var(--acero); text-align: right; } .r-gps.ok { color: #7fe0a8; } .r-gps.adv { color: var(--aviso); } .r-gps.mal { color: #ff8a95; }
+  .r-lejos { font-size: 88px; line-height: 1; font-weight: 600; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .r-lejos small { font-size: 32px; color: var(--acero); letter-spacing: 0; margin-left: 6px; }
+  .r-nom { font-size: 20px; font-weight: 500; } .r-nom small { display: block; font-size: 14px; font-weight: 400; color: var(--acero); }
+  .r-via { height: 250px; border-radius: var(--r3); overflow: hidden; } .r-via svg { width: 100%; height: 100%; display: block; }
+  .r-seg { display: flex; gap: 12px; align-items: center; color: var(--acero); font-size: 14px; } .r-seg .ic { color: var(--cian); }
+  .r-tres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .r-tres .b { padding: 0 4px; font-size: 14px; }
+  .r-med { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .r-med span { font-size: 12px; color: var(--acero); } .r-med b { display: block; font-size: 20px; font-weight: 600; white-space: nowrap; } .r-med b.adv { color: var(--aviso); }
+  .r-cuad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .r-cuad .b { height: 58px; font-size: 16px; padding: 0 8px; }
+  .r-cuad .sel.ok { border-color: #7fe0a8; background: rgba(127, 224, 168, .14); color: #7fe0a8; } .r-cuad .sel.adv { border-color: var(--aviso); background: rgba(242, 193, 78, .14); color: var(--aviso); } .r-cuad .sel.err { border-color: #ff8a95; background: rgba(255, 77, 94, .14); color: #ff8a95; }
+  .r-tomar { height: 64px; border-style: dashed; } .r-foto { display: flex; gap: 12px; align-items: center; } .r-foto img { width: 150px; height: 110px; object-fit: cover; border-radius: var(--r2); background: rgba(255, 255, 255, .05); } #recorrido textarea { margin: 0; }
+  .r-cnt { display: flex; gap: 8px; text-align: center; } .r-cnt div { flex: 1; min-width: 0; padding: 12px 2px; border-radius: var(--r2); } .r-cnt b { display: block; font-size: 28px; line-height: 1.1; font-weight: 600; } .r-cnt span { font-size: 12px; color: var(--acero); }
+  .r-cnt .ok { color: #7fe0a8; } .r-cnt .adv { color: var(--aviso); } .r-cnt .err { color: #ff8a95; } .r-cnt .nada { color: var(--acero); }
+  .r-est { font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 99px; white-space: nowrap; background: rgba(255, 255, 255, .07); color: var(--acero); }
+  .r-est.ok { color: #7fe0a8; background: rgba(127, 224, 168, .12); } .r-est.adv { color: var(--aviso); background: rgba(242, 193, 78, .13); } .r-est.err { color: #ff8a95; background: rgba(255, 77, 94, .14); }
+  .r-h3 { font-size: 15px; font-weight: 500; color: var(--acero); margin: 16px 0 10px; }
+}
+/* Hoja imprimible del recorrido (PDF) */
+.t-hoja table.t-dat td.r-ok { color: #11703a; font-weight: bold; } .t-hoja table.t-dat td.r-adv { color: #8a5a00; font-weight: bold; } .t-hoja table.t-dat td.r-err { color: #b00010; font-weight: bold; }
+.t-hoja .r-tab svg { width: 24px; height: 24px; } .t-hoja p.r-obs { font-size: 10.5px; color: #111; }
+.t-hoja .r-firmas { display: flex; gap: 60px; margin: 46px 40px 12px; break-inside: avoid; } .t-hoja .r-firmas span { flex: 1; border-top: 1px solid #111; text-align: center; font-size: 10.5px; padding-top: 4px; }
+.t-hoja .r-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .t-hoja .r-fotos figure { margin: 0; break-inside: avoid; font-size: 10px; } .t-hoja .r-fotos img { width: 100%; height: 190px; object-fit: contain; background: #eee; display: block; }
+@media print {
+  body.imp-recorrido #f, body.imp-recorrido #tHoja, body.imp-terreno #rHoja { display: none !important; }
+  body.imp-recorrido:not(.imp-terreno) .app-t { display: block !important; padding: 0; max-width: none; }
+  body.imp-recorrido .vista[data-v="terreno"] { display: block !important; }
+  body.imp-recorrido #rHoja { display: block !important; border-radius: 0; margin: 0; }
+}
 </style>
 </head>
 <body>
@@ -728,7 +776,7 @@
       <div class="vitrina" id="vitrina" aria-hidden="true"></div>
     </div>
     <div class="estante">
-      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 09-12-2026, 03:23 p. m.</span></div>
+      <div class="estante-t"><h3>Continuar donde quedaste</h3><span class="fuente">Se guardan solo en este equipo · versión 10-12-2026, 06:08 p. m.</span></div>
       <div class="fila" id="recientes"></div>
       <div class="atajos">
         <button type="button" class="atajo vidrio" onclick="ir('biblio')"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><b>Biblioteca de señales</b><span>Color, medida y retrorreflexión</span></button>
@@ -895,7 +943,7 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
   <!-- ===================== BIBLIOTECA, MANUAL Y AJUSTES ===================== -->
   <section class="vista" data-v="biblio"><div class="eti">Biblioteca</div><h2>Señales de obra</h2><p class="bajada">Colores, medidas y retrorreflexión según el MDC Vol. 6, Sección 6.403.</p><div class="hoja-doc vidrio" id="biblioC"></div></section>
   <section class="vista" data-v="manual"><div class="eti">Consulta</div><h2>Tablas del Manual</h2><p class="bajada">Los mismos valores que usa el cálculo, con su página.</p><div class="hoja-doc vidrio" id="manualC"></div></section>
-  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 09-12-2026, 03:23 p. m.</span></p>
+  <section class="vista" data-v="ajustes"><div class="eti">Ajustes</div><h2>Datos de la lámina</h2><p class="bajada">Aparecen en el membrete del Word, del PDF y de la impresión. <span class="fuente">Versión de Atlas: 10-12-2026, 06:08 p. m.</span></p>
     <div class="hoja-doc vidrio"><div class="campos">
       <label class="campo">Empresa <input id="empresa" placeholder="Nombre de la empresa"></label>
       <label class="campo">Obra <input id="obra" placeholder="Nombre del contrato"></label>
@@ -914,6 +962,10 @@ Este cálculo no reemplaza el Plan de Señalización y Medidas de Seguridad apro
 <!-- ===================== REGISTRO EN TERRENO (fuera del formulario del cálculo: no lo toca) ===================== -->
 <div class="app-t">
   <section class="vista" data-v="terreno">
+    <div class="r-modos vidrio no-print" role="group" aria-label="Qué registrar"><button type="button" class="on" data-rmodo="inst" aria-pressed="true">Instrucción</button><button type="button" data-rmodo="rec" aria-pressed="false">Recorrido</button></div>
+    <div class="no-print" id="recorrido"></div>
+    <input type="file" id="rKml" accept=".kml,application/vnd.google-earth.kml+xml" hidden><input type="file" id="rFoto" accept="image/*" capture="environment" hidden>
+    <div class="lamina t-hoja" id="rHoja"></div>
     <div class="no-print">
       <div class="eti">Registro en terreno</div><h2>Señalización pedida por la inspección</h2>
       <p class="bajada">Registra lo que el inspector pidió instalar aunque no siga un esquema del Capítulo 5. Queda constancia de quién lo pidió, cuándo y qué se instaló.</p>
@@ -3963,6 +4015,412 @@ tQ('#tLista').addEventListener('click', ev => {
 const irSinTerreno = ir;
 ir = function (v) { irSinTerreno(v); if (v === 'terreno') { tPintarTodo(); tPintarLista(); } };
 tLlenarCampos();
+
+// ===================================================================================
+// Recorrido: verifica en terreno, con el GPS del celular, la señalización del plan.
+// Toma una copia de las señales ya calculadas (ULTIMO); no calcula ni cambia nada del plan.
+// ===================================================================================
+// <rec>  (funciones puras: las usa pruebas/prueba-recorrido.js)
+// Distancia a lo largo del trazado del punto más cercano a p, y qué tan lejos queda de la línea
+function recProyectar(l, p) {
+  const kx = rad(1) * RT * Math.cos(rad(p[1])), ky = rad(1) * RT;
+  let mejor = { d: 0, lat: Infinity };
+  for (let k = 1; k < l.pts.length; k++) {
+    const ax = (l.pts[k - 1][0] - p[0]) * kx, ay = (l.pts[k - 1][1] - p[1]) * ky, bx = (l.pts[k][0] - p[0]) * kx, by = (l.pts[k][1] - p[1]) * ky;
+    const dx = bx - ax, dy = by - ay, q = dx * dx + dy * dy, t = q ? Math.min(1, Math.max(0, -(ax * dx + ay * dy) / q)) : 0;
+    const lat = Math.hypot(ax + t * dx, ay + t * dy);
+    if (lat < mejor.lat) mejor = { d: l.cum[k - 1] + t * (l.cum[k] - l.cum[k - 1]), lat };
+  }
+  return mejor;
+}
+// Trazado recto desde dos puntos marcados en terreno, alargado 5 km a cada lado. La escala es la medida, no la de los km.
+function recRecta(a, kmA, b, kmB) {
+  const brg = rumbo(a, b), pts = [destino(a, brg + 180, 5000), a, destino(a, brg, 5000)], sent = kmB >= kmA ? 1 : -1;
+  return { tipo: 'recta', nombre: 'Dos puntos marcados en terreno', pts, cum: [0, 5000, 10000], L: 10000, sent, km0: kmA - sent * 5000, medido: distM(a, b) };
+}
+// Ubicación en el camino; confiable solo si el punto cae cerca del trazado
+function recUbicar(t, p, acc) {
+  const r = recProyectar(t, p);
+  return { km: t.km0 + t.sent * r.d, lat: r.lat, ok: r.lat <= Math.max(40, 3 * (acc || 0)) };
+}
+const recCubre = (t, x) => { const d = t.sent * (x - t.km0); return d >= 0 && d <= t.L; };
+// Lo que falta para la señal en el sentido del tránsito que la ve (negativo: ya se pasó)
+const recFalta = (sg, km) => (sg.x - km) * sg.signo;
+// Diferencia de lo instalado: positiva si está más adelante que en el plan, en el sentido del tránsito
+const recDif = (sg, km) => Math.round((km - sg.x) * sg.signo);
+// Aviso por voz al cruzar un umbral entre dos lecturas
+function recVoz(antes, ahora, acc) {
+  if (antes == null) return '';
+  const u = Math.min(40, Math.max(15, acc || 0));
+  if (antes > -60 && ahora <= -60) return 'pasada';
+  if (antes > u && ahora <= u) return 'llegada';
+  if (antes > 120 && ahora <= 120) return 'cerca';
+  return '';
+}
+// Orden de la ruta: primero todo el sentido afectado y después el contrario
+function recOrden(lista, primero, filtro) {
+  return lista.filter(s => !filtro || s.signo === filtro).sort((a, b) => a.signo !== b.signo ? (a.signo === primero ? -1 : 1) : (a.x - b.x) * a.signo);
+}
+// </rec>
+
+(() => {
+  const vista = document.querySelector('.vista[data-v="terreno"]'), caja = document.getElementById('recorrido'), $ = s => caja.querySelector(s);
+  const EST = { ok: ['Bien', 'ok'], corrida: ['Corrida', 'adv'], caida: ['Caída o dañada', 'err'], falta: ['Falta', 'err'] }, SIN = ['Sin revisar', 'nada'];
+  const CLAVE = 'planSenalizacion.recorrido.actual', CLAVE_Q = 'planSenalizacion.recorrido.quien', CLAVE_TZ = 'planSenalizacion.recorrido.trazado', CLAVE_V = 'planSenalizacion.recorrido.voz';
+  const lsLeer = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (err) { return null; } };
+  const lsPoner = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (err) { } };
+  const nomSen = s => s.cod.startsWith('VELOCIDAD') ? 'Velocidad máxima ' + s.cod.replace('VELOCIDAD MÁXIMA ', '') : T_NOM[s.cod] || s.cod;
+  const dib = s => ({ cod: s.cod, __esp: s.col ? { col: s.col } : null });
+  const icoSen = (s, cl = '') => `<svg class="r-ico ${cl}" viewBox="-20 -20 40 40" aria-hidden="true">${simbolo(dib(s), 0, 0, 1)}</svg>`;
+  const dirTxt = g => g > 0 ? 'km creciente' : 'km decreciente';
+  const hora = t => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const dia = t => { const d = new Date(t); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(n => String(n).padStart(2, '0')).join('-'); };
+  const difTxt = d => d == null ? '–' : (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + ' m';
+  const toca = (s, fn) => { const b = $(s); if (b) b.onclick = fn; };
+
+  // ---------- Guardado: IndexedDB, porque las fotos no caben en localStorage ----------
+  let bd = null;
+  const abrirBD = () => bd || (bd = new Promise((si, no) => {
+    const q = indexedDB.open('atlas-recorridos', 1);
+    q.onupgradeneeded = () => { q.result.createObjectStore('rec', { keyPath: 'id' }); q.result.createObjectStore('fotos'); };
+    q.onsuccess = () => si(q.result); q.onerror = () => { bd = null; no(q.error); };
+  }));
+  const op = async (tabla, modo, fn) => {
+    const b = await abrirBD();
+    return new Promise((si, no) => { const t = b.transaction(tabla, modo), q = fn(t.objectStore(tabla)); t.oncomplete = () => si(q && q.result); t.onerror = t.onabort = () => no(t.error); });
+  };
+  async function guardar() {
+    if (!REC) return;
+    lsPoner(CLAVE, REC.id); const copia = JSON.parse(JSON.stringify(REC));
+    try { await op('rec', 'readwrite', s => s.put(copia)); }
+    catch (err) { aviso('No se pudo guardar el recorrido en este equipo: exporta el PDF antes de cerrar.', 9000); }
+  }
+  const borrarFotos = ks => op('fotos', 'readwrite', t => { ks.filter(Boolean).forEach(k => t.delete(k)); }).catch(() => { });
+
+  // ---------- Estado ----------
+  let REC = null, FASE = 'prep', MODO = 'inst', TZ = null, PUNTOS = { a: null, b: null }, LINEAS = [], FILTRO = 0;
+  let FIX = null, VIGIA = null, ANTES = null, BLOQ = null, MIDIENDO = false, PROCESA = false, VOZ = lsLeer(CLAVE_V) !== false;
+
+  // Copia de las señales del plan abierto; null si no hay un plan
+  function delPlan() {
+    const r = ULTIMO; if (!PLAN_ID || !r || !document.querySelector('#salida .lamina')) return null;
+    const e = leer(), movil = sg => r.cortes ? (r.cortes.find(k => k.n === sg.__c) || { r: {} }).r.movil : r.movil;
+    const senales = (r.generales || r.senales).filter(sg => !(movil(sg) && sg.cod.startsWith('VEHÍCULO')))   // los vehículos de una faena móvil no tienen km fijo
+      .map(sg => ({ cod: sg.cod, placa: sg.placa || '', x: Math.round(sg.x), signo: sg.signo > 0 ? 1 : -1, col: (sg.__esp && sg.__esp.col) || '', c: sg.__c || 0 }));
+    const [w1, w2] = r.cortes ? [r.cortes[0].r.W1, r.cortes[0].r.W2] : r.generales ? [r.R1, r.R2] : [r.W1, r.W2];
+    return { id: PLAN_ID, ruta: e.ruta, obra: e.obra, empresa: e.empresa, rev: e.rev, fecha: e.fecha, xx: e.xx, yy: e.yy, sentido: e.sentido > 0 ? 1 : -1, w1, w2, senales,
+      titulo: r.cortes ? `${r.cortes.length} cortes, km ${fmtKm(r.R1)} a ${fmtKm(r.R2)}` : `${r.generales ? 'Señales generales' : (casoActual() || { t: 'Faena' }).t}, km ${fmtKm(w1)} a ${fmtKm(w2)}` };
+  }
+  // Trazado de partida: el KML cargado en el plan; si no, el último usado con este mismo plan
+  function trazadoInicial(p) {
+    const l = lineaKml(), e = leer();
+    if (l && isFinite(e.kmlKm0)) return { tipo: 'kml', nombre: l.nombre, pts: l.pts, cum: l.cum, L: l.L, km0: e.kmlKm0, sent: e.kmlSent };
+    const u = lsLeer(CLAVE_TZ); return u && u.plan === p.id && u.t && u.t.pts ? u.t : null;
+  }
+
+  // ---------- GPS ----------
+  const errGps = err => err && err.code === 1 ? 'Permiso de ubicación denegado: actívalo en los ajustes del navegador.' : 'Sin señal de GPS.';
+  const aFix = p => ({ p: [p.coords.longitude, p.coords.latitude], acc: Math.max(1, Math.round(p.coords.accuracy)), t: Date.now() });
+  // La lectura más precisa de los próximos segundos (para usar detenido)
+  function mejorFijo(ms = 5000) {
+    return new Promise((si, no) => {
+      if (!navigator.geolocation) { no(new Error('Este equipo no da la ubicación.')); return; }
+      let m = null, ult = null, listo = false, w, tope;
+      const fin = () => { if (listo) return; listo = true; navigator.geolocation.clearWatch(w); clearTimeout(tope); if (m) si(m); else no(new Error(errGps(ult))); };
+      tope = setTimeout(() => { if (m) fin(); else tope = setTimeout(fin, 12000); }, ms);
+      const t0 = Date.now();
+      w = navigator.geolocation.watchPosition(p => { const f = aFix(p); if (!m || f.acc <= m.acc) m = f; if (Date.now() - t0 >= ms) fin(); },
+        err => { ult = err; if (err.code === 1) fin(); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
+    });
+  }
+  function vigilar() {
+    if (VIGIA != null || !navigator.geolocation) return;
+    VIGIA = navigator.geolocation.watchPosition(p => { FIX = aFix(p); pintarPosicion(); }, err => { FIX = null; pintarPosicion(errGps(err)); }, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+    if (navigator.wakeLock) navigator.wakeLock.request('screen').then(b => { if (VIGIA == null) b.release(); else BLOQ = b; }).catch(() => { });   // la pantalla no se apaga
+  }
+  function soltar() {
+    if (VIGIA == null) return;
+    navigator.geolocation.clearWatch(VIGIA); VIGIA = null; FIX = null; ANTES = null;
+    if (BLOQ) { BLOQ.release().catch(() => { }); BLOQ = null; }
+  }
+  const revisarVigia = () => { if (VISTA === 'terreno' && MODO === 'rec' && (FASE === 'guia' || FASE === 'rev') && !document.hidden) vigilar(); else soltar(); };
+  new MutationObserver(revisarVigia).observe(document.body, { attributes: true, attributeFilter: ['data-v'] });
+  document.addEventListener('visibilitychange', revisarVigia);
+  function decir(t) {
+    if (!VOZ || !window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(t), v = speechSynthesis.getVoices(); u.lang = 'es-CL';
+    const es = v.find(x => /^es[-_]CL/i.test(x.lang)) || v.find(x => /^es[-_](US|MX|419)/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)); if (es) u.voice = es;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+
+  // ---------- Cambio entre «Instrucción» y «Recorrido» ----------
+  async function modo(m) {
+    MODO = m; vista.classList.toggle('en-rec', m === 'rec');
+    vista.querySelectorAll('[data-rmodo]').forEach(b => { b.classList.toggle('on', b.dataset.rmodo === m); b.setAttribute('aria-pressed', b.dataset.rmodo === m); });
+    if (m === 'rec') { if (!REC) await recuperar(); pintar(); } else tPintarPlanta();
+    revisarVigia();
+  }
+  vista.querySelectorAll('[data-rmodo]').forEach(b => { b.onclick = () => modo(b.dataset.rmodo); });
+  document.querySelector('.dock [data-ir="terreno"]').addEventListener('click', () => { if (MODO === 'rec' && FASE === 'prep') pintar(); });   // el plan pudo cambiar
+  async function recuperar() {   // si la app se cerró a medio recorrido, sigue donde iba
+    const id = lsLeer(CLAVE); if (!id) return;
+    try { const r = await op('rec', 'readonly', s => s.get(id)); if (r && !r.fin) { REC = r; FASE = r.borr ? 'rev' : 'guia'; } } catch (err) { }
+  }
+  function pintar() { vista.classList.toggle('en-ruta', FASE === 'guia' || FASE === 'rev'); ({ prep: pintarPrep, guia: pintarGuia, rev: pintarRev, fin: pintarFin })[FASE](); }
+  function fase(f) { FASE = f; ANTES = null; document.getElementById('toast').classList.remove('on'); pintar(); revisarVigia(); window.scrollTo({ top: 0 }); }
+
+  // ---------- 1 · Antes de salir ----------
+  const filaSen = (s, der, extra) => `<div class="r-ln">${icoSen(s)}<div><b>${esc(nomSen(s))}</b><small>km ${fmtKm(s.x)}${extra}</small></div>${der}</div>`;
+  function pintarPrep() {
+    const p = delPlan(), q = lsLeer(CLAVE_Q) || {};
+    let h = '<div class="eti">Recorrido</div><h2>Verificar lo instalado</h2>';
+    if (!p || !p.senales.length) {
+      caja.innerHTML = h + `<p class="bajada">Compara en terreno las señales del plan con las instaladas. Primero abre el plan.</p><div class="r-col"><button type="button" class="b pri grande ancho" id="rAbrir"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span><span>Abrir proyecto</span></button><button type="button" class="b grande ancho" id="rCrear"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span><span>Crear un corte</span></button><div id="rLista"></div></div>`;
+      toca('#rAbrir', () => document.getElementById('abrirPlan').click()); toca('#rCrear', nuevoCorte); pintarLista(); return;
+    }
+    if (!TZ || TZ.plan !== p.id) { TZ = { plan: p.id, t: trazadoInicial(p) }; PUNTOS = { a: null, b: null }; LINEAS = []; }
+    else if (!TZ.t && !PUNTOS.a && !PUNTOS.b) TZ.t = trazadoInicial(p);
+    const dirs = [...new Set(p.senales.map(s => s.signo))]; if (dirs.length < 2) FILTRO = 0;
+    const lista = recOrden(p.senales, p.sentido, FILTRO), t = TZ.t, listo = !!t && isFinite(t.km0), fuera = listo ? lista.filter(s => !recCubre(t, s.x)).length : 0;
+    const cub = listo && t.tipo === 'kml' ? [t.km0, t.km0 + t.sent * t.L].sort((a, b) => a - b) : null, avisos = [];
+    if (fuera) avisos.push(`${fuera} ${fuera === 1 ? 'señal queda' : 'señales quedan'} fuera del trazado. Revisa el km del primer punto y el sentido.`);
+    if (t && t.tipo === 'recta') avisos.push('La línea recta solo sirve en tramos rectos. En curvas usa el KML.');
+    if (t && t.aviso) avisos.push(t.aviso);
+    const pto = (k, i) => { const x = PUNTOS[k]; return `<div class="r-pto"><label class="campo">Punto ${i + 1}, km <input data-rp="${k}" inputmode="decimal" value="${fmtKm(x && isFinite(x.km) ? x.km : i ? p.w2 : p.w1)}"></label><button type="button" class="b" data-rpb="${k}"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span class="r-t">${x && x.fix ? `Marcado ±${x.fix.acc} m` : 'Estoy aquí'}</span></button></div>`; };
+    h += `<p class="bajada">${esc(p.ruta ? p.ruta + '. ' : '')}${esc(p.titulo)}.</p><div class="r-col">
+      <div class="hoja-doc vidrio r-caja"><h3>Ubicación</h3>
+        ${t ? `<div class="r-ln"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /> </svg></span><div><b>${esc(t.nombre)}</b><small>${t.tipo === 'recta' ? `${fmtNum(t.medido, 0)} m medidos entre los puntos` : cub ? `Trazado KML, cubre km ${fmtKm(cub[0])} a ${fmtKm(cub[1])}` : 'Trazado KML, falta el km del primer punto'}</small></div></div>` : '<p class="r-gr">Carga el trazado KML de la ruta, o marca dos puntos de km conocido estando ahí.</p>'}
+        ${avisos.map(x => `<p class="r-av">${esc(x)}</p>`).join('')}
+        <button type="button" class="b ancho" id="rKmlB"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><span>${t && t.tipo === 'kml' ? 'Cambiar KML' : 'Cargar KML'}</span></button>
+        ${t && t.tipo === 'kml' ? `<div class="campos r-campos">${LINEAS.length > 1 ? `<label class="campo">Línea del archivo <select id="rLin">${LINEAS.map((x, i) => `<option value="${i}"${x.pts === t.pts ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></label>` : ''}
+          <label class="campo">km del primer punto <input id="rKm0" inputmode="decimal" value="${isFinite(t.km0) ? fmtKm(t.km0) : ''}"></label>
+          <label class="campo">Dibujado en sentido <select id="rSent"><option value="1"${t.sent > 0 ? ' selected' : ''}>km creciente</option><option value="-1"${t.sent < 0 ? ' selected' : ''}>km decreciente</option></select></label></div>` : ''}
+        <details class="r-sin"${(t && t.tipo === 'recta') || PUNTOS.a || PUNTOS.b ? ' open' : ''}><summary>No tengo KML: marcar dos puntos</summary>${['a', 'b'].map(pto).join('')}
+          <small class="r-gr">Vienen puestos el inicio y el fin del trabajo. Mientras más separados, mejor.</small></details></div>
+      <div class="hoja-doc vidrio r-caja"><h3>Quién revisa</h3><div class="campos r-campos"><label class="campo">Nombre <input id="rNom" value="${esc(q.nombre || '')}" autocomplete="name"></label><label class="campo">Cargo <input id="rCar" value="${esc(q.cargo || '')}"></label></div></div>
+      <div class="hoja-doc vidrio r-caja"><h3>${lista.length} ${lista.length === 1 ? 'señal' : 'señales'} por revisar</h3>
+        ${dirs.length > 1 ? `<label class="campo">Sentido <select id="rFil"><option value="0">Los dos sentidos</option>${[1, -1].map(g => `<option value="${g}"${FILTRO === g ? ' selected' : ''}>Solo ${dirTxt(g)}</option>`).join('')}</select></label>` : ''}
+        ${lista.map(s => filaSen(s, '', (s.placa ? ' · placa ' + esc(s.placa) : '') + (s.c ? ' · C' + s.c : '') + (dirs.length > 1 ? ' · ' + dirTxt(s.signo) : ''))).join('')}</div>
+      <button type="button" class="b pri grande ancho" id="rIni"${listo ? '' : ' disabled'}>Iniciar recorrido</button>${listo ? '' : '<small class="r-gr">Falta la ubicación: carga el KML con su km, o marca los dos puntos.</small>'}
+      <div id="rLista"></div></div>`;
+    caja.innerHTML = h;
+    toca('#rKmlB', () => document.getElementById('rKml').click());
+    if ($('#rKm0')) $('#rKm0').onchange = $('#rSent').onchange = () => { TZ.t = { ...TZ.t, km0: parseKm($('#rKm0').value), sent: Number($('#rSent').value) }; pintarPrep(); };
+    if ($('#rLin')) $('#rLin').onchange = ev => { const x = LINEAS[+ev.target.value]; TZ.t = { ...TZ.t, nombre: x.nombre, pts: x.pts, cum: x.cum, L: x.L }; pintarPrep(); };
+    if ($('#rFil')) $('#rFil').onchange = ev => { FILTRO = Number(ev.target.value); pintarPrep(); };
+    const quien = () => ({ nombre: $('#rNom').value.trim(), cargo: $('#rCar').value.trim() });
+    $('#rNom').oninput = $('#rCar').oninput = () => lsPoner(CLAVE_Q, quien());
+    caja.querySelectorAll('[data-rp]').forEach(el => { el.onchange = () => { const k = el.dataset.rp; PUNTOS[k] = { ...PUNTOS[k], km: parseKm(el.value) }; unirPuntos(); }; });
+    caja.querySelectorAll('[data-rpb]').forEach(b => { b.onclick = async () => {
+      const k = b.dataset.rpb, km = parseKm($(`[data-rp="${k}"]`).value); if (!isFinite(km)) { aviso('Escribe el km del punto.', 4000); return; }
+      caja.querySelectorAll('[data-rpb]').forEach(x => { x.disabled = true; }); b.querySelector('.r-t').textContent = 'Midiendo…';
+      try { const f = await mejorFijo(); PUNTOS[k] = { km, fix: f }; if (f.acc > 25) aviso(`GPS poco preciso (±${f.acc} m). Espera a cielo abierto y marca de nuevo.`, 6000); unirPuntos(); }
+      catch (err) { aviso(err.message, 6000); if (FASE === 'prep') pintarPrep(); }
+    }; });
+    toca('#rIni', () => iniciar(p, lista, quien()));
+    pintarLista();
+  }
+  function unirPuntos() {
+    const { a, b } = PUNTOS;
+    if (a && b && a.fix && b.fix && isFinite(a.km) && isFinite(b.km)) {
+      const d = distM(a.fix.p, b.fix.p), dk = Math.abs(a.km - b.km), err = a.fix.acc + b.fix.acc;
+      if (d < Math.max(30, 2 * err) || !dk) { TZ.t = null; aviso(`Los puntos están muy juntos (${fmtNum(d, 0)} m) para el error del GPS. Marca el segundo más lejos.`, 7000); }
+      else {
+        TZ.t = recRecta(a.fix.p, a.km, b.fix.p, b.km);
+        if (Math.abs(d - dk) > err + dk * .03) TZ.t.aviso = `Hay ${fmtNum(d, 0)} m entre los puntos, pero según sus km serían ${fmtNum(dk, 0)} m. Revisa los km o si hay una curva.`;
+      }
+    }
+    if (FASE === 'prep') pintarPrep();
+  }
+  document.getElementById('rKml').addEventListener('change', ev => {
+    const f = ev.target.files[0]; if (!f || !TZ) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        LINEAS = leerKml(rd.result); const x = LINEAS[0], a = TZ.t && TZ.t.tipo === 'kml' ? TZ.t : null;
+        TZ.t = { tipo: 'kml', nombre: x.nombre, pts: x.pts, cum: x.cum, L: x.L, km0: a ? a.km0 : NaN, sent: a ? a.sent : 1 }; PUNTOS = { a: null, b: null }; pintarPrep();
+        aviso(a ? 'Trazado cambiado: confirma el km del primer punto.' : 'Ahora escribe el km del primer punto del trazado.', 5000);
+      } catch (err) { aviso(err.message, 6000); }
+    };
+    rd.readAsText(f); ev.target.value = '';
+  });
+  function iniciar(p, lista, q) {
+    if (!navigator.geolocation) { aviso('Este equipo no da la ubicación.', 5000); return; }
+    lsPoner(CLAVE_Q, q); lsPoner(CLAVE_TZ, { plan: p.id, t: TZ.t });
+    const { senales, ...plan } = p;
+    REC = { id: 'r' + Date.now(), inicio: Date.now(), fin: 0, quien: q, plan, traz: TZ.t, senales: lista, marcas: lista.map(() => null), cola: lista.map((s, i) => i), borr: null };
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+    guardar(); decir('Recorrido iniciado.'); fase('guia');
+  }
+
+  // ---------- 2 · Guía ----------
+  function medida(s, f) {
+    if (!f) return { km: null, acc: null, p: null, lat: null };
+    const u = recUbicar(REC.traz, f.p, f.acc); return { km: u.ok ? u.km : null, acc: f.acc, p: f.p, lat: Math.round(u.lat) };
+  }
+  function pintarGuia() {
+    const i = REC.cola[0]; if (i == null) { terminar(); return; }
+    const s = REC.senales[i], vozT = () => VOZ ? 'Voz: sí' : 'Voz: no';
+    caja.innerHTML = `<div class="r-col r-celu"><div class="r-top"><span class="eti">Señal ${i + 1} de ${REC.senales.length}</span><span class="r-gps" id="rGps">Buscando GPS…</span></div>
+      <div class="r-meta"><div><div class="r-lejos" id="rLejos">–</div><div class="r-gr" id="rDonde">&nbsp;</div></div>${icoSen(s, 'gr')}</div>
+      <div class="r-nom">${esc(nomSen(s))}<small>km ${fmtKm(s.x)} · ${dirTxt(s.signo)}${s.placa ? ' · placa ' + esc(s.placa) : ''}</small></div>
+      <div class="r-via vidrio" id="rVia"></div><p class="r-av" id="rAv" hidden></p>
+      <div class="hoja-doc vidrio r-caja r-seg"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 18v-6a5 5 0 1 1 10 0v6" /> <path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z" /> <path d="M21 12h1" /> <path d="M18.5 4.5 18 5" /> <path d="M2 12h1" /> <path d="M12 2v1" /> <path d="m4.929 4.929.707.707" /> <path d="M12 12v6" /> </svg></span><div>Detente en un lugar seguro antes de marcar. No uses el celular mientras conduces.</div></div>
+      <button type="button" class="b pri grande ancho" id="rAqui">Estoy en la señal</button>
+      <div class="r-tres"><button type="button" class="b fant" id="rVozB" aria-pressed="${VOZ}">${vozT()}</button><button type="button" class="b fant" id="rSalta">Saltar</button><button type="button" class="b fant" id="rPausa">Pausar</button><button type="button" class="b fant" id="rTerm">Terminar</button></div></div>`;
+    toca('#rVozB', () => { VOZ = !VOZ; lsPoner(CLAVE_V, VOZ); if (!VOZ && window.speechSynthesis) speechSynthesis.cancel(); $('#rVozB').textContent = vozT(); $('#rVozB').setAttribute('aria-pressed', VOZ); });
+    toca('#rSalta', () => { REC.cola.shift(); if (REC.cola.length) { guardar(); fase('guia'); } else terminar(); });
+    toca('#rPausa', () => { guardar(); REC = null; lsPoner(CLAVE, null); fase('prep'); aviso('Recorrido en pausa: sigue en «Recorridos guardados».', 5000); });
+    toca('#rTerm', () => { if (confirm('¿Terminar el recorrido? Las señales que faltan quedan «Sin revisar».')) terminar(); });
+    toca('#rAqui', () => {
+      const f = FIX && Date.now() - FIX.t < 10000 ? FIX : null;
+      REC.borr = { i, estado: '', obs: '', foto: '', ...medida(s, f) }; guardar(); fase('rev'); if (!f) medirDeNuevo();
+    });
+    pintarPosicion();
+  }
+  const hablado = s => nomSen(s).replace(/([A-Z]+)-(\d+)/, '$1 $2').toLowerCase();
+  // Solo cambia textos y el dibujo: no rehace los botones, para no perder un toque
+  function pintarPosicion(error) {
+    if (FASE !== 'guia' || !$('#rGps')) return;
+    const g = $('#rGps'), s = REC.senales[REC.cola[0]], av = $('#rAv'), u = FIX && recUbicar(REC.traz, FIX.p, FIX.acc), bien = !!u && u.ok;
+    g.textContent = FIX ? `GPS ±${FIX.acc} m` : error || 'Buscando GPS…'; g.className = 'r-gps' + (FIX ? (FIX.acc > 25 ? ' adv' : ' ok') : error ? ' mal' : '');
+    av.hidden = !u || bien; av.textContent = av.hidden ? '' : `Estás a ${fmtNum(u.lat, 0)} m del trazado: no se puede ubicar el km.`;
+    $('#rVia').innerHTML = dibujoVia(s, bien ? u.km : null);
+    if (!bien) { $('#rLejos').textContent = '–'; $('#rDonde').innerHTML = '&nbsp;'; ANTES = null; return; }
+    const falta = recFalta(s, u.km), n = Math.abs(falta), red = Math.round(falta / 10) * 10;
+    $('#rLejos').innerHTML = n >= 1000 ? `${fmtNum(n / 1000, 1)}<small>km</small>` : `${Math.round(n)}<small>m</small>`;
+    $('#rDonde').textContent = n <= FIX.acc ? 'estás en el punto del plan' : falta > 0 ? 'hacia adelante' : 'atrás: ya la pasaste';
+    const v = recVoz(ANTES, falta, FIX.acc);
+    if (ANTES == null) decir(falta > 20 ? `Próxima señal: ${hablado(s)}, a ${red} metros.` : falta < -60 ? `${hablado(s)} quedó atrás.` : `Próxima señal: ${hablado(s)}.`);
+    else if (v === 'cerca') decir(`${hablado(s)}, a ${red} metros.`);
+    else if (v === 'llegada') decir('Llegaste al punto del plan.');
+    else if (v === 'pasada') decir('Pasaste el punto de la señal.');
+    ANTES = falta;
+  }
+  function dibujoVia(s, km) {
+    const W = 358, H = 250, yo = km == null ? s.x - 120 * s.signo : km, falta = recFalta(s, yo), yT = falta < 0 ? 70 : 185;
+    const k = Math.min(.9, (falta < 0 ? 130 : 145) / Math.max(1, Math.abs(falta))), y = sg => yT - (sg.x - yo) * s.signo * k, meta = y(s), puestos = [meta];
+    const una = (sg, i) => {
+      const q = y(sg), m = REC.marcas[i];
+      return `<line x1="234" x2="262" y1="${q}" y2="${q}" stroke="#8ea2b6"/><rect x="262" y="${q - 19}" width="38" height="38" rx="9" fill="#eef1f5"${sg === s ? ' stroke="#3fd0e6" stroke-width="3"' : ''}/><g transform="translate(281,${q})">${simbolo(dib(sg), 0, 0, .85)}</g>`
+        + (m ? `<circle cx="300" cy="${q - 17}" r="7" fill="${{ ok: '#7fe0a8', corrida: '#f2c14e' }[m.estado] || '#ff8a95'}"/>` : '');
+    };
+    let h = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="124" width="110" height="${H}" fill="#2a333d"/><rect x="214" width="20" height="${H}" fill="#3b4652"/><path d="M169 0V${H}" stroke="#e9eef3" stroke-width="2.5" stroke-dasharray="14 12" opacity=".7"/><path d="M214 0V${H}" stroke="#e9eef3" stroke-width="2" opacity=".6"/>`;
+    if (km != null) h += `<path d="M192 ${yT}V${meta}" stroke="#3fd0e6" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/>`;
+    REC.senales.forEach((sg, i) => { if (sg === s || sg.signo !== s.signo) return; const q = y(sg); if (q < 22 || q > H - 22 || puestos.some(z => Math.abs(z - q) < 44)) return; puestos.push(q); h += una(sg, i); });
+    h += una(s, REC.cola[0]) + `<text x="112" y="${meta + 5}" fill="#e9eef3" font-size="14" text-anchor="end">km ${fmtKm(s.x)}</text>`;
+    if (km != null) h += (Math.abs(meta - yT) > 18 ? `<text x="112" y="${yT + 5}" fill="#3fd0e6" font-size="14" text-anchor="end">Tú · ${fmtKm(km)}</text>` : '') + `<circle cx="192" cy="${yT}" r="18" fill="#3fd0e6" opacity=".2"/><path d="M192 ${yT - 11}l8 19-8-5-8 5z" fill="#3fd0e6"/>`;
+    return h + '</svg>';
+  }
+
+  // ---------- 3 · Revisar ----------
+  async function medirDeNuevo() {
+    if (MIDIENDO) return;
+    const b = REC.borr; MIDIENDO = true; pintarRev();
+    try { const f = await mejorFijo(); if (REC && REC.borr === b) { Object.assign(b, medida(REC.senales[b.i], f)); guardar(); } } catch (err) { aviso(err.message, 5000); }
+    MIDIENDO = false; if (FASE === 'rev') pintarRev();
+  }
+  function pintarRev() {
+    const b = REC.borr, s = REC.senales[b.i], falta = b.estado === 'falta', d = b.km == null || falta ? null : recDif(s, b.km);
+    const txt = MIDIENDO ? 'Midiendo: quédate quieto junto a la señal.' : falta ? 'Como la señal no está, no se guarda una posición instalada.'
+      : d == null ? (b.lat != null ? `Estás a ${b.lat} m del trazado: el km no es confiable. Puedes guardar sin medición.` : 'Sin medición del GPS. Puedes guardar igual.')
+        : Math.abs(d) <= b.acc ? `Coincide con el plan dentro del error del GPS (±${b.acc} m).` : `Está ${Math.abs(d)} m más ${d > 0 ? 'adelante' : 'atrás'} que en el plan. La diferencia supera el error del GPS (±${b.acc} m).`;
+    caja.innerHTML = `<div class="r-col r-celu"><div class="eti">Señal ${b.i + 1} de ${REC.senales.length}</div><div class="r-cab">${icoSen(s)}<h2>${esc(nomSen(s))}</h2></div>
+      <div class="hoja-doc vidrio r-caja"><div class="r-med"><div><span>Plan</span><b>${fmtKm(s.x)}</b></div><div><span>Instalada</span><b>${d == null ? '–' : fmtKm(b.km)}</b></div><div><span>Diferencia</span><b class="${d != null && Math.abs(d) > b.acc ? 'adv' : ''}">${d == null ? '–' : Math.abs(d) + ' m'}</b></div></div>
+        <p class="r-gr">${txt}</p><button type="button" class="b fant ancho" id="rMide"${MIDIENDO ? ' disabled' : ''}><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>${MIDIENDO ? 'Midiendo…' : 'Medir de nuevo'}</span></button></div>
+      <div class="r-gr" id="rPreg">¿Cómo está?</div><div class="r-cuad" role="group" aria-labelledby="rPreg">${Object.entries(EST).map(([k, [t, c]]) => `<button type="button" class="b ${c}${b.estado === k ? ' sel' : ''}" data-re="${k}" aria-pressed="${b.estado === k}">${t}</button>`).join('')}</div>
+      ${b.foto ? '<div class="r-foto"><img id="rImg" alt="Foto de la señal"><button type="button" class="b fant" id="rFotoX"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /> </svg></span><span>Quitar</span></button></div>' : '<button type="button" class="b ancho r-tomar" id="rFotoB"' + (PROCESA ? ' disabled' : '') + '><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /> </svg></span><span>' + (PROCESA ? 'Guardando la foto…' : 'Tomar foto') + '</span></button>'}
+      <textarea id="rObs" rows="2" aria-label="Observación" placeholder="Observación (opcional)">${esc(b.obs)}</textarea>
+      <button type="button" class="b pri grande ancho" id="rSig"${b.estado && !MIDIENDO && !PROCESA ? '' : ' disabled'}>Guardar y seguir</button><button type="button" class="b fant ancho" id="rVuelve"${PROCESA ? ' disabled' : ''}>Volver a la guía</button></div>`;
+    if (b.foto) op('fotos', 'readonly', t => t.get(b.foto)).then(u => { const im = $('#rImg'); if (im && u) im.src = u; }).catch(() => { });
+    caja.querySelectorAll('[data-re]').forEach(x => { x.onclick = () => { b.estado = x.dataset.re; guardar(); pintarRev(); }; });
+    $('#rObs').oninput = ev => { b.obs = ev.target.value; }; $('#rObs').onchange = guardar;
+    toca('#rMide', medirDeNuevo); toca('#rFotoB', () => { guardar(); document.getElementById('rFoto').click(); });
+    toca('#rFotoX', () => { borrarFotos([b.foto]); b.foto = ''; guardar(); pintarRev(); });
+    toca('#rVuelve', () => { borrarFotos([b.foto]); REC.borr = null; guardar(); fase('guia'); });
+    toca('#rSig', () => {
+      const { i, ...m } = b, v = REC.marcas[i];
+      if (m.estado === 'falta') m.km = null;
+      m.dif = m.km == null ? null : recDif(s, m.km); m.hora = Date.now(); m.obs = m.obs.trim();
+      m.antes = v ? [...v.antes, { estado: v.estado, hora: v.hora, dif: v.dif, obs: v.obs, foto: v.foto }] : [];   // la revisión anterior no se pierde
+      REC.marcas[i] = m; REC.cola = REC.cola.filter(x => x !== i); REC.borr = null;
+      if (REC.cola.length) { guardar(); fase('guia'); } else terminar();
+    });
+  }
+  document.getElementById('rFoto').addEventListener('change', ev => {
+    const f = ev.target.files[0], b = REC && REC.borr; if (!f || !b) return;
+    const u = URL.createObjectURL(f), im = new Image(), fin = () => { PROCESA = false; if (FASE === 'rev') pintarRev(); };
+    PROCESA = true; pintarRev();   // no deja guardar hasta que la foto esté en el equipo
+    im.onerror = () => { URL.revokeObjectURL(u); fin(); aviso('No se pudo leer la foto.', 4000); };
+    im.onload = async () => {   // se reduce a 1200 px por el lado mayor
+      const k = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      const id = `${REC.id}/${b.i}/${Date.now()}`, datos = c.toDataURL('image/jpeg', .78);
+      try { await op('fotos', 'readwrite', t => t.put(datos, id)); b.foto = id; guardar(); }
+      catch (err) { aviso('No se pudo guardar la foto: no hay espacio en el equipo.', 6000); }
+      fin();
+    };
+    im.src = u; ev.target.value = '';
+  });
+
+  // ---------- 4 · Resultado ----------
+  function terminar() { REC.cola = []; REC.borr = null; REC.fin = Date.now(); guardar(); fase('fin'); }
+  const estDe = m => m ? EST[m.estado] : SIN;
+  function pintarFin() {
+    const n = k => REC.marcas.filter(m => (m ? m.estado : '') === k).length, N = REC.senales.length, bien = n('ok');
+    const pend = REC.marcas.map((m, i) => !m || m.estado !== 'ok' ? i : -1).filter(i => i >= 0);
+    caja.innerHTML = `<div class="r-col r-celu"><div class="eti">Recorrido terminado</div><h2>${bien} de ${N} ${N === 1 ? 'señal' : 'señales'} ${bien === 1 ? 'está' : 'están'} bien</h2><p class="r-gr">${esc(REC.plan.ruta ? REC.plan.ruta + ' · ' : '')}${esc(REC.plan.titulo)} · ${dia(REC.inicio)} ${hora(REC.inicio)}</p>
+      <div class="r-cnt">${[['ok', 'Bien', 'ok'], ['corrida', 'Corrida', 'adv'], ['caida', 'Caída', 'err'], ['falta', 'Falta', 'err'], ...(n('') ? [['', 'Sin revisar', 'nada']] : [])].map(([k, t, c]) => `<div class="vidrio"><b class="${c}">${n(k)}</b><span>${t}</span></div>`).join('')}</div>
+      <div class="hoja-doc vidrio r-caja">${REC.senales.map((s, i) => { const m = REC.marcas[i], [t, c] = estDe(m); return filaSen(s, `<span class="r-est ${c}">${t}</span>`, m && m.dif != null ? ' · ' + difTxt(m.dif) : ''); }).join('')}</div>
+      <button type="button" class="b pri grande ancho" id="rPdf"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M12 18v-6" /> <path d="m9 15 3 3 3-3" /> </svg></span><span>Exportar PDF</span></button>
+      ${pend.length ? `<button type="button" class="b grande ancho" id="rOtra">Volver a revisar ${pend.length === 1 ? 'la pendiente' : 'las ' + pend.length}</button>` : ''}<button type="button" class="b fant ancho" id="rNuevo">Nuevo recorrido</button><div id="rLista"></div></div>`;
+    toca('#rPdf', pdf); toca('#rOtra', () => { REC.cola = pend; REC.fin = 0; guardar(); fase('guia'); });
+    toca('#rNuevo', () => { REC = null; lsPoner(CLAVE, null); fase('prep'); }); pintarLista();
+  }
+  async function pintarLista() {
+    let l = []; try { l = await op('rec', 'readonly', s => s.getAll()); } catch (err) { }
+    const box = $('#rLista'); if (!box) return;
+    l = l.filter(r => !REC || r.id !== REC.id).sort((a, b) => b.inicio - a.inicio); if (!l.length) { box.innerHTML = ''; return; }
+    box.innerHTML = `<h3 class="r-h3">Recorridos guardados</h3><div class="t-lista">${l.map(r => `<div class="t-reg"><button type="button" data-ra="${r.id}"><b>${esc(r.plan.ruta || r.plan.titulo)} · ${dia(r.inicio)} ${hora(r.inicio)}</b><span>${r.marcas.filter(m => m && m.estado === 'ok').length} de ${r.senales.length} bien${r.fin ? '' : ' · sin terminar'}</span></button><button type="button" class="x" data-rb="${r.id}" aria-label="Borrar recorrido"><span class="ic"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /> </svg></span></button></div>`).join('')}</div>`;
+    box.querySelectorAll('[data-ra]').forEach(b => { b.onclick = () => { REC = l.find(r => r.id === b.dataset.ra); lsPoner(CLAVE, REC.id); fase(REC.fin ? 'fin' : REC.borr ? 'rev' : 'guia'); }; });
+    box.querySelectorAll('[data-rb]').forEach(b => { b.onclick = async () => {
+      if (!confirm('¿Borrar este recorrido y sus fotos? No se puede recuperar.')) return;
+      const id = b.dataset.rb;
+      try { await op('rec', 'readwrite', s => s.delete(id)); await op('fotos', 'readwrite', s => s.delete(IDBKeyRange.bound(id + '/', id + '/￿'))); } catch (err) { aviso('No se pudo borrar.', 4000); }
+      pintarLista();
+    }; });
+  }
+
+  // ---------- PDF (hoja imprimible) ----------
+  async function hoja() {
+    const r = REC, p = r.plan, nota = [], fotos = [], acc = r.marcas.filter(m => m && m.km != null).map(m => m.acc), dos = new Set(r.senales.map(s => s.signo)).size > 1;
+    for (const [i, m] of r.marcas.entries()) {
+      if (!m) continue;
+      if (m.obs) nota.push(`N° ${i + 1}: ${m.obs}`);
+      if (m.antes.length) nota.push(`N° ${i + 1}, revisión anterior: ${m.antes.map(a => `${EST[a.estado][0]} (${dia(a.hora)} ${hora(a.hora)})${a.dif != null ? ', ' + difTxt(a.dif) : ''}${a.obs ? ', ' + a.obs : ''}`).join('; ')}`);
+      for (const [x, pre] of [...m.antes.map(a => [a, 'antes, ']), [m, '']]) if (x.foto) { let u = null; try { u = await op('fotos', 'readonly', t => t.get(x.foto)); } catch (err) { } fotos.push([i, u, `${pre}${EST[x.estado][0]}, ${hora(x.hora)}`]); }
+    }
+    const ult = Math.max(r.inicio, ...r.marcas.filter(Boolean).map(m => m.hora)), rango = `${hora(r.inicio)} a ${dia(r.inicio) === dia(ult) ? '' : dia(ult) + ' '}${hora(ult)}`;
+    const filas = r.senales.map((s, i) => {
+      const m = r.marcas[i], [t, c] = estDe(m), med = m && m.km != null;
+      return `<tr><td>${i + 1}</td><td><svg viewBox="-20 -20 40 40">${simbolo(dib(s), 0, 0, 1)}</svg></td><td>${esc(nomSen(s))}${s.placa ? ', placa ' + esc(s.placa) : ''}${s.c ? ` (C${s.c})` : ''}</td>${dos ? `<td>${dirTxt(s.signo)}</td>` : ''}<td>${fmtKm(s.x)}</td><td>${med ? fmtKm(m.km) : '–'}</td><td>${m ? difTxt(m.dif) : '–'}</td><td>${med ? `±${m.acc} m` : '–'}</td><td class="r-${c}">${t}</td><td>${m ? hora(m.hora) : '–'}</td><td>${m && m.foto ? 'F' + (i + 1) : '–'}</td></tr>`;
+    }).join('');
+    return `<table class="t-mem"><tr><td style="width:18%">${IMG.logo ? `<img src="${IMG.logo}" alt="">` : esc(p.empresa || '')}</td><td class="t-mt"><b>Verificación de señalización en terreno</b>Planificado vs. instalado</td><td style="width:20%;font-size:11px"><b>Fecha:</b> ${dia(r.inicio)}<br><b>Hora:</b> ${rango}</td></tr></table>
+      <table class="t-dat"><tr><th>Obra</th><td>${esc(p.obra || '—')}</td><th>Ruta</th><td>${esc(p.ruta || '—')}</td></tr><tr><th>Faena</th><td>${esc(p.titulo)}</td><th>Velocidad</th><td>${p.xx} a ${p.yy} km/h</td></tr><tr><th>Revisó</th><td>${esc([r.quien.nombre, r.quien.cargo].filter(Boolean).join(', ') || '—')}</td><th>Plan</th><td>Revisión ${esc(p.rev || '—')}${p.fecha ? ', ' + esc(p.fecha) : ''}</td></tr></table>
+      <table class="t-dat r-tab"><tr><th>N°</th><th></th><th>Señal</th>${dos ? '<th>Sentido</th>' : ''}<th>Km plan</th><th>Km terreno</th><th>Diferencia</th><th>Error GPS</th><th>Estado</th><th>Hora</th><th>Foto</th></tr>${filas}</table>
+      ${dos ? '' : `<p>Sentido del tránsito: ${dirTxt(r.senales[0].signo)}.</p>`}${nota.length ? `<p class="r-obs"><b>Observaciones</b><br>${nota.map(esc).join('<br>')}</p>` : ''}
+      <p>Diferencia positiva: la señal está más adelante que en el plan, en el sentido del tránsito. ${acc.length ? 'Posiciones medidas con el GPS del celular; el error es el que indica el equipo y no incluye el del trazado ni el del kilometraje. ' : ''}Ubicación según ${r.traz.tipo === 'kml' ? `el trazado KML «${esc(r.traz.nombre)}»` : 'una línea recta entre dos puntos marcados en terreno'}. No reemplaza una medición topográfica. El estado lo define quien revisa. No incluye los conos.</p>
+      <div class="r-firmas"><span>Firma de quien revisa${r.quien.nombre ? '<br>' + esc(r.quien.nombre) : ''}</span><span>Recibe</span></div>
+      ${fotos.length ? `<div class="r-fotos">${fotos.map(([i, u, t]) => `<figure>${u ? `<img src="${u}" alt="">` : 'Foto no disponible'}<figcaption>F${i + 1} · ${esc(nomSen(r.senales[i]))} · ${t}</figcaption></figure>`).join('')}</div>` : ''}`;
+  }
+  async function pdf() {
+    const h = document.getElementById('rHoja'); h.innerHTML = await hoja();
+    await Promise.all([...h.querySelectorAll('img')].map(im => im.decode().catch(() => { })));
+    document.body.classList.add('imp-recorrido');
+    aviso('En la ventana que se abre elige «Guardar como PDF», papel carta horizontal.', 9000); setTimeout(() => window.print(), 700);
+  }
+  window.addEventListener('afterprint', () => document.body.classList.remove('imp-recorrido'));
+})();
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');</script>
 </body>
